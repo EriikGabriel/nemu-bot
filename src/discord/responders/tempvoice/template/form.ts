@@ -1,9 +1,10 @@
+import { brBuilder } from "../../../../lib/text.js"
 import { createResponder } from "#base"
 import { parseOptionalNumber } from "#commands/tempvoice/template/helpers.js"
 import { createTemplateSetContainer } from "#components"
 import { prisma } from "#database"
 import { ResponderType } from "@constatic/base"
-import { brBuilder, createContainer, createSection } from "@magicyan/discord"
+import { createContainer, createSection } from "@magicyan/discord"
 import { ModalSubmitInteraction } from "discord.js"
 
 createResponder({
@@ -11,8 +12,21 @@ createResponder({
   types: [ResponderType.Modal],
 
   async run(interaction: ModalSubmitInteraction, { systemId, type }) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
+    if (systemId !== "_") {
+      const system = await prisma.tempVoiceSystem.findUnique({ where: { id: systemId } })
+      if (!system || system.guildId !== interaction.guild.id) {
+        await interaction.reply({ content: "Sistema não encontrado neste servidor.", flags: ["Ephemeral"] }); return
+      }
+    }
     const fields = interaction.fields
 
+    const privacy = fields.getTextInputValue("privacy").trim().toUpperCase()
+    if (!["OPEN", "CLOSED", "HIDDEN"].includes(privacy)) {
+      await interaction.reply({ content: "Use OPEN (aberta), CLOSED (fechada) ou HIDDEN (oculta).", flags: ["Ephemeral"] }); return
+    }
     const templateType = type as "GAMES" | "QUARTINHOS"
     let nameTemplate = fields.getTextInputValue("name_template").trim()
 
@@ -28,7 +42,7 @@ createResponder({
     const bitrate = parseOptionalNumber(bitrateValue)
 
     // Validações
-    if (userLimit !== undefined && (userLimit < 0 || userLimit > 99)) {
+    if (userLimit !== undefined && (!Number.isInteger(userLimit) || userLimit < 0 || userLimit > 99)) {
       const container = createContainer(
         "#e74c3c",
         createSection({
@@ -49,13 +63,13 @@ createResponder({
       return
     }
 
-    if (bitrate !== undefined && (bitrate < 8000 || bitrate > 384000)) {
+    if (bitrate !== undefined && (!Number.isInteger(bitrate) || bitrate < 8000 || bitrate > interaction.guild.maximumBitrate)) {
       const container = createContainer(
         "#e74c3c",
         createSection({
           content: brBuilder(
             "## ❌ Erro de Validação",
-            "O bitrate deve estar entre **8000 e 384000**.",
+            `O bitrate deve estar entre 8000 e ${interaction.guild.maximumBitrate} bits/s.`,
             "",
             "Tente novamente com um valor válido."
           ),
@@ -80,6 +94,7 @@ createResponder({
         },
         update: {
           nameTemplate,
+          privacy,
           userLimit,
           bitrate,
         },
@@ -87,6 +102,7 @@ createResponder({
           systemId,
           type: templateType,
           nameTemplate,
+          privacy,
           userLimit,
           bitrate,
         },

@@ -1,10 +1,11 @@
+import { brBuilder } from "../../../../lib/text.js"
 import {
   createJoinChannelListContainer,
   createJoinSystemNotFoundContainer,
   createNoJoinChannelsInSystemContainer,
 } from "#components"
 import { prisma } from "#database"
-import { brBuilder } from "@magicyan/discord"
+
 import { ApplicationCommandOptionType } from "discord.js"
 import group from "./group.js"
 
@@ -21,6 +22,9 @@ group.subcommand({
   ],
 
   async run(interaction) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
     await interaction.deferReply({ flags: ["Ephemeral"] })
 
     const { options, guild } = interaction

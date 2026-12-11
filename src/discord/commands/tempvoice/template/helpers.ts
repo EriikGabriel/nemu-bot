@@ -43,7 +43,7 @@ export function createUserLimitInput(value?: string) {
 export function createBitrateInput(value?: string) {
   return createLabel(
     "Bitrate",
-    "Bitrate do canal em kbps (8-384 para normais, até 128k para boost)",
+    "Bitrate em bits/s (ex.: 64000), respeitando o limite do servidor",
     createTextInput({
       customId: "bitrate",
       style: TextInputStyle.Short,
@@ -60,5 +60,11 @@ export function createBitrateInput(value?: string) {
 export function parseOptionalNumber(value: string): number | undefined {
   if (!value || value.trim() === "") return undefined
   const num = Number(value)
-  return Number.isNaN(num) ? undefined : num
+  return num
+}
+
+export function createPrivacyInput(value: string) {
+  return createLabel("Privacidade (OPEN, CLOSED ou HIDDEN)", "Aberta, fechada ou oculta", createTextInput({
+    customId: "privacy", style: TextInputStyle.Short, required: true, value,
+  }))
 }

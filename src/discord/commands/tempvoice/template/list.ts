@@ -1,10 +1,11 @@
+import { brBuilder } from "../../../../lib/text.js"
 import {
   createNoTemplatesInSystemContainer,
   createSystemNotFoundContainer,
   createTemplateListContainer,
 } from "#components"
 import { prisma } from "#database"
-import { brBuilder } from "@magicyan/discord"
+
 import { ApplicationCommandOptionType } from "discord.js"
 import group from "./group.js"
 
@@ -21,6 +22,9 @@ group.subcommand({
   ],
 
   async run(interaction) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
     await interaction.deferReply({ flags: ["Ephemeral"] })
 
     const { options, guild } = interaction
@@ -28,10 +32,7 @@ group.subcommand({
     const systemName = options.getString("system", true)
 
     const system = await prisma.tempVoiceSystem.findUnique({
-      where: {
-        guildId: guild.id,
-        name: systemName,
-      },
+      where: { guildId_name: { guildId: guild.id, name: systemName } },
       include: {
         templates: {
           orderBy: {
@@ -80,6 +81,7 @@ group.subcommand({
         return brBuilder(
           `${icon} **${template.type}**`,
           `└📝 Nome: ${template.nameTemplate}`,
+          `└🔒 Privacidade: ${template.privacy}`,
           `└👥 Limite: ${userLimit}`,
           `└🎵 Bitrate: ${bitrate}`,
           separator

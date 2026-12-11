@@ -69,3 +69,43 @@ export type TempVoiceTemplate = Prisma.TempVoiceTemplateModel
  * 
  */
 export type TempVoiceChannel = Prisma.TempVoiceChannelModel
+/**
+ * Model TempVoiceAccess
+ * 
+ */
+export type TempVoiceAccess = Prisma.TempVoiceAccessModel
+/**
+ * Model Festivity
+ * 
+ */
+export type Festivity = Prisma.FestivityModel
+/**
+ * Model FestivitySettings
+ * 
+ */
+export type FestivitySettings = Prisma.FestivitySettingsModel
+/**
+ * Model CinemaSettings
+ * 
+ */
+export type CinemaSettings = Prisma.CinemaSettingsModel
+/**
+ * Model CinemaMovie
+ * 
+ */
+export type CinemaMovie = Prisma.CinemaMovieModel
+/**
+ * Model CinemaPoll
+ * 
+ */
+export type CinemaPoll = Prisma.CinemaPollModel
+/**
+ * Model CinemaOption
+ * 
+ */
+export type CinemaOption = Prisma.CinemaOptionModel
+/**
+ * Model CinemaVote
+ * 
+ */
+export type CinemaVote = Prisma.CinemaVoteModel

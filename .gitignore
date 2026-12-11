@@ -21,3 +21,8 @@
 *.db
 *.development.json
 /src/generated/prisma
+.neon
+
+# Version Prisma migrations even though other SQL files are ignored.
+!/prisma/migrations/
+!/prisma/migrations/**/*.sql

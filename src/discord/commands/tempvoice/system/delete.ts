@@ -1,39 +1,43 @@
-import { createSystemDeletedContainer } from "#components"
-import { prisma } from "#database"
-import { ApplicationCommandOptionType } from "discord.js"
-import group from "./group.js"
+import { ApplicationCommandOptionType } from "discord.js";
+import { createSystemDeletedContainer } from "#components";
+import { prisma } from "#database";
+import group from "./group.js";
 
 group.subcommand({
-  name: "delete",
-  description: "Criar um novo sistema de canais temporários",
-  options: [
-    {
-      name: "name",
-      description: "Nome do sistema de canais temporários a ser deletado.",
-      type: ApplicationCommandOptionType.String,
-      required: true,
-    },
-  ],
+	name: "delete",
+	description: "Excluir um sistema sem salas temporárias ativas",
+	options: [
+		{
+			name: "name",
+			description: "Nome do sistema de canais temporários a ser deletado.",
+			type: ApplicationCommandOptionType.String,
+			required: true,
+		},
+	],
 
-  async run(interaction) {
-    const { options, guild } = interaction
+	async run(interaction) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
+		const { options, guild } = interaction;
 
-    const systemName = options.getString("name", true)
+		const systemName = options.getString("name", true);
 
-    await prisma.tempVoiceSystem.delete({
-      where: {
-        guildId: guild.id,
-        name: systemName,
-      },
-    })
+    const system = await prisma.tempVoiceSystem.findUnique({ where: { guildId_name: { guildId: guild.id, name: systemName } }, include: { _count: { select: { channels: true } } } })
+    if (!system || system._count.channels) {
+      await interaction.reply({ content: system ? "Desative o sistema e aguarde suas salas esvaziarem antes de excluí-lo." : "Sistema não encontrado.", flags: ["Ephemeral"] }); return
+    }
+		await prisma.tempVoiceSystem.delete({
+			where: { guildId_name: { guildId: guild.id, name: systemName } },
+		});
 
-    const container = createSystemDeletedContainer(systemName)
+		const container = createSystemDeletedContainer(systemName);
 
-    await interaction.reply({
-      flags: ["IsComponentsV2", "Ephemeral"],
-      components: [container],
-    })
+		await interaction.reply({
+			flags: ["IsComponentsV2", "Ephemeral"],
+			components: [container],
+		});
 
-    return
-  },
-})
+		return;
+	},
+});

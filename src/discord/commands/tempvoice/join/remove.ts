@@ -20,6 +20,9 @@ group.subcommand({
   ],
 
   async run(interaction) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
     const { options, guild } = interaction
 
     const joinChannel = options.getChannel("channel", true)

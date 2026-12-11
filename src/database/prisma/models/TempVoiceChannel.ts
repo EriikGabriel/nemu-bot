@@ -29,6 +29,8 @@ export type TempVoiceChannelMinAggregateOutputType = {
   systemId: string | null
   channelId: string | null
   ownerId: string | null
+  privacy: string | null
+  panelMessageId: string | null
   templateType: $Enums.TempVoiceType | null
   createdAt: Date | null
   lastActiveAt: Date | null
@@ -39,6 +41,8 @@ export type TempVoiceChannelMaxAggregateOutputType = {
   systemId: string | null
   channelId: string | null
   ownerId: string | null
+  privacy: string | null
+  panelMessageId: string | null
   templateType: $Enums.TempVoiceType | null
   createdAt: Date | null
   lastActiveAt: Date | null
@@ -49,6 +53,8 @@ export type TempVoiceChannelCountAggregateOutputType = {
   systemId: number
   channelId: number
   ownerId: number
+  privacy: number
+  panelMessageId: number
   templateType: number
   createdAt: number
   lastActiveAt: number
@@ -61,6 +67,8 @@ export type TempVoiceChannelMinAggregateInputType = {
   systemId?: true
   channelId?: true
   ownerId?: true
+  privacy?: true
+  panelMessageId?: true
   templateType?: true
   createdAt?: true
   lastActiveAt?: true
@@ -71,6 +79,8 @@ export type TempVoiceChannelMaxAggregateInputType = {
   systemId?: true
   channelId?: true
   ownerId?: true
+  privacy?: true
+  panelMessageId?: true
   templateType?: true
   createdAt?: true
   lastActiveAt?: true
@@ -81,6 +91,8 @@ export type TempVoiceChannelCountAggregateInputType = {
   systemId?: true
   channelId?: true
   ownerId?: true
+  privacy?: true
+  panelMessageId?: true
   templateType?: true
   createdAt?: true
   lastActiveAt?: true
@@ -164,6 +176,8 @@ export type TempVoiceChannelGroupByOutputType = {
   systemId: string
   channelId: string
   ownerId: string
+  privacy: string
+  panelMessageId: string | null
   templateType: $Enums.TempVoiceType
   createdAt: Date
   lastActiveAt: Date
@@ -195,9 +209,12 @@ export type TempVoiceChannelWhereInput = {
   systemId?: Prisma.StringFilter<"TempVoiceChannel"> | string
   channelId?: Prisma.StringFilter<"TempVoiceChannel"> | string
   ownerId?: Prisma.StringFilter<"TempVoiceChannel"> | string
+  privacy?: Prisma.StringFilter<"TempVoiceChannel"> | string
+  panelMessageId?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
   templateType?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
+  access?: Prisma.TempVoiceAccessListRelationFilter
   system?: Prisma.XOR<Prisma.TempVoiceSystemScalarRelationFilter, Prisma.TempVoiceSystemWhereInput>
 }
 
@@ -206,9 +223,12 @@ export type TempVoiceChannelOrderByWithRelationInput = {
   systemId?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
+  panelMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
+  access?: Prisma.TempVoiceAccessOrderByRelationAggregateInput
   system?: Prisma.TempVoiceSystemOrderByWithRelationInput
 }
 
@@ -220,9 +240,12 @@ export type TempVoiceChannelWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TempVoiceChannelWhereInput | Prisma.TempVoiceChannelWhereInput[]
   systemId?: Prisma.StringFilter<"TempVoiceChannel"> | string
   ownerId?: Prisma.StringFilter<"TempVoiceChannel"> | string
+  privacy?: Prisma.StringFilter<"TempVoiceChannel"> | string
+  panelMessageId?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
   templateType?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
+  access?: Prisma.TempVoiceAccessListRelationFilter
   system?: Prisma.XOR<Prisma.TempVoiceSystemScalarRelationFilter, Prisma.TempVoiceSystemWhereInput>
 }, "id" | "channelId">
 
@@ -231,6 +254,8 @@ export type TempVoiceChannelOrderByWithAggregationInput = {
   systemId?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
+  panelMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -247,6 +272,8 @@ export type TempVoiceChannelScalarWhereWithAggregatesInput = {
   systemId?: Prisma.StringWithAggregatesFilter<"TempVoiceChannel"> | string
   channelId?: Prisma.StringWithAggregatesFilter<"TempVoiceChannel"> | string
   ownerId?: Prisma.StringWithAggregatesFilter<"TempVoiceChannel"> | string
+  privacy?: Prisma.StringWithAggregatesFilter<"TempVoiceChannel"> | string
+  panelMessageId?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
   templateType?: Prisma.EnumTempVoiceTypeWithAggregatesFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceChannel"> | Date | string
@@ -256,9 +283,12 @@ export type TempVoiceChannelCreateInput = {
   id?: string
   channelId: string
   ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
+  access?: Prisma.TempVoiceAccessCreateNestedManyWithoutChannelInput
   system: Prisma.TempVoiceSystemCreateNestedOneWithoutChannelsInput
 }
 
@@ -267,18 +297,24 @@ export type TempVoiceChannelUncheckedCreateInput = {
   systemId: string
   channelId: string
   ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
+  access?: Prisma.TempVoiceAccessUncheckedCreateNestedManyWithoutChannelInput
 }
 
 export type TempVoiceChannelUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  access?: Prisma.TempVoiceAccessUpdateManyWithoutChannelNestedInput
   system?: Prisma.TempVoiceSystemUpdateOneRequiredWithoutChannelsNestedInput
 }
 
@@ -287,9 +323,12 @@ export type TempVoiceChannelUncheckedUpdateInput = {
   systemId?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  access?: Prisma.TempVoiceAccessUncheckedUpdateManyWithoutChannelNestedInput
 }
 
 export type TempVoiceChannelCreateManyInput = {
@@ -297,6 +336,8 @@ export type TempVoiceChannelCreateManyInput = {
   systemId: string
   channelId: string
   ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -306,6 +347,8 @@ export type TempVoiceChannelUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -316,6 +359,8 @@ export type TempVoiceChannelUncheckedUpdateManyInput = {
   systemId?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -336,6 +381,8 @@ export type TempVoiceChannelCountOrderByAggregateInput = {
   systemId?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
+  panelMessageId?: Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -346,6 +393,8 @@ export type TempVoiceChannelMaxOrderByAggregateInput = {
   systemId?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
+  panelMessageId?: Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -356,9 +405,16 @@ export type TempVoiceChannelMinOrderByAggregateInput = {
   systemId?: Prisma.SortOrder
   channelId?: Prisma.SortOrder
   ownerId?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
+  panelMessageId?: Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
+}
+
+export type TempVoiceChannelScalarRelationFilter = {
+  is?: Prisma.TempVoiceChannelWhereInput
+  isNot?: Prisma.TempVoiceChannelWhereInput
 }
 
 export type TempVoiceChannelCreateNestedManyWithoutSystemInput = {
@@ -403,22 +459,42 @@ export type TempVoiceChannelUncheckedUpdateManyWithoutSystemNestedInput = {
   deleteMany?: Prisma.TempVoiceChannelScalarWhereInput | Prisma.TempVoiceChannelScalarWhereInput[]
 }
 
+export type TempVoiceChannelCreateNestedOneWithoutAccessInput = {
+  create?: Prisma.XOR<Prisma.TempVoiceChannelCreateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedCreateWithoutAccessInput>
+  connectOrCreate?: Prisma.TempVoiceChannelCreateOrConnectWithoutAccessInput
+  connect?: Prisma.TempVoiceChannelWhereUniqueInput
+}
+
+export type TempVoiceChannelUpdateOneRequiredWithoutAccessNestedInput = {
+  create?: Prisma.XOR<Prisma.TempVoiceChannelCreateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedCreateWithoutAccessInput>
+  connectOrCreate?: Prisma.TempVoiceChannelCreateOrConnectWithoutAccessInput
+  upsert?: Prisma.TempVoiceChannelUpsertWithoutAccessInput
+  connect?: Prisma.TempVoiceChannelWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.TempVoiceChannelUpdateToOneWithWhereWithoutAccessInput, Prisma.TempVoiceChannelUpdateWithoutAccessInput>, Prisma.TempVoiceChannelUncheckedUpdateWithoutAccessInput>
+}
+
 export type TempVoiceChannelCreateWithoutSystemInput = {
   id?: string
   channelId: string
   ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
+  access?: Prisma.TempVoiceAccessCreateNestedManyWithoutChannelInput
 }
 
 export type TempVoiceChannelUncheckedCreateWithoutSystemInput = {
   id?: string
   channelId: string
   ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
+  access?: Prisma.TempVoiceAccessUncheckedCreateNestedManyWithoutChannelInput
 }
 
 export type TempVoiceChannelCreateOrConnectWithoutSystemInput = {
@@ -455,15 +531,83 @@ export type TempVoiceChannelScalarWhereInput = {
   systemId?: Prisma.StringFilter<"TempVoiceChannel"> | string
   channelId?: Prisma.StringFilter<"TempVoiceChannel"> | string
   ownerId?: Prisma.StringFilter<"TempVoiceChannel"> | string
+  privacy?: Prisma.StringFilter<"TempVoiceChannel"> | string
+  panelMessageId?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
   templateType?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
+}
+
+export type TempVoiceChannelCreateWithoutAccessInput = {
+  id?: string
+  channelId: string
+  ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
+  templateType: $Enums.TempVoiceType
+  createdAt?: Date | string
+  lastActiveAt?: Date | string
+  system: Prisma.TempVoiceSystemCreateNestedOneWithoutChannelsInput
+}
+
+export type TempVoiceChannelUncheckedCreateWithoutAccessInput = {
+  id?: string
+  systemId: string
+  channelId: string
+  ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
+  templateType: $Enums.TempVoiceType
+  createdAt?: Date | string
+  lastActiveAt?: Date | string
+}
+
+export type TempVoiceChannelCreateOrConnectWithoutAccessInput = {
+  where: Prisma.TempVoiceChannelWhereUniqueInput
+  create: Prisma.XOR<Prisma.TempVoiceChannelCreateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedCreateWithoutAccessInput>
+}
+
+export type TempVoiceChannelUpsertWithoutAccessInput = {
+  update: Prisma.XOR<Prisma.TempVoiceChannelUpdateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedUpdateWithoutAccessInput>
+  create: Prisma.XOR<Prisma.TempVoiceChannelCreateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedCreateWithoutAccessInput>
+  where?: Prisma.TempVoiceChannelWhereInput
+}
+
+export type TempVoiceChannelUpdateToOneWithWhereWithoutAccessInput = {
+  where?: Prisma.TempVoiceChannelWhereInput
+  data: Prisma.XOR<Prisma.TempVoiceChannelUpdateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedUpdateWithoutAccessInput>
+}
+
+export type TempVoiceChannelUpdateWithoutAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  system?: Prisma.TempVoiceSystemUpdateOneRequiredWithoutChannelsNestedInput
+}
+
+export type TempVoiceChannelUncheckedUpdateWithoutAccessInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  systemId?: Prisma.StringFieldUpdateOperationsInput | string
+  channelId?: Prisma.StringFieldUpdateOperationsInput | string
+  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type TempVoiceChannelCreateManySystemInput = {
   id?: string
   channelId: string
   ownerId: string
+  privacy?: string
+  panelMessageId?: string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -473,29 +617,66 @@ export type TempVoiceChannelUpdateWithoutSystemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  access?: Prisma.TempVoiceAccessUpdateManyWithoutChannelNestedInput
 }
 
 export type TempVoiceChannelUncheckedUpdateWithoutSystemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  access?: Prisma.TempVoiceAccessUncheckedUpdateManyWithoutChannelNestedInput
 }
 
 export type TempVoiceChannelUncheckedUpdateManyWithoutSystemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   channelId?: Prisma.StringFieldUpdateOperationsInput | string
   ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
+  panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
+
+/**
+ * Count Type TempVoiceChannelCountOutputType
+ */
+
+export type TempVoiceChannelCountOutputType = {
+  access: number
+}
+
+export type TempVoiceChannelCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  access?: boolean | TempVoiceChannelCountOutputTypeCountAccessArgs
+}
+
+/**
+ * TempVoiceChannelCountOutputType without action
+ */
+export type TempVoiceChannelCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TempVoiceChannelCountOutputType
+   */
+  select?: Prisma.TempVoiceChannelCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * TempVoiceChannelCountOutputType without action
+ */
+export type TempVoiceChannelCountOutputTypeCountAccessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TempVoiceAccessWhereInput
+}
 
 
 export type TempVoiceChannelSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -503,10 +684,14 @@ export type TempVoiceChannelSelect<ExtArgs extends runtime.Types.Extensions.Inte
   systemId?: boolean
   channelId?: boolean
   ownerId?: boolean
+  privacy?: boolean
+  panelMessageId?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
+  access?: boolean | Prisma.TempVoiceChannel$accessArgs<ExtArgs>
   system?: boolean | Prisma.TempVoiceSystemDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.TempVoiceChannelCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["tempVoiceChannel"]>
 
 export type TempVoiceChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -514,6 +699,8 @@ export type TempVoiceChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   systemId?: boolean
   channelId?: boolean
   ownerId?: boolean
+  privacy?: boolean
+  panelMessageId?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
@@ -525,6 +712,8 @@ export type TempVoiceChannelSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   systemId?: boolean
   channelId?: boolean
   ownerId?: boolean
+  privacy?: boolean
+  panelMessageId?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
@@ -536,14 +725,18 @@ export type TempVoiceChannelSelectScalar = {
   systemId?: boolean
   channelId?: boolean
   ownerId?: boolean
+  privacy?: boolean
+  panelMessageId?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
 }
 
-export type TempVoiceChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "systemId" | "channelId" | "ownerId" | "templateType" | "createdAt" | "lastActiveAt", ExtArgs["result"]["tempVoiceChannel"]>
+export type TempVoiceChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "systemId" | "channelId" | "ownerId" | "privacy" | "panelMessageId" | "templateType" | "createdAt" | "lastActiveAt", ExtArgs["result"]["tempVoiceChannel"]>
 export type TempVoiceChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  access?: boolean | Prisma.TempVoiceChannel$accessArgs<ExtArgs>
   system?: boolean | Prisma.TempVoiceSystemDefaultArgs<ExtArgs>
+  _count?: boolean | Prisma.TempVoiceChannelCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type TempVoiceChannelIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   system?: boolean | Prisma.TempVoiceSystemDefaultArgs<ExtArgs>
@@ -555,6 +748,7 @@ export type TempVoiceChannelIncludeUpdateManyAndReturn<ExtArgs extends runtime.T
 export type $TempVoiceChannelPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "TempVoiceChannel"
   objects: {
+    access: Prisma.$TempVoiceAccessPayload<ExtArgs>[]
     system: Prisma.$TempVoiceSystemPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -562,6 +756,8 @@ export type $TempVoiceChannelPayload<ExtArgs extends runtime.Types.Extensions.In
     systemId: string
     channelId: string
     ownerId: string
+    privacy: string
+    panelMessageId: string | null
     templateType: $Enums.TempVoiceType
     createdAt: Date
     lastActiveAt: Date
@@ -959,6 +1155,7 @@ readonly fields: TempVoiceChannelFieldRefs;
  */
 export interface Prisma__TempVoiceChannelClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  access<T extends Prisma.TempVoiceChannel$accessArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TempVoiceChannel$accessArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TempVoiceAccessPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   system<T extends Prisma.TempVoiceSystemDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.TempVoiceSystemDefaultArgs<ExtArgs>>): Prisma.Prisma__TempVoiceSystemClient<runtime.Types.Result.GetResult<Prisma.$TempVoiceSystemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -993,6 +1190,8 @@ export interface TempVoiceChannelFieldRefs {
   readonly systemId: Prisma.FieldRef<"TempVoiceChannel", 'String'>
   readonly channelId: Prisma.FieldRef<"TempVoiceChannel", 'String'>
   readonly ownerId: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly privacy: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly panelMessageId: Prisma.FieldRef<"TempVoiceChannel", 'String'>
   readonly templateType: Prisma.FieldRef<"TempVoiceChannel", 'TempVoiceType'>
   readonly createdAt: Prisma.FieldRef<"TempVoiceChannel", 'DateTime'>
   readonly lastActiveAt: Prisma.FieldRef<"TempVoiceChannel", 'DateTime'>
@@ -1389,6 +1588,30 @@ export type TempVoiceChannelDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
    * Limit how many TempVoiceChannels to delete.
    */
   limit?: number
+}
+
+/**
+ * TempVoiceChannel.access
+ */
+export type TempVoiceChannel$accessArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TempVoiceAccess
+   */
+  select?: Prisma.TempVoiceAccessSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TempVoiceAccess
+   */
+  omit?: Prisma.TempVoiceAccessOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TempVoiceAccessInclude<ExtArgs> | null
+  where?: Prisma.TempVoiceAccessWhereInput
+  orderBy?: Prisma.TempVoiceAccessOrderByWithRelationInput | Prisma.TempVoiceAccessOrderByWithRelationInput[]
+  cursor?: Prisma.TempVoiceAccessWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TempVoiceAccessScalarFieldEnum | Prisma.TempVoiceAccessScalarFieldEnum[]
 }
 
 /**

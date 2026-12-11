@@ -1,3 +1,4 @@
+import { brBuilder } from "../../../../lib/text.js"
 import { createResponder } from "#base"
 import {
   isValidNumber,
@@ -11,7 +12,7 @@ import {
 import { prisma } from "#database"
 import { SelectInputModalData } from "#types"
 import { ResponderType } from "@constatic/base"
-import { brBuilder, createContainer, createSection } from "@magicyan/discord"
+import { createContainer, createSection } from "@magicyan/discord"
 import { ModalSubmitInteraction } from "discord.js"
 
 type FormData = {
@@ -92,12 +93,26 @@ createResponder({
   types: [ResponderType.Modal],
 
   async run(interaction: ModalSubmitInteraction, { action, systemId }) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
+    if (systemId !== "_") {
+      const system = await prisma.tempVoiceSystem.findUnique({ where: { id: systemId } })
+      if (!system || system.guildId !== interaction.guild.id) {
+        await interaction.reply({ content: "Sistema não encontrado neste servidor.", flags: ["Ephemeral"] }); return
+      }
+    }
     const fields = interaction.fields
 
     const formData: FormData = {
-      name: fields.getTextInputValue("name"),
+      name: fields.getTextInputValue("name").trim(),
       category: (fields.getField("category") as SelectInputModalData).values[0],
       delayValue: fields.getTextInputValue("delete_delay"),
+    }
+
+    const category = interaction.guild.channels.cache.get(formData.category)
+    if (!formData.name || formData.name.length > 100 || category?.type !== 4) {
+      await interaction.reply({ content: "Informe nome de 1–100 caracteres e uma categoria deste servidor.", flags: ["Ephemeral"] }); return
     }
 
     if (formData.delayValue && !isValidNumber(formData.delayValue)) {

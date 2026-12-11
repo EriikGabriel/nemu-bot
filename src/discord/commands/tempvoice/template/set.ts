@@ -1,5 +1,6 @@
 import {
   createBitrateInput,
+  createPrivacyInput,
   createNameTemplateInput,
   createUserLimitInput,
 } from "#commands/tempvoice/template/helpers.js"
@@ -32,16 +33,16 @@ group.subcommand({
   ],
 
   async run(interaction) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
     const { options, guild } = interaction
 
     const systemName = options.getString("system", true)
     const templateType = options.getString("type", true)
 
     const system = await prisma.tempVoiceSystem.findUnique({
-      where: {
-        guildId: guild.id,
-        name: systemName,
-      },
+      where: { guildId_name: { guildId: guild.id, name: systemName } },
       include: {
         templates: {
           where: {
@@ -68,6 +69,7 @@ group.subcommand({
       title: `Definir template ${templateType}`,
       customId: `tempvoice/template/set/${system.id}/${templateType}`,
       components: createModalFields(
+        createPrivacyInput(existingTemplate?.privacy ?? (templateType === "GAMES" ? "OPEN" : "CLOSED")),
         createNameTemplateInput(
           existingTemplate?.nameTemplate,
           templateType === "GAMES"

@@ -1,10 +1,11 @@
+import { brBuilder } from "../../../../lib/text.js"
 import {
   createJoinChannelAddedContainer,
   createSystemNotFoundContainer,
   createTemplateNotFoundContainer,
 } from "#components"
 import { prisma } from "#database"
-import { brBuilder, createContainer, createSection } from "@magicyan/discord"
+import { createContainer, createSection } from "@magicyan/discord"
 import { ApplicationCommandOptionType, ChannelType } from "discord.js"
 import group from "./group.js"
 
@@ -41,6 +42,9 @@ group.subcommand({
   ],
 
   async run(interaction) {
+    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
+      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    }
     const { options, guild } = interaction
 
     const systemName = options.getString("system", true)
@@ -50,10 +54,7 @@ group.subcommand({
       | "QUARTINHOS"
 
     const system = await prisma.tempVoiceSystem.findUnique({
-      where: {
-        guildId: guild.id,
-        name: systemName,
-      },
+      where: { guildId_name: { guildId: guild.id, name: systemName } },
       include: {
         templates: {
           where: {

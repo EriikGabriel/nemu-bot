@@ -56,7 +56,15 @@ export const ModelName = {
   TempVoiceSystem: 'TempVoiceSystem',
   TempVoiceJoinChannel: 'TempVoiceJoinChannel',
   TempVoiceTemplate: 'TempVoiceTemplate',
-  TempVoiceChannel: 'TempVoiceChannel'
+  TempVoiceChannel: 'TempVoiceChannel',
+  TempVoiceAccess: 'TempVoiceAccess',
+  Festivity: 'Festivity',
+  FestivitySettings: 'FestivitySettings',
+  CinemaSettings: 'CinemaSettings',
+  CinemaMovie: 'CinemaMovie',
+  CinemaPoll: 'CinemaPoll',
+  CinemaOption: 'CinemaOption',
+  CinemaVote: 'CinemaVote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -128,6 +136,7 @@ export const TempVoiceTemplateScalarFieldEnum = {
   id: 'id',
   type: 'type',
   nameTemplate: 'nameTemplate',
+  privacy: 'privacy',
   userLimit: 'userLimit',
   bitrate: 'bitrate',
   createdAt: 'createdAt',
@@ -143,12 +152,115 @@ export const TempVoiceChannelScalarFieldEnum = {
   systemId: 'systemId',
   channelId: 'channelId',
   ownerId: 'ownerId',
+  privacy: 'privacy',
+  panelMessageId: 'panelMessageId',
   templateType: 'templateType',
   createdAt: 'createdAt',
   lastActiveAt: 'lastActiveAt'
 } as const
 
 export type TempVoiceChannelScalarFieldEnum = (typeof TempVoiceChannelScalarFieldEnum)[keyof typeof TempVoiceChannelScalarFieldEnum]
+
+
+export const TempVoiceAccessScalarFieldEnum = {
+  channelId: 'channelId',
+  userId: 'userId',
+  kind: 'kind'
+} as const
+
+export type TempVoiceAccessScalarFieldEnum = (typeof TempVoiceAccessScalarFieldEnum)[keyof typeof TempVoiceAccessScalarFieldEnum]
+
+
+export const FestivityScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  name: 'name',
+  startDay: 'startDay',
+  endDay: 'endDay',
+  image: 'image',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FestivityScalarFieldEnum = (typeof FestivityScalarFieldEnum)[keyof typeof FestivityScalarFieldEnum]
+
+
+export const FestivitySettingsScalarFieldEnum = {
+  guildId: 'guildId',
+  defaultImage: 'defaultImage',
+  defaultKey: 'defaultKey',
+  previewImage: 'previewImage',
+  previewUntil: 'previewUntil',
+  appliedKey: 'appliedKey',
+  appliedIcon: 'appliedIcon'
+} as const
+
+export type FestivitySettingsScalarFieldEnum = (typeof FestivitySettingsScalarFieldEnum)[keyof typeof FestivitySettingsScalarFieldEnum]
+
+
+export const CinemaSettingsScalarFieldEnum = {
+  guildId: 'guildId',
+  channelId: 'channelId',
+  voiceChannelId: 'voiceChannelId',
+  posterMessageId: 'posterMessageId'
+} as const
+
+export type CinemaSettingsScalarFieldEnum = (typeof CinemaSettingsScalarFieldEnum)[keyof typeof CinemaSettingsScalarFieldEnum]
+
+
+export const CinemaMovieScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  tmdbId: 'tmdbId',
+  title: 'title',
+  year: 'year',
+  overview: 'overview',
+  runtime: 'runtime',
+  posterUrl: 'posterUrl',
+  trailerUrl: 'trailerUrl'
+} as const
+
+export type CinemaMovieScalarFieldEnum = (typeof CinemaMovieScalarFieldEnum)[keyof typeof CinemaMovieScalarFieldEnum]
+
+
+export const CinemaPollScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  channelId: 'channelId',
+  voiceChannelId: 'voiceChannelId',
+  endsAt: 'endsAt',
+  sessionAt: 'sessionAt',
+  status: 'status',
+  winnerId: 'winnerId',
+  messageId: 'messageId',
+  needsPublish: 'needsPublish',
+  createdAt: 'createdAt'
+} as const
+
+export type CinemaPollScalarFieldEnum = (typeof CinemaPollScalarFieldEnum)[keyof typeof CinemaPollScalarFieldEnum]
+
+
+export const CinemaOptionScalarFieldEnum = {
+  id: 'id',
+  pollId: 'pollId',
+  tmdbId: 'tmdbId',
+  title: 'title',
+  year: 'year',
+  overview: 'overview',
+  runtime: 'runtime',
+  posterUrl: 'posterUrl',
+  trailerUrl: 'trailerUrl'
+} as const
+
+export type CinemaOptionScalarFieldEnum = (typeof CinemaOptionScalarFieldEnum)[keyof typeof CinemaOptionScalarFieldEnum]
+
+
+export const CinemaVoteScalarFieldEnum = {
+  pollId: 'pollId',
+  userId: 'userId',
+  optionId: 'optionId'
+} as const
+
+export type CinemaVoteScalarFieldEnum = (typeof CinemaVoteScalarFieldEnum)[keyof typeof CinemaVoteScalarFieldEnum]
 
 
 export const SortOrder = {

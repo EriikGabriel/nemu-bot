@@ -1,4 +1,5 @@
-import { brBuilder, createContainer, createSection } from "@magicyan/discord"
+import { brBuilder } from "../../../lib/text.js"
+import { createContainer, createSection } from "@magicyan/discord"
 
 /**
  * Container para confirmação de configuração de canal de aniversário

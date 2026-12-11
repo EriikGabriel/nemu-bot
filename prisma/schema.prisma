@@ -1,5 +1,5 @@
 generator client {
-  provider = "prisma-client-js"
+  provider = "prisma-client"
   output   = "../src/database/prisma"
 }
 
@@ -30,7 +30,7 @@ model GuildConfig {
 model TempVoiceSystem {
   id          String                 @id @default(uuid())
   guildId     String
-  name        String                 @unique
+  name        String
   categoryId  String
   enabled     Boolean                @default(true)
   deleteDelay Int                    @default(0)
@@ -42,6 +42,7 @@ model TempVoiceSystem {
   templates   TempVoiceTemplate[]
 
   @@index([guildId])
+  @@unique([guildId, name])
 }
 
 model TempVoiceJoinChannel {
@@ -60,6 +61,7 @@ model TempVoiceTemplate {
   id           String          @id @default(uuid())
   type         TempVoiceType
   nameTemplate String
+  privacy      String @default("OPEN")
   userLimit    Int?
   bitrate      Int?
   createdAt    DateTime        @default(now())
@@ -75,6 +77,9 @@ model TempVoiceChannel {
   systemId     String
   channelId    String          @unique
   ownerId      String
+  privacy      String @default("OPEN")
+  panelMessageId String?
+  access       TempVoiceAccess[]
   templateType TempVoiceType
   createdAt    DateTime        @default(now())
   lastActiveAt DateTime        @default(now())
@@ -86,4 +91,96 @@ model TempVoiceChannel {
 enum TempVoiceType {
   GAMES
   QUARTINHOS
+}
+
+model TempVoiceAccess {
+  channelId String
+  userId String
+  kind String
+  channel TempVoiceChannel @relation(fields: [channelId], references: [channelId], onDelete: Cascade)
+  @@id([channelId, userId])
+}
+
+model Festivity {
+  id String @id @default(uuid())
+  guildId String
+  name String
+  startDay Int
+  endDay Int
+  image String
+  updatedAt DateTime @updatedAt
+  @@unique([guildId, name])
+  @@index([guildId])
+}
+
+model FestivitySettings {
+  guildId String @id
+  defaultImage String?
+  defaultKey String?
+  previewImage String?
+  previewUntil DateTime?
+  appliedKey String?
+  appliedIcon String?
+}
+
+model CinemaSettings {
+  guildId String @id
+  channelId String
+  voiceChannelId String?
+  posterMessageId String?
+}
+
+model CinemaMovie {
+  id String @id @default(uuid())
+  guildId String
+  tmdbId Int
+  title String
+  year String
+  overview String
+  runtime Int?
+  posterUrl String?
+  trailerUrl String?
+  @@unique([guildId, tmdbId])
+}
+
+model CinemaPoll {
+  id String @id @default(uuid())
+  guildId String
+  channelId String
+  voiceChannelId String?
+  endsAt DateTime
+  sessionAt DateTime
+  status String @default("OPEN")
+  winnerId String?
+  messageId String?
+  needsPublish Boolean @default(true)
+  createdAt DateTime @default(now())
+  options CinemaOption[]
+  votes CinemaVote[]
+  @@index([guildId, createdAt])
+  @@index([status, endsAt])
+}
+
+model CinemaOption {
+  id String @id @default(uuid())
+  pollId String
+  poll CinemaPoll @relation(fields:[pollId], references:[id], onDelete:Cascade)
+  tmdbId Int
+  title String
+  year String
+  overview String
+  runtime Int?
+  posterUrl String?
+  trailerUrl String?
+  votes CinemaVote[]
+  @@unique([pollId, tmdbId])
+}
+
+model CinemaVote {
+  pollId String
+  userId String
+  optionId String
+  poll CinemaPoll @relation(fields:[pollId], references:[id], onDelete:Cascade)
+  option CinemaOption @relation(fields:[optionId], references:[id], onDelete:Cascade)
+  @@id([pollId, userId])
 }

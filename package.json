@@ -3,20 +3,27 @@
   "type": "module",
   "main": "build/index.js",
   "scripts": {
-    "check": "tsc --noEmit && echo ✔ Ok",
-    "build": "tsup",
+    "check": "tsc --noEmit && echo \u2714 Ok",
+    "build": "prisma generate && tsup",
     "dev": "tsx --env-file=.env ./src/index.ts",
     "dev:dev": "tsx --env-file=.env.dev ./src/index.ts",
     "watch": "tsx --watch --env-file=.env ./src/index.ts",
     "watch:dev": "tsx --watch --env-file=.env.dev ./src/index.ts",
     "start": "node --env-file=.env build/index.js",
-    "start:dev": "node --env-file=.env.dev build/index.js"
+    "start:local": "pnpm start",
+    "start:dev": "node --env-file=.env.dev build/index.js",
+    "test:tempvoice": "pnpm build && node --test --test-isolation=none tests/tempvoice.test.mjs",
+    "test:festivity": "pnpm build && node --test --test-isolation=none tests/festivity.test.mjs",
+    "test:cinema": "pnpm build && node --test --test-isolation=none tests/cinema.test.mjs"
   },
   "dependencies": {
     "@constatic/base": "^0.0.2",
     "@magicyan/discord": "1.7.0",
-    "@prisma/adapter-pg": "^7.2.0",
-    "@prisma/client": "^7.2.0",
+    "@neon/config": "^1.14.18",
+    "@neon/env": "^2.1.21",
+    "@prisma/adapter-pg": "7.2.0",
+    "@prisma/client": "7.2.0",
+    "@rafaelhdsv/keep-alive": "^1.0.2",
     "chalk": "5.6.2",
     "discord.js": "14.25.1",
     "node-cron": "^4.2.1",
@@ -27,7 +34,7 @@
   "devDependencies": {
     "@types/node": "22.16.4",
     "dotenv": "^17.2.3",
-    "prisma": "^7.2.0",
+    "prisma": "7.2.0",
     "tsup": "^8.3.5",
     "tsx": "4.19.3",
     "typescript": "5.9.3"
@@ -53,6 +60,9 @@
     ],
     "#tools": [
       "./build/tools/index.js"
+    ],
+    "#components": [
+      "./build/discord/components/index.js"
     ],
     "#lib/*": [
       "./build/lib/*"

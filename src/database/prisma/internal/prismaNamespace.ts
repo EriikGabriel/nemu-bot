@@ -389,7 +389,15 @@ export const ModelName = {
   TempVoiceSystem: 'TempVoiceSystem',
   TempVoiceJoinChannel: 'TempVoiceJoinChannel',
   TempVoiceTemplate: 'TempVoiceTemplate',
-  TempVoiceChannel: 'TempVoiceChannel'
+  TempVoiceChannel: 'TempVoiceChannel',
+  TempVoiceAccess: 'TempVoiceAccess',
+  Festivity: 'Festivity',
+  FestivitySettings: 'FestivitySettings',
+  CinemaSettings: 'CinemaSettings',
+  CinemaMovie: 'CinemaMovie',
+  CinemaPoll: 'CinemaPoll',
+  CinemaOption: 'CinemaOption',
+  CinemaVote: 'CinemaVote'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -405,7 +413,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "birthday" | "guildConfig" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel"
+    modelProps: "birthday" | "guildConfig" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceAccess" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -853,6 +861,598 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TempVoiceAccess: {
+      payload: Prisma.$TempVoiceAccessPayload<ExtArgs>
+      fields: Prisma.TempVoiceAccessFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TempVoiceAccessFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TempVoiceAccessFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>
+        }
+        findFirst: {
+          args: Prisma.TempVoiceAccessFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TempVoiceAccessFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>
+        }
+        findMany: {
+          args: Prisma.TempVoiceAccessFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>[]
+        }
+        create: {
+          args: Prisma.TempVoiceAccessCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>
+        }
+        createMany: {
+          args: Prisma.TempVoiceAccessCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TempVoiceAccessCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>[]
+        }
+        delete: {
+          args: Prisma.TempVoiceAccessDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>
+        }
+        update: {
+          args: Prisma.TempVoiceAccessUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>
+        }
+        deleteMany: {
+          args: Prisma.TempVoiceAccessDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TempVoiceAccessUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TempVoiceAccessUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>[]
+        }
+        upsert: {
+          args: Prisma.TempVoiceAccessUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceAccessPayload>
+        }
+        aggregate: {
+          args: Prisma.TempVoiceAccessAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTempVoiceAccess>
+        }
+        groupBy: {
+          args: Prisma.TempVoiceAccessGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TempVoiceAccessGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TempVoiceAccessCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TempVoiceAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    Festivity: {
+      payload: Prisma.$FestivityPayload<ExtArgs>
+      fields: Prisma.FestivityFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FestivityFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FestivityFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>
+        }
+        findFirst: {
+          args: Prisma.FestivityFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FestivityFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>
+        }
+        findMany: {
+          args: Prisma.FestivityFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>[]
+        }
+        create: {
+          args: Prisma.FestivityCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>
+        }
+        createMany: {
+          args: Prisma.FestivityCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FestivityCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>[]
+        }
+        delete: {
+          args: Prisma.FestivityDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>
+        }
+        update: {
+          args: Prisma.FestivityUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>
+        }
+        deleteMany: {
+          args: Prisma.FestivityDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FestivityUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FestivityUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>[]
+        }
+        upsert: {
+          args: Prisma.FestivityUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivityPayload>
+        }
+        aggregate: {
+          args: Prisma.FestivityAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFestivity>
+        }
+        groupBy: {
+          args: Prisma.FestivityGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FestivityGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FestivityCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FestivityCountAggregateOutputType> | number
+        }
+      }
+    }
+    FestivitySettings: {
+      payload: Prisma.$FestivitySettingsPayload<ExtArgs>
+      fields: Prisma.FestivitySettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.FestivitySettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.FestivitySettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.FestivitySettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.FestivitySettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>
+        }
+        findMany: {
+          args: Prisma.FestivitySettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>[]
+        }
+        create: {
+          args: Prisma.FestivitySettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>
+        }
+        createMany: {
+          args: Prisma.FestivitySettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.FestivitySettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.FestivitySettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>
+        }
+        update: {
+          args: Prisma.FestivitySettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.FestivitySettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.FestivitySettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.FestivitySettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.FestivitySettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$FestivitySettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.FestivitySettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateFestivitySettings>
+        }
+        groupBy: {
+          args: Prisma.FestivitySettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FestivitySettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.FestivitySettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.FestivitySettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    CinemaSettings: {
+      payload: Prisma.$CinemaSettingsPayload<ExtArgs>
+      fields: Prisma.CinemaSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CinemaSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CinemaSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.CinemaSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CinemaSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.CinemaSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.CinemaSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.CinemaSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CinemaSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.CinemaSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>
+        }
+        update: {
+          args: Prisma.CinemaSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.CinemaSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CinemaSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CinemaSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.CinemaSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.CinemaSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCinemaSettings>
+        }
+        groupBy: {
+          args: Prisma.CinemaSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CinemaSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    CinemaMovie: {
+      payload: Prisma.$CinemaMoviePayload<ExtArgs>
+      fields: Prisma.CinemaMovieFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CinemaMovieFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CinemaMovieFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>
+        }
+        findFirst: {
+          args: Prisma.CinemaMovieFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CinemaMovieFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>
+        }
+        findMany: {
+          args: Prisma.CinemaMovieFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>[]
+        }
+        create: {
+          args: Prisma.CinemaMovieCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>
+        }
+        createMany: {
+          args: Prisma.CinemaMovieCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CinemaMovieCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>[]
+        }
+        delete: {
+          args: Prisma.CinemaMovieDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>
+        }
+        update: {
+          args: Prisma.CinemaMovieUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>
+        }
+        deleteMany: {
+          args: Prisma.CinemaMovieDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CinemaMovieUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CinemaMovieUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>[]
+        }
+        upsert: {
+          args: Prisma.CinemaMovieUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaMoviePayload>
+        }
+        aggregate: {
+          args: Prisma.CinemaMovieAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCinemaMovie>
+        }
+        groupBy: {
+          args: Prisma.CinemaMovieGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaMovieGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CinemaMovieCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaMovieCountAggregateOutputType> | number
+        }
+      }
+    }
+    CinemaPoll: {
+      payload: Prisma.$CinemaPollPayload<ExtArgs>
+      fields: Prisma.CinemaPollFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CinemaPollFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CinemaPollFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>
+        }
+        findFirst: {
+          args: Prisma.CinemaPollFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CinemaPollFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>
+        }
+        findMany: {
+          args: Prisma.CinemaPollFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>[]
+        }
+        create: {
+          args: Prisma.CinemaPollCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>
+        }
+        createMany: {
+          args: Prisma.CinemaPollCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CinemaPollCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>[]
+        }
+        delete: {
+          args: Prisma.CinemaPollDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>
+        }
+        update: {
+          args: Prisma.CinemaPollUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>
+        }
+        deleteMany: {
+          args: Prisma.CinemaPollDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CinemaPollUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CinemaPollUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>[]
+        }
+        upsert: {
+          args: Prisma.CinemaPollUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaPollPayload>
+        }
+        aggregate: {
+          args: Prisma.CinemaPollAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCinemaPoll>
+        }
+        groupBy: {
+          args: Prisma.CinemaPollGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaPollGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CinemaPollCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaPollCountAggregateOutputType> | number
+        }
+      }
+    }
+    CinemaOption: {
+      payload: Prisma.$CinemaOptionPayload<ExtArgs>
+      fields: Prisma.CinemaOptionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CinemaOptionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CinemaOptionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>
+        }
+        findFirst: {
+          args: Prisma.CinemaOptionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CinemaOptionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>
+        }
+        findMany: {
+          args: Prisma.CinemaOptionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>[]
+        }
+        create: {
+          args: Prisma.CinemaOptionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>
+        }
+        createMany: {
+          args: Prisma.CinemaOptionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CinemaOptionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>[]
+        }
+        delete: {
+          args: Prisma.CinemaOptionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>
+        }
+        update: {
+          args: Prisma.CinemaOptionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CinemaOptionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CinemaOptionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CinemaOptionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CinemaOptionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaOptionPayload>
+        }
+        aggregate: {
+          args: Prisma.CinemaOptionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCinemaOption>
+        }
+        groupBy: {
+          args: Prisma.CinemaOptionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaOptionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CinemaOptionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaOptionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CinemaVote: {
+      payload: Prisma.$CinemaVotePayload<ExtArgs>
+      fields: Prisma.CinemaVoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CinemaVoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CinemaVoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>
+        }
+        findFirst: {
+          args: Prisma.CinemaVoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CinemaVoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>
+        }
+        findMany: {
+          args: Prisma.CinemaVoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>[]
+        }
+        create: {
+          args: Prisma.CinemaVoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>
+        }
+        createMany: {
+          args: Prisma.CinemaVoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CinemaVoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>[]
+        }
+        delete: {
+          args: Prisma.CinemaVoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>
+        }
+        update: {
+          args: Prisma.CinemaVoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>
+        }
+        deleteMany: {
+          args: Prisma.CinemaVoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CinemaVoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CinemaVoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>[]
+        }
+        upsert: {
+          args: Prisma.CinemaVoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaVotePayload>
+        }
+        aggregate: {
+          args: Prisma.CinemaVoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCinemaVote>
+        }
+        groupBy: {
+          args: Prisma.CinemaVoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaVoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CinemaVoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaVoteCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -945,6 +1545,7 @@ export const TempVoiceTemplateScalarFieldEnum = {
   id: 'id',
   type: 'type',
   nameTemplate: 'nameTemplate',
+  privacy: 'privacy',
   userLimit: 'userLimit',
   bitrate: 'bitrate',
   createdAt: 'createdAt',
@@ -960,12 +1561,115 @@ export const TempVoiceChannelScalarFieldEnum = {
   systemId: 'systemId',
   channelId: 'channelId',
   ownerId: 'ownerId',
+  privacy: 'privacy',
+  panelMessageId: 'panelMessageId',
   templateType: 'templateType',
   createdAt: 'createdAt',
   lastActiveAt: 'lastActiveAt'
 } as const
 
 export type TempVoiceChannelScalarFieldEnum = (typeof TempVoiceChannelScalarFieldEnum)[keyof typeof TempVoiceChannelScalarFieldEnum]
+
+
+export const TempVoiceAccessScalarFieldEnum = {
+  channelId: 'channelId',
+  userId: 'userId',
+  kind: 'kind'
+} as const
+
+export type TempVoiceAccessScalarFieldEnum = (typeof TempVoiceAccessScalarFieldEnum)[keyof typeof TempVoiceAccessScalarFieldEnum]
+
+
+export const FestivityScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  name: 'name',
+  startDay: 'startDay',
+  endDay: 'endDay',
+  image: 'image',
+  updatedAt: 'updatedAt'
+} as const
+
+export type FestivityScalarFieldEnum = (typeof FestivityScalarFieldEnum)[keyof typeof FestivityScalarFieldEnum]
+
+
+export const FestivitySettingsScalarFieldEnum = {
+  guildId: 'guildId',
+  defaultImage: 'defaultImage',
+  defaultKey: 'defaultKey',
+  previewImage: 'previewImage',
+  previewUntil: 'previewUntil',
+  appliedKey: 'appliedKey',
+  appliedIcon: 'appliedIcon'
+} as const
+
+export type FestivitySettingsScalarFieldEnum = (typeof FestivitySettingsScalarFieldEnum)[keyof typeof FestivitySettingsScalarFieldEnum]
+
+
+export const CinemaSettingsScalarFieldEnum = {
+  guildId: 'guildId',
+  channelId: 'channelId',
+  voiceChannelId: 'voiceChannelId',
+  posterMessageId: 'posterMessageId'
+} as const
+
+export type CinemaSettingsScalarFieldEnum = (typeof CinemaSettingsScalarFieldEnum)[keyof typeof CinemaSettingsScalarFieldEnum]
+
+
+export const CinemaMovieScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  tmdbId: 'tmdbId',
+  title: 'title',
+  year: 'year',
+  overview: 'overview',
+  runtime: 'runtime',
+  posterUrl: 'posterUrl',
+  trailerUrl: 'trailerUrl'
+} as const
+
+export type CinemaMovieScalarFieldEnum = (typeof CinemaMovieScalarFieldEnum)[keyof typeof CinemaMovieScalarFieldEnum]
+
+
+export const CinemaPollScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  channelId: 'channelId',
+  voiceChannelId: 'voiceChannelId',
+  endsAt: 'endsAt',
+  sessionAt: 'sessionAt',
+  status: 'status',
+  winnerId: 'winnerId',
+  messageId: 'messageId',
+  needsPublish: 'needsPublish',
+  createdAt: 'createdAt'
+} as const
+
+export type CinemaPollScalarFieldEnum = (typeof CinemaPollScalarFieldEnum)[keyof typeof CinemaPollScalarFieldEnum]
+
+
+export const CinemaOptionScalarFieldEnum = {
+  id: 'id',
+  pollId: 'pollId',
+  tmdbId: 'tmdbId',
+  title: 'title',
+  year: 'year',
+  overview: 'overview',
+  runtime: 'runtime',
+  posterUrl: 'posterUrl',
+  trailerUrl: 'trailerUrl'
+} as const
+
+export type CinemaOptionScalarFieldEnum = (typeof CinemaOptionScalarFieldEnum)[keyof typeof CinemaOptionScalarFieldEnum]
+
+
+export const CinemaVoteScalarFieldEnum = {
+  pollId: 'pollId',
+  userId: 'userId',
+  optionId: 'optionId'
+} as const
+
+export type CinemaVoteScalarFieldEnum = (typeof CinemaVoteScalarFieldEnum)[keyof typeof CinemaVoteScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1175,6 +1879,14 @@ export type GlobalOmitConfig = {
   tempVoiceJoinChannel?: Prisma.TempVoiceJoinChannelOmit
   tempVoiceTemplate?: Prisma.TempVoiceTemplateOmit
   tempVoiceChannel?: Prisma.TempVoiceChannelOmit
+  tempVoiceAccess?: Prisma.TempVoiceAccessOmit
+  festivity?: Prisma.FestivityOmit
+  festivitySettings?: Prisma.FestivitySettingsOmit
+  cinemaSettings?: Prisma.CinemaSettingsOmit
+  cinemaMovie?: Prisma.CinemaMovieOmit
+  cinemaPoll?: Prisma.CinemaPollOmit
+  cinemaOption?: Prisma.CinemaOptionOmit
+  cinemaVote?: Prisma.CinemaVoteOmit
 }
 
 /* Types for Logging */

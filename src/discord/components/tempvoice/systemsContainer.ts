@@ -1,9 +1,5 @@
-import {
-  brBuilder,
-  createContainer,
-  createEmbed,
-  createSection,
-} from "@magicyan/discord"
+import { brBuilder } from "../../../lib/text.js"
+import { createContainer, createEmbed, createSection } from "@magicyan/discord"
 
 /**
  * Container para lista de sistemas

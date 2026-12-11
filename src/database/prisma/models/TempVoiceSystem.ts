@@ -263,11 +263,12 @@ export type TempVoiceSystemOrderByWithRelationInput = {
 
 export type TempVoiceSystemWhereUniqueInput = Prisma.AtLeast<{
   id?: string
-  name?: string
+  guildId_name?: Prisma.TempVoiceSystemGuildIdNameCompoundUniqueInput
   AND?: Prisma.TempVoiceSystemWhereInput | Prisma.TempVoiceSystemWhereInput[]
   OR?: Prisma.TempVoiceSystemWhereInput[]
   NOT?: Prisma.TempVoiceSystemWhereInput | Prisma.TempVoiceSystemWhereInput[]
   guildId?: Prisma.StringFilter<"TempVoiceSystem"> | string
+  name?: Prisma.StringFilter<"TempVoiceSystem"> | string
   categoryId?: Prisma.StringFilter<"TempVoiceSystem"> | string
   enabled?: Prisma.BoolFilter<"TempVoiceSystem"> | boolean
   deleteDelay?: Prisma.IntFilter<"TempVoiceSystem"> | number
@@ -277,7 +278,7 @@ export type TempVoiceSystemWhereUniqueInput = Prisma.AtLeast<{
   joins?: Prisma.TempVoiceJoinChannelListRelationFilter
   guild?: Prisma.XOR<Prisma.GuildConfigScalarRelationFilter, Prisma.GuildConfigWhereInput>
   templates?: Prisma.TempVoiceTemplateListRelationFilter
-}, "id" | "name">
+}, "id" | "guildId_name">
 
 export type TempVoiceSystemOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -405,6 +406,11 @@ export type TempVoiceSystemListRelationFilter = {
 
 export type TempVoiceSystemOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type TempVoiceSystemGuildIdNameCompoundUniqueInput = {
+  guildId: string
+  name: string
 }
 
 export type TempVoiceSystemCountOrderByAggregateInput = {

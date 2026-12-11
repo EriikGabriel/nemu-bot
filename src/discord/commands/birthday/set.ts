@@ -1,6 +1,7 @@
+import { brBuilder } from "../../../lib/text.js"
 import { createBirthdaySetContainer } from "#components"
 import { prisma } from "#database"
-import { brBuilder } from "@magicyan/discord"
+
 import { ApplicationCommandOptionType } from "discord.js"
 import { command } from "./command.js"
 import { createMonthChoices, formatBirthdayDate } from "./helpers.js"

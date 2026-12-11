@@ -40,6 +40,7 @@ export type TempVoiceTemplateMinAggregateOutputType = {
   id: string | null
   type: $Enums.TempVoiceType | null
   nameTemplate: string | null
+  privacy: string | null
   userLimit: number | null
   bitrate: number | null
   createdAt: Date | null
@@ -51,6 +52,7 @@ export type TempVoiceTemplateMaxAggregateOutputType = {
   id: string | null
   type: $Enums.TempVoiceType | null
   nameTemplate: string | null
+  privacy: string | null
   userLimit: number | null
   bitrate: number | null
   createdAt: Date | null
@@ -62,6 +64,7 @@ export type TempVoiceTemplateCountAggregateOutputType = {
   id: number
   type: number
   nameTemplate: number
+  privacy: number
   userLimit: number
   bitrate: number
   createdAt: number
@@ -85,6 +88,7 @@ export type TempVoiceTemplateMinAggregateInputType = {
   id?: true
   type?: true
   nameTemplate?: true
+  privacy?: true
   userLimit?: true
   bitrate?: true
   createdAt?: true
@@ -96,6 +100,7 @@ export type TempVoiceTemplateMaxAggregateInputType = {
   id?: true
   type?: true
   nameTemplate?: true
+  privacy?: true
   userLimit?: true
   bitrate?: true
   createdAt?: true
@@ -107,6 +112,7 @@ export type TempVoiceTemplateCountAggregateInputType = {
   id?: true
   type?: true
   nameTemplate?: true
+  privacy?: true
   userLimit?: true
   bitrate?: true
   createdAt?: true
@@ -205,6 +211,7 @@ export type TempVoiceTemplateGroupByOutputType = {
   id: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy: string
   userLimit: number | null
   bitrate: number | null
   createdAt: Date
@@ -239,6 +246,7 @@ export type TempVoiceTemplateWhereInput = {
   id?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   type?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceTemplate"> | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFilter<"TempVoiceTemplate"> | string
+  privacy?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   createdAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
@@ -251,6 +259,7 @@ export type TempVoiceTemplateOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   nameTemplate?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   bitrate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -267,6 +276,7 @@ export type TempVoiceTemplateWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.TempVoiceTemplateWhereInput | Prisma.TempVoiceTemplateWhereInput[]
   type?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceTemplate"> | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFilter<"TempVoiceTemplate"> | string
+  privacy?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   createdAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
@@ -279,6 +289,7 @@ export type TempVoiceTemplateOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   nameTemplate?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   bitrate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -298,6 +309,7 @@ export type TempVoiceTemplateScalarWhereWithAggregatesInput = {
   id?: Prisma.StringWithAggregatesFilter<"TempVoiceTemplate"> | string
   type?: Prisma.EnumTempVoiceTypeWithAggregatesFilter<"TempVoiceTemplate"> | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringWithAggregatesFilter<"TempVoiceTemplate"> | string
+  privacy?: Prisma.StringWithAggregatesFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableWithAggregatesFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableWithAggregatesFilter<"TempVoiceTemplate"> | number | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceTemplate"> | Date | string
@@ -309,6 +321,7 @@ export type TempVoiceTemplateCreateInput = {
   id?: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy?: string
   userLimit?: number | null
   bitrate?: number | null
   createdAt?: Date | string
@@ -320,6 +333,7 @@ export type TempVoiceTemplateUncheckedCreateInput = {
   id?: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy?: string
   userLimit?: number | null
   bitrate?: number | null
   createdAt?: Date | string
@@ -331,6 +345,7 @@ export type TempVoiceTemplateUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -342,6 +357,7 @@ export type TempVoiceTemplateUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -353,6 +369,7 @@ export type TempVoiceTemplateCreateManyInput = {
   id?: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy?: string
   userLimit?: number | null
   bitrate?: number | null
   createdAt?: Date | string
@@ -364,6 +381,7 @@ export type TempVoiceTemplateUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -374,6 +392,7 @@ export type TempVoiceTemplateUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -400,6 +419,7 @@ export type TempVoiceTemplateCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   nameTemplate?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrder
   bitrate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -416,6 +436,7 @@ export type TempVoiceTemplateMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   nameTemplate?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrder
   bitrate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -427,6 +448,7 @@ export type TempVoiceTemplateMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   type?: Prisma.SortOrder
   nameTemplate?: Prisma.SortOrder
+  privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrder
   bitrate?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -485,6 +507,7 @@ export type TempVoiceTemplateCreateWithoutSystemInput = {
   id?: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy?: string
   userLimit?: number | null
   bitrate?: number | null
   createdAt?: Date | string
@@ -495,6 +518,7 @@ export type TempVoiceTemplateUncheckedCreateWithoutSystemInput = {
   id?: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy?: string
   userLimit?: number | null
   bitrate?: number | null
   createdAt?: Date | string
@@ -534,6 +558,7 @@ export type TempVoiceTemplateScalarWhereInput = {
   id?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   type?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceTemplate"> | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFilter<"TempVoiceTemplate"> | string
+  privacy?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   createdAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
@@ -545,6 +570,7 @@ export type TempVoiceTemplateCreateManySystemInput = {
   id?: string
   type: $Enums.TempVoiceType
   nameTemplate: string
+  privacy?: string
   userLimit?: number | null
   bitrate?: number | null
   createdAt?: Date | string
@@ -555,6 +581,7 @@ export type TempVoiceTemplateUpdateWithoutSystemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -565,6 +592,7 @@ export type TempVoiceTemplateUncheckedUpdateWithoutSystemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -575,6 +603,7 @@ export type TempVoiceTemplateUncheckedUpdateManyWithoutSystemInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   type?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   nameTemplate?: Prisma.StringFieldUpdateOperationsInput | string
+  privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -587,6 +616,7 @@ export type TempVoiceTemplateSelect<ExtArgs extends runtime.Types.Extensions.Int
   id?: boolean
   type?: boolean
   nameTemplate?: boolean
+  privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
   createdAt?: boolean
@@ -599,6 +629,7 @@ export type TempVoiceTemplateSelectCreateManyAndReturn<ExtArgs extends runtime.T
   id?: boolean
   type?: boolean
   nameTemplate?: boolean
+  privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
   createdAt?: boolean
@@ -611,6 +642,7 @@ export type TempVoiceTemplateSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   id?: boolean
   type?: boolean
   nameTemplate?: boolean
+  privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
   createdAt?: boolean
@@ -623,6 +655,7 @@ export type TempVoiceTemplateSelectScalar = {
   id?: boolean
   type?: boolean
   nameTemplate?: boolean
+  privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
   createdAt?: boolean
@@ -630,7 +663,7 @@ export type TempVoiceTemplateSelectScalar = {
   systemId?: boolean
 }
 
-export type TempVoiceTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "nameTemplate" | "userLimit" | "bitrate" | "createdAt" | "updatedAt" | "systemId", ExtArgs["result"]["tempVoiceTemplate"]>
+export type TempVoiceTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "nameTemplate" | "privacy" | "userLimit" | "bitrate" | "createdAt" | "updatedAt" | "systemId", ExtArgs["result"]["tempVoiceTemplate"]>
 export type TempVoiceTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   system?: boolean | Prisma.TempVoiceSystemDefaultArgs<ExtArgs>
 }
@@ -650,6 +683,7 @@ export type $TempVoiceTemplatePayload<ExtArgs extends runtime.Types.Extensions.I
     id: string
     type: $Enums.TempVoiceType
     nameTemplate: string
+    privacy: string
     userLimit: number | null
     bitrate: number | null
     createdAt: Date
@@ -1082,6 +1116,7 @@ export interface TempVoiceTemplateFieldRefs {
   readonly id: Prisma.FieldRef<"TempVoiceTemplate", 'String'>
   readonly type: Prisma.FieldRef<"TempVoiceTemplate", 'TempVoiceType'>
   readonly nameTemplate: Prisma.FieldRef<"TempVoiceTemplate", 'String'>
+  readonly privacy: Prisma.FieldRef<"TempVoiceTemplate", 'String'>
   readonly userLimit: Prisma.FieldRef<"TempVoiceTemplate", 'Int'>
   readonly bitrate: Prisma.FieldRef<"TempVoiceTemplate", 'Int'>
   readonly createdAt: Prisma.FieldRef<"TempVoiceTemplate", 'DateTime'>
