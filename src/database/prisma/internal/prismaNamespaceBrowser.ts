@@ -64,7 +64,8 @@ export const ModelName = {
   CinemaMovie: 'CinemaMovie',
   CinemaPoll: 'CinemaPoll',
   CinemaOption: 'CinemaOption',
-  CinemaVote: 'CinemaVote'
+  CinemaVote: 'CinemaVote',
+  CinemaSuggestion: 'CinemaSuggestion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -261,6 +262,27 @@ export const CinemaVoteScalarFieldEnum = {
 } as const
 
 export type CinemaVoteScalarFieldEnum = (typeof CinemaVoteScalarFieldEnum)[keyof typeof CinemaVoteScalarFieldEnum]
+
+
+export const CinemaSuggestionScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  userId: 'userId',
+  tmdbId: 'tmdbId',
+  title: 'title',
+  year: 'year',
+  overview: 'overview',
+  runtime: 'runtime',
+  posterUrl: 'posterUrl',
+  trailerUrl: 'trailerUrl',
+  note: 'note',
+  status: 'status',
+  reviewedBy: 'reviewedBy',
+  createdAt: 'createdAt',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type CinemaSuggestionScalarFieldEnum = (typeof CinemaSuggestionScalarFieldEnum)[keyof typeof CinemaSuggestionScalarFieldEnum]
 
 
 export const SortOrder = {

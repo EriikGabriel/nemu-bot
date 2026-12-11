@@ -61,7 +61,7 @@ test('recupera prazo vencido após reinício e edita/fixa a mesma mensagem sem d
  const movie={id:'a',tmdbId:1,title:'Filme',year:'2026',overview:'Sinopse',runtime:90,posterUrl:null,trailerUrl:null}
  const poll={id:'poll',guildId:'guild',channelId:'channel',voiceChannelId:null,endsAt:new Date(Date.now()-10000),sessionAt:new Date(Date.now()+60000),status:'OPEN',winnerId:null,messageId:'message',needsPublish:false,options:[movie,{...movie,id:'b',tmdbId:2}],votes:[{optionId:'a'}]}
  let sends=0,pins=0,edits=0
- const message={id:'message',pinned:false,edit:async payload=>{edits++;assert.equal(payload.components.length,0);assert.match(payload.content,/EM CARTAZ/)},pin:async()=>{pins++;message.pinned=true}}
+ const message={id:'message',pinned:false,edit:async payload=>{edits++;assert.equal(payload.components.length,1);assert.equal(payload.components[0].components[0].data.custom_id,"cinema/suggest");assert.match(payload.content,/EM CARTAZ/)},pin:async()=>{pins++;message.pinned=true}}
  const channel={isTextBased:()=>true,isSendable:()=>true,isThread:()=>false,permissionsFor:()=>({has:()=>true}),messages:{fetch:async()=>message},send:async()=>{sends++;return message}}
  const guild={id:'guild',channels:{fetch:async()=>channel},members:{fetchMe:async()=>({})}}
  prisma.$transaction=async fn=>fn(prisma)

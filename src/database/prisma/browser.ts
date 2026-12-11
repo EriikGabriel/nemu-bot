@@ -87,3 +87,8 @@ export type CinemaOption = Prisma.CinemaOptionModel
  * 
  */
 export type CinemaVote = Prisma.CinemaVoteModel
+/**
+ * Model CinemaSuggestion
+ * 
+ */
+export type CinemaSuggestion = Prisma.CinemaSuggestionModel

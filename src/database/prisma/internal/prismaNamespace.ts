@@ -397,7 +397,8 @@ export const ModelName = {
   CinemaMovie: 'CinemaMovie',
   CinemaPoll: 'CinemaPoll',
   CinemaOption: 'CinemaOption',
-  CinemaVote: 'CinemaVote'
+  CinemaVote: 'CinemaVote',
+  CinemaSuggestion: 'CinemaSuggestion'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -413,7 +414,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "birthday" | "guildConfig" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceAccess" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote"
+    modelProps: "birthday" | "guildConfig" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceAccess" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1453,6 +1454,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    CinemaSuggestion: {
+      payload: Prisma.$CinemaSuggestionPayload<ExtArgs>
+      fields: Prisma.CinemaSuggestionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CinemaSuggestionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CinemaSuggestionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>
+        }
+        findFirst: {
+          args: Prisma.CinemaSuggestionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CinemaSuggestionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>
+        }
+        findMany: {
+          args: Prisma.CinemaSuggestionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>[]
+        }
+        create: {
+          args: Prisma.CinemaSuggestionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>
+        }
+        createMany: {
+          args: Prisma.CinemaSuggestionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CinemaSuggestionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>[]
+        }
+        delete: {
+          args: Prisma.CinemaSuggestionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>
+        }
+        update: {
+          args: Prisma.CinemaSuggestionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CinemaSuggestionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CinemaSuggestionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CinemaSuggestionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CinemaSuggestionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CinemaSuggestionPayload>
+        }
+        aggregate: {
+          args: Prisma.CinemaSuggestionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCinemaSuggestion>
+        }
+        groupBy: {
+          args: Prisma.CinemaSuggestionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaSuggestionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CinemaSuggestionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CinemaSuggestionCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1672,6 +1747,27 @@ export const CinemaVoteScalarFieldEnum = {
 export type CinemaVoteScalarFieldEnum = (typeof CinemaVoteScalarFieldEnum)[keyof typeof CinemaVoteScalarFieldEnum]
 
 
+export const CinemaSuggestionScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  userId: 'userId',
+  tmdbId: 'tmdbId',
+  title: 'title',
+  year: 'year',
+  overview: 'overview',
+  runtime: 'runtime',
+  posterUrl: 'posterUrl',
+  trailerUrl: 'trailerUrl',
+  note: 'note',
+  status: 'status',
+  reviewedBy: 'reviewedBy',
+  createdAt: 'createdAt',
+  reviewedAt: 'reviewedAt'
+} as const
+
+export type CinemaSuggestionScalarFieldEnum = (typeof CinemaSuggestionScalarFieldEnum)[keyof typeof CinemaSuggestionScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1887,6 +1983,7 @@ export type GlobalOmitConfig = {
   cinemaPoll?: Prisma.CinemaPollOmit
   cinemaOption?: Prisma.CinemaOptionOmit
   cinemaVote?: Prisma.CinemaVoteOmit
+  cinemaSuggestion?: Prisma.CinemaSuggestionOmit
 }
 
 /* Types for Logging */

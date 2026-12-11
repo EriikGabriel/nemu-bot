@@ -180,33 +180,74 @@ Configure o ícone padrão antes de começar. Se não houver padrão salvo, o pr
 
 Para testar: salve o padrão, cadastre Natal, use `/festivity preview name:Natal` e depois `/festivity test name:Natal minutes:1`. Em até um minuto após expirar o prazo, deve voltar à festividade de hoje ou ao ícone padrão. Reiniciar durante o teste deve respeitar o prazo salvo. Execute `pnpm test:festivity` para validar regras de data, sobreposição, fuso e restauração sem modificar ícones reais.
 
-## Cinema: seleção, votação e filme em cartaz
+## Cinema: organização privada, indicações e votação pública
 
-Configure um canal de texto e, opcionalmente, uma sala de voz na categoria que você deseja usar como cinema. Os comandos de organização `/cinema` exigem **Gerenciar servidor**. Os membros comuns votam pelo menu da mensagem pública, sem precisar dessa permissão.
+O canal do cinema mostra a votação, o resultado e o filme em cartaz. Busca, seleção, prévias, revisão de indicações e confirmações são **mensagens privadas do Discord (ephemeral)**. A seleção só aparece para o público depois da confirmação de publicação.
 
-Para pesquisar títulos e carregar pôsteres e informações em português, crie uma conta no [TMDB](https://www.themoviedb.org/settings/api) e obtenha o **API Read Access Token**. Defina `TMDB_READ_ACCESS_TOKEN` no `.env` local e nos secrets do Render. É o token Bearer de leitura, não a API key curta. Reinicie o processo depois de configurar. Os demais recursos do bot continuam funcionando sem esse token; as votações de filmes já salvos também não dependem de novas consultas ao TMDB.
+Comece com `/cinema setup channel:#cinema voice:Sala-de-cinema` e abra `/cinema panel`. O painel reúne busca, seleção, fila de indicações, preparação de votação, desempate e sincronização. O bot e a organização precisam das permissões indicadas abaixo; membros comuns podem indicar e votar.
 
-| Comando | Função | Exemplo |
-| --- | --- | --- |
-| `/cinema setup` | Define canal de texto e sala de voz existentes. | `/cinema setup channel:#cinema voice:Sala-de-cinema` |
-| `/cinema search` | Pesquisa títulos e abre menu privado para escolher a versão correta. Ao escolher, salva e publica o cartaz. | `/cinema search query:Interestelar` |
-| `/cinema add` | Salva pelo ID do TMDB e publica um cartaz com sinopse, ano, duração e trailer quando disponíveis. | `/cinema add movie_id:157336` |
-| `/cinema list` | Lista a seleção e os IDs para organizar a próxima votação. | `/cinema list` |
-| `/cinema remove` | Remove da seleção futura. Votações já abertas e mensagens antigas não mudam. | `/cinema remove movie_id:157336` |
-| `/cinema open` | Abre votação com todos os 2–10 filmes da seleção. `duration` é em minutos, de 1 a 10080 (7 dias). | `/cinema open duration:1440 session:2027-01-20 20:30` |
-| `/cinema status` | Mostra a votação mais recente e sincroniza sua mensagem, repetindo publicação que falhou. | `/cinema status` |
-| `/cinema close` | Encerra e apura imediatamente, sem aguardar o prazo. | `/cinema close` |
-| `/cinema choose` | Resolve empate escolhendo um dos empatados; sem votos, aceita qualquer candidato daquela votação. | `/cinema choose movie_id:157336` |
-| `/cinema cancel` | Cancela uma votação aberta ou aguardando escolha, mantendo o cartaz vencedor anterior. | `/cinema cancel` |
+### Fluxo de quem organiza
 
-A data da sessão usa `AAAA-MM-DD HH:mm` no fuso **America/Sao_Paulo** e precisa ser posterior ao encerramento da votação. O Discord exibe horários no fuso de cada participante. A sessão é informativa nesta versão: não cria evento, não inicia transmissão e não marca o filme como assistido automaticamente.
+1. Use **Buscar filme**: digite o título no formulário, escolha o filme pelo ano e confira o cartaz privado antes de adicionar.
+2. Em **Minha seleção**, confira os filmes e remova os que não quiser na próxima votação. Até 10 filmes; no mínimo 2 para votar.
+3. Em **Analisar indicações**, veja cartaz, autor e comentário de cada sugestão. Aceitar coloca o filme na seleção privada; recusar registra a decisão. Nenhuma ação muda uma votação já aberta.
+4. Em **Preparar votação**, informe prazo em minutos e data da sessão. Revise os filmes e horários e clique em **Publicar votação** para abrir no canal público.
+5. Após o prazo, o vencedor vira o cartaz fixado. Empate e ausência de votos aguardam sua escolha pelo menu **Escolher vencedor**. Encerrar ou cancelar antecipadamente pede confirmação privada.
 
-Cada membro tem um único voto e pode trocá-lo até o prazo. No encerramento, a mensagem vira um cartaz com o vencedor e é fixada; só a fixação do cartaz anterior controlado pelo bot é removida. Empates não são sorteados e votações sem votos aguardam escolha manual. O vencedor anterior continua em cartaz até uma nova escolha concluída. A seleção é reutilizada nas votações seguintes: remova filmes assistidos manualmente. Cartazes usam links de imagens do TMDB, sem copiar imagens para o Neon.
+A prévia de publicação expira em 10 minutos. Se a seleção ou os canais forem alterados nesse intervalo, é necessário preparar uma nova prévia para evitar publicar dados diferentes do que você conferiu. O prazo da votação começa ao confirmar, não ao abrir o formulário.
 
-Votos, candidatos, data e prazo ficam no Neon. Candidatos são copiados para a votação, então editar a seleção não altera votos em andamento. O encerramento roda a cada minuto e ao iniciar: se o bot estiver desligado no prazo, encerra ao voltar; votos após o prazo são rejeitados mesmo antes da atualização visual. Falhas ao publicar/fixar são registradas nos logs e repetidas automaticamente. Rode apenas uma instância do bot para evitar publicações simultâneas; os votos e a apuração também são serializados no banco.
+### Fluxo dos membros
 
-Permissões necessárias no canal: **Ver canal**, **Enviar mensagens**, **Inserir links**, **Ler histórico de mensagens** e **Fixar mensagens**. A sala de voz e a transmissão são administradas por vocês; este módulo não modifica suas permissões.
+Use `/cinema suggest` ou **Sugerir para uma próxima sessão** no cartaz público. A busca abre um formulário; depois de conferir o filme, o membro pode escrever um comentário sem spoilers e enviar a indicação. Tudo acontece em particular, sem publicar o filme no canal.
 
-Teste rápido: configure os canais, adicione dois filmes e abra uma votação de `duration:1`, com a sessão numa data futura. Vote pelo menu, troque o voto e aguarde até dois minutos para conferir o cartaz fixado. Para testar empate, dois membros votam em filmes diferentes; resolva com `choose`. Abra uma votação sem votos e encerre com `close` para testar a escolha manual. Reinicie durante uma votação para verificar a recuperação. Os testes automatizados (`pnpm test:cinema`) simulam TMDB e Discord; não substituem a validação com o token e participantes reais.
+Em `/cinema suggestions`, membros acompanham suas indicações (aguardando análise, aceita na seleção ou não selecionada). Quem tem **Gerenciar servidor** vê a fila de pendências para analisar. Aceitar não garante que o filme estará na próxima sessão: a organização ainda pode editar a seleção antes de publicar a votação.
+
+A fila aceita até 50 indicações pendentes por servidor e 5 por membro. Um filme só pode ser indicado uma vez por servidor; duplicatas recebem orientação privada, inclusive se já tiverem sido analisadas. Filmes já presentes na seleção não precisam de indicação. Decisões ficam salvas no Neon, sem DM automática.
+
+### Comandos
+
+Todos os nomes dos slash commands e das opções são em inglês; mensagens e formulários são em português.
+
+| Comando | Uso |
+| --- | --- |
+| `/cinema setup channel:#cinema voice:Sala-de-cinema` | Define canais existentes; a sala de voz é opcional. |
+| `/cinema panel` | Abre o painel privado da organização. |
+| `/cinema search` | Abre formulário de busca; também aceita `query:Interestelar`. |
+| `/cinema add movie_id:157336` | Atalho de organização por ID do TMDB; retorna o cartaz privadamente. |
+| `/cinema list` | Mostra seleção privada com menu de prévia e remoção. |
+| `/cinema remove movie_id:157336` | Remove somente da seleção futura. |
+| `/cinema suggest` | Qualquer membro pode buscar e indicar um filme. |
+| `/cinema suggestions` | Acompanha suas indicações ou analisa a fila como organizador. |
+| `/cinema open` | Abre o formulário de prazo/data e uma prévia antes de publicar. |
+| `/cinema status` | Mostra o painel de situação, sem atualizar o canal público. |
+| `/cinema close` | Pede confirmação antes de encerrar e apurar. |
+| `/cinema cancel` | Pede confirmação antes de cancelar a votação pendente. |
+| `/cinema choose` | Abre menu para resolver empate ou votação sem votos. |
+| `/cinema sync` | Repete a atualização do cartaz público caso uma publicação tenha falhado. |
+
+As ações administrativas exigem **Gerenciar servidor**, mesmo quando chamadas por botões, menus ou formulários antigos. O grupo `/cinema` fica visível a todos para permitir indicações. Cada controle privado pertence à pessoa que o abriu; permissões são verificadas novamente em cada ação.
+
+### Configuração e funcionamento
+
+Crie uma conta no [TMDB](https://www.themoviedb.org/settings/api) e obtenha o **API Read Access Token**. Configure `TMDB_READ_ACCESS_TOKEN` no `.env` e nos secrets do Render, depois reinicie o bot. Use o token Bearer de leitura, não a API key curta. Os demais recursos do bot continuam funcionando sem esse token. Aceitar indicações já salvas e votar não exigem novas consultas ao TMDB.
+
+O formulário da votação aceita 1–10080 minutos (até 7 dias) e sessão no formato `AAAA-MM-DD HH:mm`, por exemplo `2027-01-20 20:30`, no fuso **America/Sao_Paulo**. A sessão precisa ser depois do encerramento. O Discord exibe os horários no fuso de cada participante.
+
+Cada membro tem um único voto e pode trocá-lo até o prazo. Os candidatos são copiados para a votação: editar a seleção ou aceitar uma indicação não altera votos em andamento. O encerramento roda a cada minuto e ao iniciar; votos após o prazo são rejeitados mesmo antes da atualização visual. Se o bot estava desligado, apura ao voltar. Falhas ao publicar/fixar são registradas e repetidas automaticamente; `/cinema sync` permite tentar novamente manualmente.
+
+O vencedor anterior continua fixado até a próxima escolha concluída. A seleção é reutilizada entre votações; remova filmes assistidos manualmente. A data da sessão é informativa: este módulo não cria evento, não inicia transmissão nem administra a sala de voz. Rodar uma única instância evita publicações simultâneas.
+
+O bot precisa de **Ver canal**, **Enviar mensagens**, **Inserir links**, **Ler histórico de mensagens** e **Fixar mensagens** no canal público. Pôsteres usam links do TMDB, sem baixar imagens para o Neon. Votos, candidatos, sugestões e prazos ficam salvos no banco.
+
+### Como testar
+
+1. Abra `/cinema panel`, busque dois filmes e confira que nada aparece no canal público.
+2. Como membro sem Gerenciar servidor, envie `/cinema suggest` e confira o retorno em `/cinema suggestions`.
+3. Como organizador, analise a fila: aceitar deve incluir na seleção privada; recusar não deve incluir.
+4. Prepare uma votação com prazo de **1 minuto** e sessão numa data futura. Nada aparece no canal até confirmar **Publicar votação**.
+5. Vote pelo menu, troque o voto e aguarde até dois minutos. O vencedor deve aparecer fixado, com botão para indicar filmes para próximas sessões.
+6. Teste empate com dois membros e ausência de votos com uma votação vazia; resolva pelo menu de escolha. Confira as confirmações de cancelamento/encerramento e a recuperação após reiniciar.
+
+`pnpm test:cinema` valida apuração, privacidade dos preparativos, permissão dos controles, aceite/recusa, prévia de publicação e TMDB simulado. Os testes não enviam mensagens reais ao Discord.
 
 Dados e imagens fornecidos pelo [TMDB](https://www.themoviedb.org/). Este produto usa a API TMDB, mas não é endossado ou certificado pelo TMDB. Atribuição aparece também nos cartazes.

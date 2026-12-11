@@ -14,7 +14,7 @@
     "start:dev": "node --env-file=.env.dev build/index.js",
     "test:tempvoice": "pnpm build && node --test --test-isolation=none tests/tempvoice.test.mjs",
     "test:festivity": "pnpm build && node --test --test-isolation=none tests/festivity.test.mjs",
-    "test:cinema": "pnpm build && node --test --test-isolation=none tests/cinema.test.mjs"
+    "test:cinema": "pnpm build && node --test --test-isolation=none tests/cinema.test.mjs && node --test --test-isolation=none tests/cinema-ux.test.mjs"
   },
   "dependencies": {
     "@constatic/base": "^0.0.2",

@@ -184,3 +184,24 @@ model CinemaVote {
   option CinemaOption @relation(fields:[optionId], references:[id], onDelete:Cascade)
   @@id([pollId, userId])
 }
+
+model CinemaSuggestion {
+  id String @id @default(uuid())
+  guildId String
+  userId String
+  tmdbId Int
+  title String
+  year String
+  overview String
+  runtime Int?
+  posterUrl String?
+  trailerUrl String?
+  note String
+  status String @default("PENDING")
+  reviewedBy String?
+  createdAt DateTime @default(now())
+  reviewedAt DateTime?
+  @@unique([guildId, tmdbId])
+  @@index([guildId, status, createdAt])
+  @@index([guildId, userId])
+}
