@@ -85,3 +85,26 @@ test('empty-room deletion is cancelled by reentry and survives reconciliation',a
   members.clear(); await settleChannel(voice)
   await new Promise(r=>setTimeout(r,70)); assert.equal(deleted,1); assert.equal(rows,1)
 })
+
+test('estado explícito pode ser repetido e autocomplete consulta apenas sistemas deste servidor', async () => {
+  const { command } = await import('../build/discord/commands/tempvoice/command.js')
+  await import('../build/discord/commands/tempvoice/system/state.js')
+  const { systemChoices } = await import('../build/discord/events/tempvoice/autocomplete.js')
+  const writes = []
+  const interaction = {
+    guild: { id:'guild' }, memberPermissions: { has:()=>true },
+    options:{ getString:()=>'Jogos', getBoolean:()=>false, getFocused:()=>'jog' }, reply:async()=>{},
+  }
+  prisma.tempVoiceSystem.updateMany = async args => { writes.push(args); return {count:1} }
+  const state = command.modules.find(module => module.group === 'system' && module.name === 'state')
+  await state.run(interaction)
+  await state.run(interaction)
+  assert.deepEqual(writes, Array(2).fill({where:{guildId:'guild', name:'Jogos'}, data:{enabled:false}}))
+  prisma.tempVoiceSystem.findMany = async ({where}) => {
+    assert.deepEqual(where,{guildId:'guild', name:{contains:'jog',mode:'insensitive'}})
+    return [{name:'Jogos'}]
+  }
+  assert.deepEqual(await systemChoices(interaction), [{name:'Jogos',value:'Jogos'}])
+  interaction.memberPermissions.has = () => false
+  assert.deepEqual(await systemChoices(interaction), [])
+})

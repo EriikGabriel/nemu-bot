@@ -43,6 +43,7 @@ export type FestivityMinAggregateOutputType = {
   startDay: number | null
   endDay: number | null
   image: string | null
+  serverName: string | null
   updatedAt: Date | null
 }
 
@@ -53,6 +54,7 @@ export type FestivityMaxAggregateOutputType = {
   startDay: number | null
   endDay: number | null
   image: string | null
+  serverName: string | null
   updatedAt: Date | null
 }
 
@@ -63,6 +65,7 @@ export type FestivityCountAggregateOutputType = {
   startDay: number
   endDay: number
   image: number
+  serverName: number
   updatedAt: number
   _all: number
 }
@@ -85,6 +88,7 @@ export type FestivityMinAggregateInputType = {
   startDay?: true
   endDay?: true
   image?: true
+  serverName?: true
   updatedAt?: true
 }
 
@@ -95,6 +99,7 @@ export type FestivityMaxAggregateInputType = {
   startDay?: true
   endDay?: true
   image?: true
+  serverName?: true
   updatedAt?: true
 }
 
@@ -105,6 +110,7 @@ export type FestivityCountAggregateInputType = {
   startDay?: true
   endDay?: true
   image?: true
+  serverName?: true
   updatedAt?: true
   _all?: true
 }
@@ -202,6 +208,7 @@ export type FestivityGroupByOutputType = {
   startDay: number
   endDay: number
   image: string
+  serverName: string | null
   updatedAt: Date
   _count: FestivityCountAggregateOutputType | null
   _avg: FestivityAvgAggregateOutputType | null
@@ -235,6 +242,7 @@ export type FestivityWhereInput = {
   startDay?: Prisma.IntFilter<"Festivity"> | number
   endDay?: Prisma.IntFilter<"Festivity"> | number
   image?: Prisma.StringFilter<"Festivity"> | string
+  serverName?: Prisma.StringNullableFilter<"Festivity"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Festivity"> | Date | string
 }
 
@@ -245,6 +253,7 @@ export type FestivityOrderByWithRelationInput = {
   startDay?: Prisma.SortOrder
   endDay?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  serverName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -259,6 +268,7 @@ export type FestivityWhereUniqueInput = Prisma.AtLeast<{
   startDay?: Prisma.IntFilter<"Festivity"> | number
   endDay?: Prisma.IntFilter<"Festivity"> | number
   image?: Prisma.StringFilter<"Festivity"> | string
+  serverName?: Prisma.StringNullableFilter<"Festivity"> | string | null
   updatedAt?: Prisma.DateTimeFilter<"Festivity"> | Date | string
 }, "id" | "guildId_name">
 
@@ -269,6 +279,7 @@ export type FestivityOrderByWithAggregationInput = {
   startDay?: Prisma.SortOrder
   endDay?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  serverName?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.FestivityCountOrderByAggregateInput
   _avg?: Prisma.FestivityAvgOrderByAggregateInput
@@ -287,6 +298,7 @@ export type FestivityScalarWhereWithAggregatesInput = {
   startDay?: Prisma.IntWithAggregatesFilter<"Festivity"> | number
   endDay?: Prisma.IntWithAggregatesFilter<"Festivity"> | number
   image?: Prisma.StringWithAggregatesFilter<"Festivity"> | string
+  serverName?: Prisma.StringNullableWithAggregatesFilter<"Festivity"> | string | null
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"Festivity"> | Date | string
 }
 
@@ -297,6 +309,7 @@ export type FestivityCreateInput = {
   startDay: number
   endDay: number
   image: string
+  serverName?: string | null
   updatedAt?: Date | string
 }
 
@@ -307,6 +320,7 @@ export type FestivityUncheckedCreateInput = {
   startDay: number
   endDay: number
   image: string
+  serverName?: string | null
   updatedAt?: Date | string
 }
 
@@ -317,6 +331,7 @@ export type FestivityUpdateInput = {
   startDay?: Prisma.IntFieldUpdateOperationsInput | number
   endDay?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  serverName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -327,6 +342,7 @@ export type FestivityUncheckedUpdateInput = {
   startDay?: Prisma.IntFieldUpdateOperationsInput | number
   endDay?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  serverName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -337,6 +353,7 @@ export type FestivityCreateManyInput = {
   startDay: number
   endDay: number
   image: string
+  serverName?: string | null
   updatedAt?: Date | string
 }
 
@@ -347,6 +364,7 @@ export type FestivityUpdateManyMutationInput = {
   startDay?: Prisma.IntFieldUpdateOperationsInput | number
   endDay?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  serverName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -357,6 +375,7 @@ export type FestivityUncheckedUpdateManyInput = {
   startDay?: Prisma.IntFieldUpdateOperationsInput | number
   endDay?: Prisma.IntFieldUpdateOperationsInput | number
   image?: Prisma.StringFieldUpdateOperationsInput | string
+  serverName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -372,6 +391,7 @@ export type FestivityCountOrderByAggregateInput = {
   startDay?: Prisma.SortOrder
   endDay?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  serverName?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -387,6 +407,7 @@ export type FestivityMaxOrderByAggregateInput = {
   startDay?: Prisma.SortOrder
   endDay?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  serverName?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -397,6 +418,7 @@ export type FestivityMinOrderByAggregateInput = {
   startDay?: Prisma.SortOrder
   endDay?: Prisma.SortOrder
   image?: Prisma.SortOrder
+  serverName?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
@@ -414,6 +436,7 @@ export type FestivitySelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   startDay?: boolean
   endDay?: boolean
   image?: boolean
+  serverName?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["festivity"]>
 
@@ -424,6 +447,7 @@ export type FestivitySelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
   startDay?: boolean
   endDay?: boolean
   image?: boolean
+  serverName?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["festivity"]>
 
@@ -434,6 +458,7 @@ export type FestivitySelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
   startDay?: boolean
   endDay?: boolean
   image?: boolean
+  serverName?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["festivity"]>
 
@@ -444,10 +469,11 @@ export type FestivitySelectScalar = {
   startDay?: boolean
   endDay?: boolean
   image?: boolean
+  serverName?: boolean
   updatedAt?: boolean
 }
 
-export type FestivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "name" | "startDay" | "endDay" | "image" | "updatedAt", ExtArgs["result"]["festivity"]>
+export type FestivityOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "name" | "startDay" | "endDay" | "image" | "serverName" | "updatedAt", ExtArgs["result"]["festivity"]>
 
 export type $FestivityPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Festivity"
@@ -459,6 +485,7 @@ export type $FestivityPayload<ExtArgs extends runtime.Types.Extensions.InternalA
     startDay: number
     endDay: number
     image: string
+    serverName: string | null
     updatedAt: Date
   }, ExtArgs["result"]["festivity"]>
   composites: {}
@@ -889,6 +916,7 @@ export interface FestivityFieldRefs {
   readonly startDay: Prisma.FieldRef<"Festivity", 'Int'>
   readonly endDay: Prisma.FieldRef<"Festivity", 'Int'>
   readonly image: Prisma.FieldRef<"Festivity", 'String'>
+  readonly serverName: Prisma.FieldRef<"Festivity", 'String'>
   readonly updatedAt: Prisma.FieldRef<"Festivity", 'DateTime'>
 }
     

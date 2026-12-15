@@ -26,6 +26,8 @@ export type AggregateFestivitySettings = {
 
 export type FestivitySettingsMinAggregateOutputType = {
   guildId: string | null
+  defaultName: string | null
+  previewName: string | null
   defaultImage: string | null
   defaultKey: string | null
   previewImage: string | null
@@ -36,6 +38,8 @@ export type FestivitySettingsMinAggregateOutputType = {
 
 export type FestivitySettingsMaxAggregateOutputType = {
   guildId: string | null
+  defaultName: string | null
+  previewName: string | null
   defaultImage: string | null
   defaultKey: string | null
   previewImage: string | null
@@ -46,6 +50,8 @@ export type FestivitySettingsMaxAggregateOutputType = {
 
 export type FestivitySettingsCountAggregateOutputType = {
   guildId: number
+  defaultName: number
+  previewName: number
   defaultImage: number
   defaultKey: number
   previewImage: number
@@ -58,6 +64,8 @@ export type FestivitySettingsCountAggregateOutputType = {
 
 export type FestivitySettingsMinAggregateInputType = {
   guildId?: true
+  defaultName?: true
+  previewName?: true
   defaultImage?: true
   defaultKey?: true
   previewImage?: true
@@ -68,6 +76,8 @@ export type FestivitySettingsMinAggregateInputType = {
 
 export type FestivitySettingsMaxAggregateInputType = {
   guildId?: true
+  defaultName?: true
+  previewName?: true
   defaultImage?: true
   defaultKey?: true
   previewImage?: true
@@ -78,6 +88,8 @@ export type FestivitySettingsMaxAggregateInputType = {
 
 export type FestivitySettingsCountAggregateInputType = {
   guildId?: true
+  defaultName?: true
+  previewName?: true
   defaultImage?: true
   defaultKey?: true
   previewImage?: true
@@ -161,6 +173,8 @@ export type FestivitySettingsGroupByArgs<ExtArgs extends runtime.Types.Extension
 
 export type FestivitySettingsGroupByOutputType = {
   guildId: string
+  defaultName: string | null
+  previewName: string | null
   defaultImage: string | null
   defaultKey: string | null
   previewImage: string | null
@@ -192,6 +206,8 @@ export type FestivitySettingsWhereInput = {
   OR?: Prisma.FestivitySettingsWhereInput[]
   NOT?: Prisma.FestivitySettingsWhereInput | Prisma.FestivitySettingsWhereInput[]
   guildId?: Prisma.StringFilter<"FestivitySettings"> | string
+  defaultName?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
+  previewName?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   defaultImage?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   defaultKey?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   previewImage?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
@@ -202,6 +218,8 @@ export type FestivitySettingsWhereInput = {
 
 export type FestivitySettingsOrderByWithRelationInput = {
   guildId?: Prisma.SortOrder
+  defaultName?: Prisma.SortOrderInput | Prisma.SortOrder
+  previewName?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultImage?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultKey?: Prisma.SortOrderInput | Prisma.SortOrder
   previewImage?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -215,6 +233,8 @@ export type FestivitySettingsWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.FestivitySettingsWhereInput | Prisma.FestivitySettingsWhereInput[]
   OR?: Prisma.FestivitySettingsWhereInput[]
   NOT?: Prisma.FestivitySettingsWhereInput | Prisma.FestivitySettingsWhereInput[]
+  defaultName?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
+  previewName?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   defaultImage?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   defaultKey?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   previewImage?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
@@ -225,6 +245,8 @@ export type FestivitySettingsWhereUniqueInput = Prisma.AtLeast<{
 
 export type FestivitySettingsOrderByWithAggregationInput = {
   guildId?: Prisma.SortOrder
+  defaultName?: Prisma.SortOrderInput | Prisma.SortOrder
+  previewName?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultImage?: Prisma.SortOrderInput | Prisma.SortOrder
   defaultKey?: Prisma.SortOrderInput | Prisma.SortOrder
   previewImage?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -241,6 +263,8 @@ export type FestivitySettingsScalarWhereWithAggregatesInput = {
   OR?: Prisma.FestivitySettingsScalarWhereWithAggregatesInput[]
   NOT?: Prisma.FestivitySettingsScalarWhereWithAggregatesInput | Prisma.FestivitySettingsScalarWhereWithAggregatesInput[]
   guildId?: Prisma.StringWithAggregatesFilter<"FestivitySettings"> | string
+  defaultName?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
+  previewName?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
   defaultImage?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
   defaultKey?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
   previewImage?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
@@ -251,6 +275,8 @@ export type FestivitySettingsScalarWhereWithAggregatesInput = {
 
 export type FestivitySettingsCreateInput = {
   guildId: string
+  defaultName?: string | null
+  previewName?: string | null
   defaultImage?: string | null
   defaultKey?: string | null
   previewImage?: string | null
@@ -261,6 +287,8 @@ export type FestivitySettingsCreateInput = {
 
 export type FestivitySettingsUncheckedCreateInput = {
   guildId: string
+  defaultName?: string | null
+  previewName?: string | null
   defaultImage?: string | null
   defaultKey?: string | null
   previewImage?: string | null
@@ -271,6 +299,8 @@ export type FestivitySettingsUncheckedCreateInput = {
 
 export type FestivitySettingsUpdateInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previewName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   previewImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -281,6 +311,8 @@ export type FestivitySettingsUpdateInput = {
 
 export type FestivitySettingsUncheckedUpdateInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previewName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   previewImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -291,6 +323,8 @@ export type FestivitySettingsUncheckedUpdateInput = {
 
 export type FestivitySettingsCreateManyInput = {
   guildId: string
+  defaultName?: string | null
+  previewName?: string | null
   defaultImage?: string | null
   defaultKey?: string | null
   previewImage?: string | null
@@ -301,6 +335,8 @@ export type FestivitySettingsCreateManyInput = {
 
 export type FestivitySettingsUpdateManyMutationInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previewName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   previewImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -311,6 +347,8 @@ export type FestivitySettingsUpdateManyMutationInput = {
 
 export type FestivitySettingsUncheckedUpdateManyInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  defaultName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  previewName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   defaultKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   previewImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -321,6 +359,8 @@ export type FestivitySettingsUncheckedUpdateManyInput = {
 
 export type FestivitySettingsCountOrderByAggregateInput = {
   guildId?: Prisma.SortOrder
+  defaultName?: Prisma.SortOrder
+  previewName?: Prisma.SortOrder
   defaultImage?: Prisma.SortOrder
   defaultKey?: Prisma.SortOrder
   previewImage?: Prisma.SortOrder
@@ -331,6 +371,8 @@ export type FestivitySettingsCountOrderByAggregateInput = {
 
 export type FestivitySettingsMaxOrderByAggregateInput = {
   guildId?: Prisma.SortOrder
+  defaultName?: Prisma.SortOrder
+  previewName?: Prisma.SortOrder
   defaultImage?: Prisma.SortOrder
   defaultKey?: Prisma.SortOrder
   previewImage?: Prisma.SortOrder
@@ -341,6 +383,8 @@ export type FestivitySettingsMaxOrderByAggregateInput = {
 
 export type FestivitySettingsMinOrderByAggregateInput = {
   guildId?: Prisma.SortOrder
+  defaultName?: Prisma.SortOrder
+  previewName?: Prisma.SortOrder
   defaultImage?: Prisma.SortOrder
   defaultKey?: Prisma.SortOrder
   previewImage?: Prisma.SortOrder
@@ -357,6 +401,8 @@ export type NullableDateTimeFieldUpdateOperationsInput = {
 
 export type FestivitySettingsSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   guildId?: boolean
+  defaultName?: boolean
+  previewName?: boolean
   defaultImage?: boolean
   defaultKey?: boolean
   previewImage?: boolean
@@ -367,6 +413,8 @@ export type FestivitySettingsSelect<ExtArgs extends runtime.Types.Extensions.Int
 
 export type FestivitySettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   guildId?: boolean
+  defaultName?: boolean
+  previewName?: boolean
   defaultImage?: boolean
   defaultKey?: boolean
   previewImage?: boolean
@@ -377,6 +425,8 @@ export type FestivitySettingsSelectCreateManyAndReturn<ExtArgs extends runtime.T
 
 export type FestivitySettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   guildId?: boolean
+  defaultName?: boolean
+  previewName?: boolean
   defaultImage?: boolean
   defaultKey?: boolean
   previewImage?: boolean
@@ -387,6 +437,8 @@ export type FestivitySettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 
 export type FestivitySettingsSelectScalar = {
   guildId?: boolean
+  defaultName?: boolean
+  previewName?: boolean
   defaultImage?: boolean
   defaultKey?: boolean
   previewImage?: boolean
@@ -395,13 +447,15 @@ export type FestivitySettingsSelectScalar = {
   appliedIcon?: boolean
 }
 
-export type FestivitySettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"guildId" | "defaultImage" | "defaultKey" | "previewImage" | "previewUntil" | "appliedKey" | "appliedIcon", ExtArgs["result"]["festivitySettings"]>
+export type FestivitySettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"guildId" | "defaultName" | "previewName" | "defaultImage" | "defaultKey" | "previewImage" | "previewUntil" | "appliedKey" | "appliedIcon", ExtArgs["result"]["festivitySettings"]>
 
 export type $FestivitySettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FestivitySettings"
   objects: {}
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     guildId: string
+    defaultName: string | null
+    previewName: string | null
     defaultImage: string | null
     defaultKey: string | null
     previewImage: string | null
@@ -832,6 +886,8 @@ export interface Prisma__FestivitySettingsClient<T, Null = never, ExtArgs extend
  */
 export interface FestivitySettingsFieldRefs {
   readonly guildId: Prisma.FieldRef<"FestivitySettings", 'String'>
+  readonly defaultName: Prisma.FieldRef<"FestivitySettings", 'String'>
+  readonly previewName: Prisma.FieldRef<"FestivitySettings", 'String'>
   readonly defaultImage: Prisma.FieldRef<"FestivitySettings", 'String'>
   readonly defaultKey: Prisma.FieldRef<"FestivitySettings", 'String'>
   readonly previewImage: Prisma.FieldRef<"FestivitySettings", 'String'>

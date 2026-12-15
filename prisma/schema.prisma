@@ -108,6 +108,7 @@ model Festivity {
   startDay Int
   endDay Int
   image String
+  serverName String?
   updatedAt DateTime @updatedAt
   @@unique([guildId, name])
   @@index([guildId])
@@ -115,6 +116,8 @@ model Festivity {
 
 model FestivitySettings {
   guildId String @id
+  defaultName String?
+  previewName String?
   defaultImage String?
   defaultKey String?
   previewImage String?

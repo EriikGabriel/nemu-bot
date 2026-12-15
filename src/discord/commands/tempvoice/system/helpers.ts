@@ -1,3 +1,4 @@
+import { formatDuration, parseDuration } from "../../../../lib/duration.js";
 import { createLabel, createTextInput } from "@magicyan/discord";
 import {
 	ChannelType,
@@ -55,13 +56,13 @@ export function createCategorySelect(
  */
 export function createDeleteDelayInput(value?: string) {
 	return createLabel(
-		"Delay para deletar canal vazio",
-		"Forneça o delay (em segundos) para deletar um canal vazio.",
+		"Tempo até excluir a sala vazia",
+		"Use 30s, 5min ou 1h. Zero exclui a sala assim que ela esvaziar.",
 		createTextInput({
 			customId: "delete_delay",
 			style: TextInputStyle.Short,
-			placeholder: "Delay em segundos (opcional)",
-			value: value ?? "",
+			placeholder: "Ex.: 2min 30s",
+			value: value === undefined ? "" : formatDuration(Number(value)),
 			required: false,
 		}),
 	);
@@ -71,7 +72,8 @@ export function createDeleteDelayInput(value?: string) {
  * Valida se um valor é um número válido
  */
 export function isValidNumber(value: string): boolean {
-	return value.trim() !== "" && Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= 86400;
+	const seconds = parseDuration(value, 1);
+	return seconds !== null && Number.isSafeInteger(seconds) && seconds <= 86400;
 }
 
 /**
@@ -82,5 +84,5 @@ export function parseDelay(
 	defaultValue: number = 0,
 ): number {
 	if (!delayValue) return defaultValue;
-	return isValidNumber(delayValue) ? Number(delayValue) : defaultValue;
+	return parseDuration(delayValue, 1) ?? defaultValue;
 }

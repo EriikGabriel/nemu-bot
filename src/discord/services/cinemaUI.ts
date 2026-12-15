@@ -1,31 +1,29 @@
+import { button, buttons } from "../components/buttons.js"
+export { button, buttons } from "../components/buttons.js"
+import { formatDuration, parseDuration } from "../../lib/duration.js"
 import { prisma } from "#database"
 import {
   ActionRowBuilder, ButtonBuilder, ButtonStyle, EmbedBuilder, ModalBuilder,
   StringSelectMenuBuilder, TextInputBuilder, TextInputStyle,
 } from "discord.js"
 import { cinemaSelectionKey, latestCinemaPoll, movieCard } from "./cinema.js"
-import { searchMovies } from "./tmdb.js"
+import { movieDetails, searchMovies } from "./tmdb.js"
 import { parseCinemaSession, votingResult } from "./cinemaRules.js"
 
 export const privateMentions = { parse: [] as never[] }
-export function button(id: string, label: string, style = ButtonStyle.Secondary) {
-  return new ButtonBuilder().setCustomId(id).setLabel(label).setStyle(style)
-}
-export function buttons(...items: ButtonBuilder[]) {
-  return new ActionRowBuilder<ButtonBuilder>().addComponents(items)
-}
 export function searchModal(mode: "add" | "suggest", userId: string) {
   return new ModalBuilder().setCustomId(`cinema/search/${mode}/${userId}`)
     .setTitle(mode === "add" ? "Buscar para a seleção" : "Qual filme você indica?")
     .addComponents(new ActionRowBuilder<TextInputBuilder>().addComponents(
-      new TextInputBuilder().setCustomId("query").setLabel("Nome do filme").setPlaceholder("Ex.: Interestelar").setStyle(TextInputStyle.Short).setRequired(true).setMaxLength(100),
+      new TextInputBuilder().setCustomId("query").setLabel(mode === "add" ? "Título ou #ID do TMDB" : "Nome do filme").setPlaceholder(mode === "add" ? "Ex.: Interestelar ou #157336" : "Ex.: Interestelar").setStyle(TextInputStyle.Short).setRequired(true).setMaxLength(100),
     ))
 }
 export function openModal(userId: string) {
   return new ModalBuilder().setCustomId(`cinema/open/${userId}`).setTitle("Preparar a votação")
     .addComponents(
-      new ActionRowBuilder<TextInputBuilder>().addComponents(new TextInputBuilder().setCustomId("duration").setLabel("Prazo da votação, em minutos (1–10080)").setValue("1440").setStyle(TextInputStyle.Short).setRequired(true)),
-      new ActionRowBuilder<TextInputBuilder>().addComponents(new TextInputBuilder().setCustomId("session").setLabel("Sessão: AAAA-MM-DD HH:mm — São Paulo").setPlaceholder("2027-01-20 20:30").setStyle(TextInputStyle.Short).setRequired(true)),
+      new ActionRowBuilder<TextInputBuilder>().addComponents(new TextInputBuilder().setCustomId("duration").setLabel("Duração da votação (até 7 dias)").setPlaceholder("Ex.: 2h 30min ou 1 dia").setValue("1 dia").setStyle(TextInputStyle.Short).setRequired(true)),
+      new ActionRowBuilder<TextInputBuilder>().addComponents(new TextInputBuilder().setCustomId("session_date").setLabel("Data da sessão (DD/MM/AAAA)").setPlaceholder("Ex.: 20/01/2027").setStyle(TextInputStyle.Short).setRequired(true)),
+      new ActionRowBuilder<TextInputBuilder>().addComponents(new TextInputBuilder().setCustomId("session_time").setLabel("Horário da sessão (São Paulo)").setPlaceholder("Ex.: 20:30").setStyle(TextInputStyle.Short).setRequired(true)),
     )
 }
 export function suggestionNoteModal(userId: string, movieId: string) {
@@ -33,6 +31,10 @@ export function suggestionNoteModal(userId: string, movieId: string) {
     .addComponents(new ActionRowBuilder<TextInputBuilder>().addComponents(new TextInputBuilder().setCustomId("note").setLabel("Por que vale uma sessão? (opcional)").setPlaceholder("Sem spoilers! Conte o que torna esse filme especial.").setStyle(TextInputStyle.Paragraph).setMaxLength(500).setRequired(false)))
 }
 export async function cinemaSearchView(query: string, mode: "add" | "suggest", userId: string) {
+  if (mode === "add" && /^#\d+$/.test(query.trim())) {
+    const movie = await movieDetails(Number(query.trim().slice(1)))
+    return { embeds: [movieCard(movie)], components: [buttons(button(`cinema/confirm/add/${userId}/${movie.tmdbId}`, "Adicionar à seleção", ButtonStyle.Primary))], allowedMentions: privateMentions }
+  }
   const movies = await searchMovies(query.trim())
   if (!movies.length) throw new Error("Não encontramos esse título. Tente o nome original ou uma parte do nome.")
   return {
@@ -57,23 +59,41 @@ export async function cinemaPanel(guildId: string, userId: string) {
       { name: "Indicações", value: `${pending} aguardando análise`, inline: true },
       { name: "Última votação", value: poll ? `${labels[poll.status]} · sessão <t:${Math.floor(poll.sessionAt.getTime()/1000)}:F>` : "Nenhuma votação preparada ainda." },
     )
-  return { embeds: [embed], components: [
-    buttons(button(`cinema/manage/search/${userId}`, "Buscar filme"), button(`cinema/manage/selection/${userId}`, "Minha seleção"), button(`cinema/queue/${userId}/0`, "Analisar indicações")),
-    buttons(button(`cinema/manage/open/${userId}`, "Preparar votação", ButtonStyle.Primary), button(`cinema/manage/status/${userId}`, "Ver situação"), button(`cinema/manage/choose/${userId}`, "Escolher vencedor")),
-    buttons(button(`cinema/manage/close/${userId}`, "Encerrar votação"), button(`cinema/manage/cancel/${userId}`, "Cancelar votação", ButtonStyle.Danger), button(`cinema/manage/sync/${userId}`, "Sincronizar cartaz")),
-  ], allowedMentions: privateMentions }
+  const rows = []
+  if (settings) {
+    rows.push(buttons(button(`cinema/manage/search/${userId}`, "Buscar filme", count < 2 ? ButtonStyle.Primary : ButtonStyle.Secondary),
+      button(`cinema/manage/selection/${userId}`, "Ver seleção"), button(`cinema/queue/${userId}/0`, "Analisar indicações")))
+  }
+  const actions = []
+  const unresolved = poll && ["OPEN", "TIE", "NO_VOTES"].includes(poll.status)
+  if (settings && count >= 2 && !unresolved && !poll?.needsPublish) actions.push(button(`cinema/manage/open/${userId}`, "Preparar votação", ButtonStyle.Primary))
+  if (poll?.status === "OPEN") actions.push(button(`cinema/manage/close/${userId}`, "Encerrar votação"))
+  if (poll?.status === "TIE" || poll?.status === "NO_VOTES") actions.push(button(`cinema/manage/choose/${userId}`, "Escolher vencedor", ButtonStyle.Primary))
+  if (unresolved) actions.push(button(`cinema/manage/cancel/${userId}`, "Cancelar votação", ButtonStyle.Danger))
+  if (poll?.needsPublish) actions.push(button(`cinema/manage/sync/${userId}`, "Reenviar cartaz"))
+  if (actions.length) rows.push(buttons(...actions))
+  return { embeds: [embed], components: rows, allowedMentions: privateMentions }
 }
 export async function selectionView(guildId: string, userId: string) {
   const movies = await prisma.cinemaMovie.findMany({ where: { guildId }, orderBy: { title: "asc" } })
+  const components = []
+  if (movies.length) {
+    const menu = new StringSelectMenuBuilder().setCustomId(`cinema/selection/${userId}`)
+      .setPlaceholder("Conferir um filme da seleção")
+      .addOptions(movies.map(movie => ({ label: `${movie.title} (${movie.year || "sem ano"})`.slice(0,100), value: String(movie.tmdbId) })))
+    components.push(new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(menu))
+  }
+  components.push(buttons(button(`cinema/manage/search/${userId}`, "Buscar filme"), button(`cinema/manage/status/${userId}`, "Voltar ao painel")))
   return {
     content: movies.length ? `🎞️ **Sua seleção · ${movies.length}/10 filmes**\nEscolha um filme para ver o cartaz ou removê-lo. Só os filmes desta lista entram na próxima votação; a lista permanece privada até você publicar.\n\n${movies.map(movie => `• ${movie.title.slice(0,100)} (${movie.year || "sem ano"})`).join("\n")}` : "🎞️ **A seleção está vazia**\nBusque um filme ou aceite uma indicação dos membros para começar.",
-    components: movies.length ? [new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(new StringSelectMenuBuilder().setCustomId(`cinema/selection/${userId}`).setPlaceholder("Conferir um filme da seleção").addOptions(movies.map(movie => ({ label: `${movie.title} (${movie.year || "sem ano"})`.slice(0,100), value: String(movie.tmdbId) }))))] : [],
+    components,
     allowedMentions: privateMentions,
   }
 }
-export async function openConfirmation(guildId: string, userId: string, rawMinutes: string, rawSession: string) {
-  const duration = Number(rawMinutes.trim())
-  if (!/^\d+$/.test(rawMinutes.trim()) || !Number.isInteger(duration) || duration < 1 || duration > 10080) throw new Error("O prazo precisa ser um número inteiro entre 1 e 10080 minutos. Abra o formulário novamente.")
+export async function openConfirmation(guildId: string, userId: string, rawDuration: string, rawSession: string) {
+  const seconds = parseDuration(rawDuration, 60)
+  const duration = (seconds ?? 0) / 60
+  if (!Number.isInteger(duration) || duration < 1 || duration > 10080) throw new Error("Use uma duração de 1 minuto a 7 dias, por exemplo 2h 30min ou 1 dia.")
   const session = parseCinemaSession(rawSession.trim())
   if (session.getTime() <= Date.now() + duration * 60000) throw new Error("A sessão precisa acontecer depois do fim da votação. Abra o formulário e ajuste os horários.")
   const [settings, movies] = await Promise.all([prisma.cinemaSettings.findUnique({ where: { guildId } }), prisma.cinemaMovie.findMany({ where: { guildId }, orderBy: { title: "asc" } })])
@@ -81,7 +101,7 @@ export async function openConfirmation(guildId: string, userId: string, rawMinut
   if (movies.length < 2) throw new Error("Adicione pelo menos dois filmes à seleção antes de abrir a votação.")
   const id = `cinema/publish/${userId}/${duration}/${session.getTime()}/${cinemaSelectionKey(movies, settings)}/${Date.now() + 600000}`
   return {
-    content: `🍿 **Tudo pronto para abrir as cortinas?**\nA votação será publicada em <#${settings.channelId}>.\nPrazo: **${duration} minutos a partir da confirmação**.\nSessão: <t:${Math.floor(session.getTime()/1000)}:F>.\n\n**Filmes na votação**\n${movies.map(movie => `• ${movie.title.slice(0,100)} (${movie.year || "sem ano"})`).join("\n")}\n\nConfira os dados e confirme abaixo. Esta prévia expira em 10 minutos.`,
+    content: `🍿 **Tudo pronto para abrir as cortinas?**\nA votação será publicada em <#${settings.channelId}>.\nPrazo: **${formatDuration(duration * 60)} a partir da confirmação**.\nSessão: <t:${Math.floor(session.getTime()/1000)}:F>.\n\n**Filmes na votação**\n${movies.map(movie => `• ${movie.title.slice(0,100)} (${movie.year || "sem ano"})`).join("\n")}\n\nConfira os dados e confirme abaixo. Esta prévia expira em 10 minutos.`,
     components: [buttons(button(id, "Publicar votação", ButtonStyle.Success))], allowedMentions: privateMentions,
   }
 }
@@ -98,6 +118,7 @@ export async function suggestionsView(guildId: string, userId: string, organizer
   const navigation = []
   if (safePage > 0) navigation.push(button(`cinema/queue/${userId}/${safePage - 1}`, "Anterior"))
   if ((safePage + 1) * 10 < total) navigation.push(button(`cinema/queue/${userId}/${safePage + 1}`, "Próxima"))
+  if (organizer) navigation.push(button(`cinema/manage/status/${userId}`, "Voltar ao painel"))
   if (navigation.length) components.push(buttons(...navigation))
   return {
     content: `${organizer ? "📬 **Indicações para analisar**" : "💌 **Suas indicações**"}\n${organizer ? "Aceitar inclui o filme na seleção privada; não o coloca em uma votação já aberta." : "A organização escolhe quais filmes entram na seleção. Uma indicação não garante participação na próxima votação."}\n\n${items.map(item => `• ${item.title.slice(0,100)} (${item.year || "sem ano"})${organizer ? "" : ` — ${labels[item.status]}`}`).join("\n") || "Nenhuma indicação por aqui ainda."}\n\nPágina ${safePage + 1} · ${total} indicação(ões)`,
@@ -110,7 +131,7 @@ export async function reviewView(guildId: string, suggestionId: string, userId: 
   return {
     content: `📬 Indicada por <@${item.userId}>\n${item.note ? `**Por que assistir?**\n${item.note}` : "O membro enviou a indicação sem comentário."}`,
     embeds: [movieCard(item)],
-    components: [buttons(button(`cinema/decision/${userId}/${item.id}/accept`, "Aceitar na seleção", ButtonStyle.Success), button(`cinema/decision/${userId}/${item.id}/reject`, "Não selecionar", ButtonStyle.Secondary))], allowedMentions: privateMentions,
+    components: [buttons(button(`cinema/decision/${userId}/${item.id}/accept`, "Aceitar na seleção", ButtonStyle.Success), button(`cinema/decision/${userId}/${item.id}/reject`, "Não selecionar", ButtonStyle.Secondary), button(`cinema/manage/status/${userId}`, "Voltar ao painel"))], allowedMentions: privateMentions,
   }
 }
 export async function endConfirmation(guildId: string, userId: string, action: "close" | "cancel") {

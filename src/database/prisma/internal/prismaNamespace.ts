@@ -1662,6 +1662,7 @@ export const FestivityScalarFieldEnum = {
   startDay: 'startDay',
   endDay: 'endDay',
   image: 'image',
+  serverName: 'serverName',
   updatedAt: 'updatedAt'
 } as const
 
@@ -1670,6 +1671,8 @@ export type FestivityScalarFieldEnum = (typeof FestivityScalarFieldEnum)[keyof t
 
 export const FestivitySettingsScalarFieldEnum = {
   guildId: 'guildId',
+  defaultName: 'defaultName',
+  previewName: 'previewName',
   defaultImage: 'defaultImage',
   defaultKey: 'defaultKey',
   previewImage: 'previewImage',

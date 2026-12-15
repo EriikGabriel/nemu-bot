@@ -1,3 +1,4 @@
+import { canManage } from "../../../services/commandAccess.js"
 import { brBuilder } from "../../../../lib/text.js"
 import {
   createJoinChannelAddedContainer,
@@ -16,6 +17,7 @@ group.subcommand({
   options: [
     {
       name: "system",
+      autocomplete: true,
       description:
         "Nome do sistema de canais temporários ao qual adicionar o canal de entrada.",
       type: ApplicationCommandOptionType.String,
@@ -42,8 +44,8 @@ group.subcommand({
   ],
 
   async run(interaction) {
-    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
-      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    if (!interaction.guild || !canManage(interaction, "config")) {
+      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
     }
     const { options, guild } = interaction
 

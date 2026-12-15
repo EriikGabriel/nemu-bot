@@ -1,3 +1,4 @@
+import { canManage } from "../../services/commandAccess.js"
 import { createEvent } from "#base"
 import { prisma } from "#database"
 import { MessageFlags, PermissionFlagsBits, type InteractionEditReplyOptions, type Interaction } from "discord.js"
@@ -16,9 +17,9 @@ export async function handleCinemaInteraction(interaction: Interaction) {
     if ((!interaction.isButton() && !interaction.isStringSelectMenu() && !interaction.isModalSubmit()) || !interaction.customId.startsWith("cinema/") || !interaction.guild) return
     const guild = interaction.guild
     const [, action, ...args] = interaction.customId.split("/")
-    const isOrganizer = !!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)
+    const isOrganizer = canManage(interaction, "cinema")
     const requireUser = (id: string) => { if (id !== interaction.user.id) throw new Error("Este controle pertence a outra pessoa. Abra seu próprio painel com /cinema panel ou /cinema suggest.") }
-    const requireOrganizer = () => { if (!isOrganizer) throw new Error("Somente quem tem Gerenciar servidor pode organizar a seleção e as votações.") }
+    const requireOrganizer = () => { if (!isOrganizer) throw new Error("Somente a equipe autorizada pode organizar a seleção e as votações.") }
     try {
       // Formulários precisam ser a primeira resposta à interação.
       if (action === "suggest" && interaction.isButton()) {
@@ -100,7 +101,9 @@ export async function handleCinemaInteraction(interaction: Interaction) {
           await respond(await selectionView(guild.id, interaction.user.id))
         } else if (action === "open" && interaction.isModalSubmit()) {
           requireUser(args[0]); requireOrganizer()
-          await respond(await openConfirmation(guild.id, interaction.user.id, interaction.fields.getTextInputValue("duration"), interaction.fields.getTextInputValue("session")))
+          await respond(await openConfirmation(guild.id, interaction.user.id, interaction.fields.getTextInputValue("duration"), interaction.fields.fields.has("session")
+            ? interaction.fields.getTextInputValue("session")
+            : `${interaction.fields.getTextInputValue("session_date").trim()} ${interaction.fields.getTextInputValue("session_time").trim()}`))
         } else if (action === "publish" && interaction.isButton()) {
           requireUser(args[0]); requireOrganizer()
           if (!Number.isFinite(Number(args[4])) || Number(args[4]) < Date.now()) throw new Error("Esta prévia expirou. Prepare a votação novamente pelo painel.")
@@ -135,7 +138,7 @@ export async function handleCinemaInteraction(interaction: Interaction) {
               const poll = await latestCinemaPoll(guild.id)
               if (!poll) throw new Error("Nenhuma votação publicada ainda. Prepare a primeira pelo painel.")
               await publishCinemaPoll(guild, poll.id)
-              await respond("Cartaz sincronizado. A situação atual também aparece em /cinema status.")
+              await respond("Cartaz sincronizado. A situação atual também aparece em /cinema panel.")
               break
             }
             default: throw new Error("Controle inválido. Abra /cinema panel para continuar.")
@@ -144,7 +147,7 @@ export async function handleCinemaInteraction(interaction: Interaction) {
       })
     } catch (error) {
       console.error("[Cinema] Controle falhou:", error)
-      const payload = { content: error instanceof Error && !("code" in error) ? error.message : "Não foi possível concluir agora. Tente novamente; se o cartaz público não atualizou, a organização pode usar /cinema sync.", allowedMentions: privateMentions }
+      const payload = { content: error instanceof Error && !("code" in error) ? error.message : "Não foi possível concluir agora. Tente novamente; se o cartaz público não atualizou, a organização pode usar Reenviar cartaz em /cinema panel.", allowedMentions: privateMentions }
       if (interaction.deferred || interaction.replied) await interaction.editReply({ ...payload, components: [], embeds: [] })
       else await interaction.reply({ ...payload, flags: ["Ephemeral"] })
     }

@@ -1,21 +1,22 @@
+import { canManage } from "../../services/commandAccess.js"
 import { createCommand } from "#base"
 import { prisma } from "#database"
 import {
-  ApplicationCommandOptionType as Option, ChannelType, PermissionFlagsBits,
+  ApplicationCommandOptionType as Option, ChannelType,
   type ChatInputCommandInteraction, type Guild,
 } from "discord.js"
-import { addCinemaMovie, cinemaChannel, latestCinemaPoll, movieCard, publishCinemaPoll, withCinemaLock } from "../../services/cinema.js"
+import { cinemaChannel, withCinemaLock } from "../../services/cinema.js"
 import {
-  chooseView, cinemaPanel, cinemaSearchView, endConfirmation, openModal, privateMentions,
-  searchModal, selectionView, suggestionsView,
+  cinemaPanel, cinemaSearchView, openModal, privateMentions,
+  searchModal, suggestionsView,
 } from "../../services/cinemaUI.js"
 
 // O grupo é visível aos membros para que possam indicar filmes; cada ação administrativa revalida permissões.
 const command = createCommand({ name: "cinema", description: "Participar e organizar as noites de cinema", dmPermission: false })
-const organizer = (interaction: ChatInputCommandInteraction) => !!interaction.memberPermissions?.has(PermissionFlagsBits.ManageGuild)
-async function execute(interaction: ChatInputCommandInteraction, run: (guild: Guild) => Promise<void>, admin = true) {
-  if (!interaction.guild || admin && !organizer(interaction)) {
-    await interaction.reply({ content: "A organização do cinema exige a permissão Gerenciar servidor. Para indicar um filme, use /cinema suggest.", flags: ["Ephemeral"] })
+const organizer = (interaction: ChatInputCommandInteraction) => canManage(interaction, "cinema")
+async function execute(interaction: ChatInputCommandInteraction, run: (guild: Guild) => Promise<void>, access: "cinema" | "config" | "member" = "cinema") {
+  if (!interaction.guild || access !== "member" && !canManage(interaction, access)) {
+    await interaction.reply({ content: access === "config" ? "Somente administradores e moderadores podem configurar os canais do cinema." : "Seu cargo não permite organizar o cinema. Para indicar um filme, use /cinema suggest.", flags: ["Ephemeral"] })
     return
   }
   await interaction.deferReply({ flags: ["Ephemeral"] })
@@ -52,12 +53,12 @@ command.subcommand({
       const voiceChannelId = interaction.options.getChannel("voice")?.id ?? null
       await prisma.cinemaSettings.upsert({ where: { guildId: guild.id }, create: { guildId: guild.id, channelId, voiceChannelId }, update: { channelId, voiceChannelId } })
       await interaction.editReply({ content: "🎬 **O cinema está pronto para os preparativos!**\nAbra /cinema panel para montar a seleção em particular. Os membros podem indicar filmes com /cinema suggest. Só a votação e o resultado aparecem no canal público.", allowedMentions: privateMentions })
-    })
+    }, "config")
   },
 })
 command.subcommand({
   name: "search", description: "Buscar um filme para conferir e adicionar à seleção privada",
-  options: [{ name: "query", description: "Título do filme; deixe vazio para abrir o formulário", type: Option.String, maxLength: 100 }],
+  options: [{ name: "query", description: "Título do filme ou #ID do TMDB; deixe vazio para abrir o formulário", type: Option.String, maxLength: 100 }],
   async run(interaction) {
     const query = interaction.options.getString("query")
     if (!query) { await showSearch(interaction, "add"); return }
@@ -70,62 +71,14 @@ command.subcommand({
 })
 command.subcommand({
   name: "suggestions", description: "Acompanhar suas indicações ou analisar a fila como organizador",
-  async run(interaction) { await execute(interaction, async guild => { await interaction.editReply(await suggestionsView(guild.id, interaction.user.id, organizer(interaction))) }, false) },
-})
-const movieOption = { name: "movie_id", description: "ID do filme no TMDB", type: Option.Integer, required: true, minValue: 1 } as const
-command.subcommand({
-  name: "add", description: "Adicionar pelo ID do TMDB, sem publicar nada no cinema", options: [movieOption],
-  async run(interaction) {
-    await execute(interaction, async guild => {
-      const movie = await addCinemaMovie(guild, interaction.options.getInteger("movie_id", true))
-      await interaction.editReply({ content: "🎞️ **Filme incluído na seleção privada.**\nEle entrará na próxima votação que você abrir. Votações já publicadas não mudam.", embeds: [movieCard(movie)], allowedMentions: privateMentions })
-    })
-  },
-})
-command.subcommand({
-  name: "list", description: "Conferir os filmes da seleção em uma lista privada",
-  async run(interaction) { await execute(interaction, async guild => { await interaction.editReply(await selectionView(guild.id, interaction.user.id)) }) },
-})
-command.subcommand({
-  name: "remove", description: "Remover da seleção futura sem alterar a votação atual", options: [movieOption],
-  async run(interaction) {
-    await execute(interaction, async guild => {
-      const result = await prisma.cinemaMovie.deleteMany({ where: { guildId: guild.id, tmdbId: interaction.options.getInteger("movie_id", true) } })
-      await interaction.editReply(result.count ? "Filme removido da seleção. As opções de votações já abertas foram preservadas." : "Esse filme não está na seleção. Confira /cinema list.")
-    })
-  },
+  async run(interaction) { await execute(interaction, async guild => { await interaction.editReply(await suggestionsView(guild.id, interaction.user.id, organizer(interaction))) }, "member") },
 })
 command.subcommand({
   name: "open", description: "Preparar os horários e revisar a votação antes de publicar",
   async run(interaction) {
     if (!interaction.guild || !organizer(interaction)) {
-      await interaction.reply({ content: "Somente quem tem Gerenciar servidor pode abrir uma votação.", flags: ["Ephemeral"] }); return
+      await interaction.reply({ content: "Somente administradores, moderadores e responsáveis pelo cinema podem abrir uma votação.", flags: ["Ephemeral"] }); return
     }
     await interaction.showModal(openModal(interaction.user.id))
-  },
-})
-for (const action of ["close", "cancel"] as const) {
-  command.subcommand({
-    name: action, description: action === "close" ? "Revisar e confirmar o encerramento antecipado" : "Revisar e confirmar o cancelamento da votação",
-    async run(interaction) { await execute(interaction, async guild => { await interaction.editReply(await endConfirmation(guild.id, interaction.user.id, action)) }) },
-  })
-}
-command.subcommand({
-  name: "choose", description: "Escolher pelo menu em caso de empate ou ausência de votos",
-  async run(interaction) { await execute(interaction, async guild => { await interaction.editReply(await chooseView(guild.id, interaction.user.id)) }) },
-})
-command.subcommand({
-  name: "status", description: "Ver a situação do cinema em particular, sem publicar mensagens",
-  async run(interaction) { await execute(interaction, async guild => { await interaction.editReply(await cinemaPanel(guild.id, interaction.user.id)) }) },
-})
-command.subcommand({
-  name: "sync", description: "Repetir a atualização do cartaz público se uma publicação falhou",
-  async run(interaction) {
-    await execute(interaction, async guild => {
-      const poll = await latestCinemaPoll(guild.id)
-      if (!poll) throw new Error("Nenhuma votação foi publicada ainda. Prepare a primeira pelo painel.")
-      await publishCinemaPoll(guild, poll.id)
-      await interaction.editReply("Cartaz sincronizado no canal do cinema.")
-    })
   },
 })

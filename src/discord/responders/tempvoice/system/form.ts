@@ -1,3 +1,4 @@
+import { canManage } from "../../../services/commandAccess.js"
 import { brBuilder } from "../../../../lib/text.js"
 import { createResponder } from "#base"
 import {
@@ -93,8 +94,8 @@ createResponder({
   types: [ResponderType.Modal],
 
   async run(interaction: ModalSubmitInteraction, { action, systemId }) {
-    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
-      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    if (!interaction.guild || !canManage(interaction, "config")) {
+      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
     }
     if (systemId !== "_") {
       const system = await prisma.tempVoiceSystem.findUnique({ where: { id: systemId } })
@@ -121,9 +122,9 @@ createResponder({
         createSection({
           content: brBuilder(
             "## ❌ Erro de Validação",
-            "O campo de delay deve ser um número válido.",
+            "Informe um tempo entre zero e 1 dia.",
             "",
-            "Exemplo: `5` para 5 segundos"
+            "Exemplos: `30s`, `5min` ou `1h`."
           ),
           thumbnail: "https://i.imgur.com/GjNu2Gv.png",
         })

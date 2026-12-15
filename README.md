@@ -17,16 +17,39 @@ This is the most complete discord bot base you've ever seen! Developed by [@rinc
 
 ## Comandos do Discord
 
-Os comandos aparecem no Discord depois que o bot é iniciado e registrado no servidor. `/birthday` é restrito a administradores. Os exemplos abaixo usam nomes ilustrativos; selecione canais e usuários pelo menu de opções do Discord.
+### Quem pode configurar o bot
+
+Quem tem a permissão **Administrador** pode usar todos os comandos de configuração. Para delegar tarefas, ative o **Modo desenvolvedor** no Discord, clique com o botão direito no cargo e escolha **Copiar ID do cargo**. Preencha as variáveis no `.env` local ou em **Environment** no Render e reinicie o bot.
+
+| Variável             | Acesso concedido                                                         |
+| -------------------- | ------------------------------------------------------------------------ |
+| `MODERATOR_ROLE_IDS` | Gerenciar aniversários, configuração do TempVoice, festividades e cinema |
+| `FESTIVITY_ROLE_IDS` | Gerenciar festividades, incluindo nome e ícone do servidor               |
+| `CINEMA_ROLE_IDS`    | Preparar a seleção, analisar indicações e gerenciar votações |
+
+Cada variável aceita um ou mais IDs separados por vírgula. Em branco, ela não concede acesso adicional. Por exemplo, use `CINEMA_ROLE_IDS=123456789012345678,234567890123456789` com os IDs reais dos organizadores. Qualquer membro com acesso ao canal de cinema pode votar e sugerir filmes.
+
+Os comandos aparecem no Discord depois que o bot é iniciado e registrado no servidor. Os exemplos abaixo usam nomes ilustrativos; selecione canais e usuários pelo menu de opções do Discord.
+
+| Comando ou ação | Quem pode usar |
+| --- | --- |
+| `/birthday set` e `/birthday remove` | Qualquer membro para seu próprio cadastro. Administração e moderação também podem alterar o cadastro de outra pessoa. |
+| `/birthday list`, `channel` e `test` | Administração e moderação. A lista é privada. |
+| `/cinema suggest` e `suggestions` | Membros enviam e acompanham suas indicações. A organização do cinema pode revisar a fila. |
+| Votar no cartaz | Membros com acesso ao canal da votação. |
+| `/cinema setup` e todos os subcomandos de `/tempvoice` | Administração e moderação. |
+| `/cinema panel`, `search` e `open` | Administração, moderação e cargos de cinema. |
+| `/festivity default`, `set` e `panel` | Administração, moderação e cargos de festividades. |
+| `/room panel` | Dono da sala temporária ou membro com **Gerenciar canais**, conectado à sala. |
 
 ### Aniversários
 
-| Comando | O que faz | Exemplo |
-| --- | --- | --- |
-| `/birthday set` | Registra ou atualiza seu aniversário. `day` e `month` são obrigatórios; `year` e `user` são opcionais. Se `user` não for informado, registra para quem executou o comando. | `/birthday set day:14 month:3 year:1998` |
-| `/birthday list` | Lista os aniversários registrados. Pode filtrar por mês (1 a 12). | `/birthday list month:3` ou `/birthday list` |
-| `/birthday remove` | Remove o aniversário de um usuário; por padrão, remove o seu. | `/birthday remove user:@Pessoa` |
-| `/birthday channel` | Define o canal de texto onde serão publicados os avisos de aniversário. | `/birthday channel channel:#aniversarios` |
+| Comando             | O que faz                                                                                                                                                                  | Exemplo                                      |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `/birthday set`     | Registra ou atualiza seu aniversário. `day` e `month` são obrigatórios; `year` e `user` são opcionais. Se `user` não for informado, registra para quem executou o comando. | `/birthday set day:14 month:3 year:1998`     |
+| `/birthday list`    | Lista os aniversários registrados. Pode filtrar por mês (1 a 12).                                                                                                          | `/birthday list month:3` ou `/birthday list` |
+| `/birthday remove`  | Remove o aniversário de um usuário; por padrão, remove o seu.                                                                                                              | `/birthday remove user:@Pessoa`              |
+| `/birthday channel` | Define o canal de texto onde serão publicados os avisos de aniversário.                                                                                                    | `/birthday channel channel:#aniversarios`    |
 
 Para configurar avisos, defina o canal com `/birthday channel`. O agendamento inicia após o login do bot e envia os anúncios às **00:00 no fuso `America/Sao_Paulo`**, usando o canal configurado de cada servidor. Não é necessário definir `BIRTHDAY_CHANNEL_ID`. O bot precisa estar conectado nesse horário; anúncios perdidos enquanto estiver desligado não são recuperados automaticamente.
 
@@ -37,7 +60,7 @@ Para testar sem esperar meia-noite:
 3. Execute `/birthday test day:14 month:3`. O bot usa a mesma rotina do agendamento, envia uma mensagem real identificada como `[TESTE 14/3]` e informa o resultado em uma resposta privada. O teste não dispara notificações de menção nem altera os cadastros.
 4. Para testar os aniversários de hoje, execute apenas `/birthday test`. Restaure a data verdadeira após testar.
 
-O comando de teste herda a restrição de administrador de `/birthday`. Só aniversariantes que ainda são membros do servidor recebem a mensagem. Reinicie o bot após atualizar o código para registrar o subcomando.
+O teste exige o mesmo acesso de moderação de `/birthday channel`. Só aniversariantes que ainda são membros do servidor recebem a mensagem. Reinicie o bot após atualizar o código para registrar o subcomando.
 
 ### Canais de voz temporários
 
@@ -45,30 +68,29 @@ O comando raiz é `/tempvoice`. Primeiro crie um sistema, depois configure templ
 
 #### Sistemas
 
-| Comando | O que faz | Exemplo |
-| --- | --- | --- |
-| `/tempvoice system create` | Abre um formulário para criar um sistema, escolher nome e categoria e definir o atraso para excluir uma sala vazia. | `/tempvoice system create` |
-| `/tempvoice system list` | Lista os sistemas, categoria, atraso de exclusão e estado. | `/tempvoice system list` |
-| `/tempvoice system edit` | Abre o formulário para editar nome, categoria ou atraso de um sistema existente. | `/tempvoice system edit name:Jogos` |
-| `/tempvoice system enable` | Ativa um sistema desativado. | `/tempvoice system enable name:Jogos` |
-| `/tempvoice system disable` | Desativa um sistema sem removê-lo. | `/tempvoice system disable name:Jogos` |
-| `/tempvoice system delete` | Exclui um sistema e suas configurações relacionadas. | `/tempvoice system delete name:Jogos` |
+| Comando                     | O que faz                                                                                                           | Exemplo                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `/tempvoice system create`  | Abre um formulário para criar um sistema, escolher nome e categoria e definir o atraso para excluir uma sala vazia. | `/tempvoice system create`             |
+| `/tempvoice system list`    | Lista os sistemas, categoria, atraso de exclusão e estado.                                                          | `/tempvoice system list`               |
+| `/tempvoice system edit`    | Abre o formulário para editar nome, categoria ou atraso de um sistema existente.                                    | `/tempvoice system edit name:Jogos`    |
+| `/tempvoice system state` | Escolha o sistema pelo nome e defina se está ativo. | `/tempvoice system state system:Jogos enabled:true` |
+| `/tempvoice system delete`  | Exclui um sistema e suas configurações relacionadas.                                                                | `/tempvoice system delete name:Jogos`  |
 
 #### Templates
 
-| Comando | O que faz | Exemplo |
-| --- | --- | --- |
-| `/tempvoice template set` | Abre o formulário para configurar ou atualizar o nome-modelo, limite de usuários e bitrate. Tipos disponíveis: `GAMES` e `QUARTINHOS`. | `/tempvoice template set system:Jogos type:GAMES` |
-| `/tempvoice template list` | Lista os templates definidos para um sistema. | `/tempvoice template list system:Jogos` |
-| `/tempvoice template remove` | Remove um template de um sistema. | `/tempvoice template remove system:Jogos type:GAMES` |
+| Comando                      | O que faz                                                                                                                              | Exemplo                                              |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| `/tempvoice template set`    | Abre o formulário para configurar ou atualizar o nome-modelo, limite de usuários e bitrate. Tipos disponíveis: `GAMES` e `QUARTINHOS`. | `/tempvoice template set system:Jogos type:GAMES`    |
+| `/tempvoice template list`   | Lista os templates definidos para um sistema.                                                                                          | `/tempvoice template list system:Jogos`              |
+| `/tempvoice template remove` | Remove um template de um sistema.                                                                                                      | `/tempvoice template remove system:Jogos type:GAMES` |
 
 #### Canais de entrada
 
-| Comando | O que faz | Exemplo |
-| --- | --- | --- |
-| `/tempvoice join add` | Registra um canal de voz como entrada para criação de salas, associando sistema e tipo de template. | `/tempvoice join add system:Jogos channel:#Criar sala type:GAMES` |
-| `/tempvoice join list` | Lista os canais de entrada. Pode filtrar por sistema. | `/tempvoice join list system:Jogos` ou `/tempvoice join list` |
-| `/tempvoice join remove` | Desregistra um canal de entrada. | `/tempvoice join remove channel:#Criar sala` |
+| Comando                  | O que faz                                                                                           | Exemplo                                                           |
+| ------------------------ | --------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `/tempvoice join add`    | Registra um canal de voz como entrada para criação de salas, associando sistema e tipo de template. | `/tempvoice join add system:Jogos channel:#Criar sala type:GAMES` |
+| `/tempvoice join list`   | Lista os canais de entrada. Pode filtrar por sistema.                                               | `/tempvoice join list system:Jogos` ou `/tempvoice join list`     |
+| `/tempvoice join remove` | Desregistra um canal de entrada.                                                                    | `/tempvoice join remove channel:#Criar sala`                      |
 
 **Exemplo de configuração:** crie o sistema `/tempvoice system create`, configure `/tempvoice template set system:Jogos type:GAMES`, e registre o canal de voz com `/tempvoice join add system:Jogos channel:#Criar sala type:GAMES`. Depois, membros entram em `#Criar sala` para receber uma sala temporária.
 
@@ -121,23 +143,25 @@ Para rodar localmente, `pnpm start` carrega `.env` depois de compilar.
 - [ ] Register and wish birthdays members;
 - [ ] Programmer features;
 - [ ] Music bot features;
-
+- [ ] Dar petisco pra Nemu
+- [ ] Mudar icone do servidor qnd for aniversário de alguém/da propria nemu
+- [ ] A nemu convida para o aniversário dela
 
 ## Controle das salas temporárias
 
-A administração usa `/tempvoice system`, `/tempvoice template` e `/tempvoice join` e exige **Gerenciar canais**. O dono de uma sala usa o painel na conversa do canal de voz ou `/room panel` (resposta privada). Os botões só aceitam alterações do dono atual ou de moderadores com Gerenciar canais, inclusive após abrir formulários.
+A administração usa `/tempvoice system`, `/tempvoice template` e `/tempvoice join` e exige acesso de administração ou moderação. O dono de uma sala usa o painel na conversa do canal de voz ou `/room panel` (resposta privada). Os botões só aceitam alterações do dono atual ou de moderadores com Gerenciar canais, inclusive após abrir formulários.
 
 Novos templates GAMES começam abertos; QUARTINHOS começam fechados. No formulário `/tempvoice template set`, use `OPEN` (todos veem e entram), `CLOSED` (todos veem, dono e convidados entram) ou `HIDDEN` (só dono, convidados e moderação veem e entram). Templates e salas existentes são migrados como abertos. O bot aplica permissões explícitas de canal; permissões da categoria não são copiadas integralmente. Administradores e moderadores mantêm acesso.
 
-| Controle | Funcionamento |
-| --- | --- |
-| Configurar | Nome de até 100 caracteres e limite inteiro 0–99 (0 = sem limite). |
-| Privacidade | Muda entre aberta, fechada e oculta sem expulsar participantes atuais. |
-| Convidar | Autoriza um membro e entrega o link do canal privadamente para compartilhar; não envia DM. |
-| Revogar convite | Remove autorização; em sala restrita, desconecta o convidado presente. |
-| Bloquear / Desbloquear | Bloqueado não vê nem entra e é desconectado; deve ser desbloqueado antes de receber convite. |
-| Remover da sala | Desconecta sem bloquear; a pessoa pode voltar se tiver acesso. |
-| Transferir dono | Escolhe uma pessoa presente. Controles abertos antes da transferência precisam ser reabertos. |
+| Controle               | Funcionamento                                                                                 |
+| ---------------------- | --------------------------------------------------------------------------------------------- |
+| Configurar             | Nome de até 100 caracteres e limite inteiro 0–99 (0 = sem limite).                            |
+| Privacidade            | Muda entre aberta, fechada e oculta sem expulsar participantes atuais.                        |
+| Convidar               | Autoriza um membro e entrega o link do canal privadamente para compartilhar; não envia DM.    |
+| Revogar convite        | Remove autorização; em sala restrita, desconecta o convidado presente.                        |
+| Bloquear / Desbloquear | Bloqueado não vê nem entra e é desconectado; deve ser desbloqueado antes de receber convite.  |
+| Remover da sala        | Desconecta sem bloquear; a pessoa pode voltar se tiver acesso.                                |
+| Transferir dono        | Escolhe uma pessoa presente. Controles abertos antes da transferência precisam ser reabertos. |
 
 Quando o dono sai, o humano que está há mais tempo na sala assume. Após reinício, sem histórico de entrada, o menor ID desempata. Se só restarem bots, o dono registrado permanece. Quando a sala esvazia, a exclusão respeita o atraso do sistema e é cancelada se alguém voltar. Reinícios reconciliam registros, salas vazias e donos ausentes. Configurações e convidados duram só até a exclusão da sala.
 
@@ -160,25 +184,23 @@ Antes do deploy desta versão: `pnpm install --frozen-lockfile`, `pnpm exec pris
 
 ## Festividades: ícone automático do servidor
 
-Todos os slash commands e opções têm nomes em inglês; descrições e respostas são em português. `/festivity` exige **Gerenciar servidor**, tanto para o administrador que executa quanto para o bot ao trocar o ícone. Os controles de voz agora usam `/room panel`.
+Todos os slash commands e opções têm nomes em inglês; descrições e respostas são em português. O bot precisa de **Gerenciar servidor** para aplicar o nome e o ícone em `/festivity`. Os controles de voz agora usam `/room panel`.
 
-| Comando | Funcionamento | Exemplo |
-| --- | --- | --- |
-| `/festivity default` | Salva o ícone padrão que será restaurado fora dos períodos festivos. | `/festivity default image:<anexo>` |
-| `/festivity set` | Cadastra ou atualiza pelo nome uma festividade anual, com início e fim inclusivos. | `/festivity set name:Natal start:20/12 end:26/12 image:<anexo>` |
-| `/festivity list` | Lista períodos cadastrados e eventual teste temporário ativo. | `/festivity list` |
-| `/festivity preview` | Mostra privadamente a imagem salva, sem mudar o ícone do servidor. | `/festivity preview name:Natal` |
-| `/festivity test` | Aplica o ícone por 1–30 minutos (padrão: 2), depois restaura o calendário. | `/festivity test name:Natal minutes:1` |
-| `/festivity sync` | Encerra o teste e aplica imediatamente o ícone correto para hoje. | `/festivity sync` |
-| `/festivity remove` | Remove a festividade e recalcula o ícone atual. | `/festivity remove name:Natal` |
+| Comando              | Funcionamento                                                                      | Exemplo                                                            |
+| -------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `/festivity default` | Salva o nome ou ícone padrão que será restaurado fora dos períodos festivos.               | `/festivity default image_url:<link>`                              |
+| `/festivity set`     | Cadastra ou atualiza pelo nome uma festividade anual, com início e fim inclusivos. | `/festivity set name:Natal start:20/12 end:26/12 image_url:<link>` |
+| `/festivity panel` | Abre o calendário privado. Selecione uma festividade para ver a prévia, aplicar um teste ou confirmar a remoção. | `/festivity panel` |
 
-Anexe imagens PNG ou JPEG estáticas de até 256 KB, preferencialmente quadradas com 512×512 pixels. As imagens são copiadas para o Neon, sem depender da validade da URL do anexo. Até 30 festividades por servidor; períodos sobrepostos são rejeitados. O mesmo nome atualiza um cadastro existente. Nomes distinguem maiúsculas e minúsculas.
+Em `image_url`, cole o link direto da imagem, começando com `https://cdn.discordapp.com/` ou `https://media.discordapp.net/`. Para obter o link, abra a imagem no Discord e use **Copiar link**. Use PNG, JPEG ou WebP de até 10 MB, preferencialmente quadrado. O bot reduz imagens maiores que 256 KB e converte WebP em PNG automaticamente. O link precisa estar válido no cadastro. Depois, o bot usa a cópia salva no Neon. Até 30 festividades por servidor; períodos sobrepostos são rejeitados. O mesmo nome atualiza um cadastro existente. Nomes distinguem maiúsculas e minúsculas.
 
-Os períodos se repetem anualmente no fuso `America/Sao_Paulo`. Um período de 28/12 a 03/01 cruza o Ano-Novo. O dia final dura até 23:59; 29/02 só é ativado em anos bissextos. A verificação acontece a cada minuto e ao iniciar o bot. O ícone só é reenviado ao Discord quando necessário. Se o bot estiver desligado, a atualização/restauração ocorre quando voltar. Durante um teste, o ícone temporário tem prioridade sobre o calendário; trocar ou remover o cadastro não encerra o teste, mas `/festivity sync` encerra.
+Os períodos se repetem anualmente no fuso `America/Sao_Paulo`. Um período de 28/12 a 03/01 cruza o Ano-Novo. O dia final dura até 23:59; 29/02 só é ativado em anos bissextos. A verificação acontece a cada minuto e ao iniciar o bot. O ícone só é reenviado ao Discord quando necessário. Se o bot estiver desligado, a atualização/restauração ocorre quando voltar. Durante um teste, o ícone temporário tem prioridade sobre o calendário; trocar ou remover o cadastro não encerra o teste, mas **Restaurar calendário** no painel encerra.
 
-Configure o ícone padrão antes de começar. Se não houver padrão salvo, o primeiro cadastro copia o ícone atual do servidor como PNG; se não existir ícone, será necessário usar `/festivity default`. Uma alteração manual no ícone será substituída pelo calendário na próxima verificação. O teste troca o ícone real e é visível para todos, enquanto `preview` apenas mostra a imagem privadamente.
+Para mudar o nome durante a festividade, inclua `server_name:Meu Servidor 🎄` em `/festivity set`. Informe o nome completo, incluindo os emojis. Sem essa opção, a festividade usa o nome padrão. O bot salva o nome atual antes da primeira troca, e você pode atualizar o padrão com `/festivity default server_name:Meu Servidor`. A prévia e o teste no painel também incluem o nome.
 
-Para testar: salve o padrão, cadastre Natal, use `/festivity preview name:Natal` e depois `/festivity test name:Natal minutes:1`. Em até um minuto após expirar o prazo, deve voltar à festividade de hoje ou ao ícone padrão. Reiniciar durante o teste deve respeitar o prazo salvo. Execute `pnpm test:festivity` para validar regras de data, sobreposição, fuso e restauração sem modificar ícones reais.
+Configure o ícone padrão antes de começar. Se não houver padrão salvo, o primeiro cadastro copia o ícone atual do servidor como PNG; se não existir ícone, será necessário usar `/festivity default`. Uma alteração manual no ícone será substituída pelo calendário na próxima verificação. O teste troca o ícone real e é visível para todos, e a prévia mostra a imagem privadamente.
+
+Para testar: salve o padrão, cadastre Natal, abra `/festivity panel`, selecione Natal e confira a prévia. Clique em **Aplicar teste por 2 min**, ou em **Escolher duração** para informar de 1 a 30 minutos. Em até um minuto após expirar o prazo, deve voltar à festividade de hoje ou ao ícone padrão. Reiniciar durante o teste deve respeitar o prazo salvo. Execute `pnpm test:festivity` para validar regras de data, sobreposição, fuso e restauração sem modificar ícones reais.
 
 ## Cinema: organização privada, indicações e votação pública
 
@@ -188,10 +210,10 @@ Comece com `/cinema setup channel:#cinema voice:Sala-de-cinema` e abra `/cinema 
 
 ### Fluxo de quem organiza
 
-1. Use **Buscar filme**: digite o título no formulário, escolha o filme pelo ano e confira o cartaz privado antes de adicionar.
-2. Em **Minha seleção**, confira os filmes e remova os que não quiser na próxima votação. Até 10 filmes; no mínimo 2 para votar.
+1. Use **Buscar filme**: digite o título ou o ID com `#` (por exemplo, `#157336`) no formulário, escolha o filme pelo ano e confira o cartaz privado antes de adicionar.
+2. Em **Ver seleção**, confira os filmes e remova os que não quiser na próxima votação. Até 10 filmes; no mínimo 2 para votar.
 3. Em **Analisar indicações**, veja cartaz, autor e comentário de cada sugestão. Aceitar coloca o filme na seleção privada; recusar registra a decisão. Nenhuma ação muda uma votação já aberta.
-4. Em **Preparar votação**, informe prazo em minutos e data da sessão. Revise os filmes e horários e clique em **Publicar votação** para abrir no canal público.
+4. Em **Preparar votação**, informe o prazo (por exemplo, `2h` ou `1 dia`), a data e o horário da sessão. Revise os filmes e horários e clique em **Publicar votação** para abrir no canal público.
 5. Após o prazo, o vencedor vira o cartaz fixado. Empate e ausência de votos aguardam sua escolha pelo menu **Escolher vencedor**. Encerrar ou cancelar antecipadamente pede confirmação privada.
 
 A prévia de publicação expira em 10 minutos. Se a seleção ou os canais forem alterados nesse intervalo, é necessário preparar uma nova prévia para evitar publicar dados diferentes do que você conferiu. O prazo da votação começa ao confirmar, não ao abrir o formulário.
@@ -200,7 +222,7 @@ A prévia de publicação expira em 10 minutos. Se a seleção ou os canais fore
 
 Use `/cinema suggest` ou **Sugerir para uma próxima sessão** no cartaz público. A busca abre um formulário; depois de conferir o filme, o membro pode escrever um comentário sem spoilers e enviar a indicação. Tudo acontece em particular, sem publicar o filme no canal.
 
-Em `/cinema suggestions`, membros acompanham suas indicações (aguardando análise, aceita na seleção ou não selecionada). Quem tem **Gerenciar servidor** vê a fila de pendências para analisar. Aceitar não garante que o filme estará na próxima sessão: a organização ainda pode editar a seleção antes de publicar a votação.
+Em `/cinema suggestions`, membros acompanham suas indicações (aguardando análise, aceita na seleção ou não selecionada). A equipe autorizada do cinema vê a fila de pendências para analisar. Aceitar não garante que o filme estará na próxima sessão: a organização ainda pode editar a seleção antes de publicar a votação.
 
 A fila aceita até 50 indicações pendentes por servidor e 5 por membro. Um filme só pode ser indicado uma vez por servidor; duplicatas recebem orientação privada, inclusive se já tiverem sido analisadas. Filmes já presentes na seleção não precisam de indicação. Decisões ficam salvas no Neon, sem DM automática.
 
@@ -208,41 +230,33 @@ A fila aceita até 50 indicações pendentes por servidor e 5 por membro. Um fil
 
 Todos os nomes dos slash commands e das opções são em inglês; mensagens e formulários são em português.
 
-| Comando | Uso |
-| --- | --- |
-| `/cinema setup channel:#cinema voice:Sala-de-cinema` | Define canais existentes; a sala de voz é opcional. |
-| `/cinema panel` | Abre o painel privado da organização. |
-| `/cinema search` | Abre formulário de busca; também aceita `query:Interestelar`. |
-| `/cinema add movie_id:157336` | Atalho de organização por ID do TMDB; retorna o cartaz privadamente. |
-| `/cinema list` | Mostra seleção privada com menu de prévia e remoção. |
-| `/cinema remove movie_id:157336` | Remove somente da seleção futura. |
-| `/cinema suggest` | Qualquer membro pode buscar e indicar um filme. |
-| `/cinema suggestions` | Acompanha suas indicações ou analisa a fila como organizador. |
-| `/cinema open` | Abre o formulário de prazo/data e uma prévia antes de publicar. |
-| `/cinema status` | Mostra o painel de situação, sem atualizar o canal público. |
-| `/cinema close` | Pede confirmação antes de encerrar e apurar. |
-| `/cinema cancel` | Pede confirmação antes de cancelar a votação pendente. |
-| `/cinema choose` | Abre menu para resolver empate ou votação sem votos. |
-| `/cinema sync` | Repete a atualização do cartaz público caso uma publicação tenha falhado. |
+| Comando                                              | Uso                                                                       |
+| ---------------------------------------------------- | ------------------------------------------------------------------------- |
+| `/cinema setup channel:#cinema voice:Sala-de-cinema` | Define canais existentes; a sala de voz é opcional.                       |
+| `/cinema panel`                                      | Abre o painel privado da organização.                                     |
+| `/cinema search`                                     | Abre formulário de busca; aceita título ou ID, como `query:Interestelar` ou `query:#157336`.             |
+| `/cinema suggest`                                    | Qualquer membro pode buscar e indicar um filme.                           |
+| `/cinema suggestions`                                | Acompanha suas indicações ou analisa a fila como organizador.             |
+| `/cinema open`                                       | Abre o formulário de prazo/data e uma prévia antes de publicar.           |
 
-As ações administrativas exigem **Gerenciar servidor**, mesmo quando chamadas por botões, menus ou formulários antigos. O grupo `/cinema` fica visível a todos para permitir indicações. Cada controle privado pertence à pessoa que o abriu; permissões são verificadas novamente em cada ação.
+As ações administrativas exigem acesso de organização do cinema, mesmo quando chamadas por botões, menus ou formulários antigos. O grupo `/cinema` fica visível a todos para permitir indicações. Cada controle privado pertence à pessoa que o abriu; permissões são verificadas novamente em cada ação.
 
 ### Configuração e funcionamento
 
 Crie uma conta no [TMDB](https://www.themoviedb.org/settings/api) e obtenha o **API Read Access Token**. Configure `TMDB_READ_ACCESS_TOKEN` no `.env` e nos secrets do Render, depois reinicie o bot. Use o token Bearer de leitura, não a API key curta. Os demais recursos do bot continuam funcionando sem esse token. Aceitar indicações já salvas e votar não exigem novas consultas ao TMDB.
 
-O formulário da votação aceita 1–10080 minutos (até 7 dias) e sessão no formato `AAAA-MM-DD HH:mm`, por exemplo `2027-01-20 20:30`, no fuso **America/Sao_Paulo**. A sessão precisa ser depois do encerramento. O Discord exibe os horários no fuso de cada participante.
+No formulário, informe a duração de 1 minuto a 7 dias, por exemplo `30min`, `2h 30min` ou `1 dia`. Preencha a data (`20/01/2027`) e o horário (`20:30`) em campos separados, no fuso **America/Sao_Paulo**. A sessão precisa ser depois do encerramento. O Discord exibe os horários no fuso de cada participante.
 
-Cada membro tem um único voto e pode trocá-lo até o prazo. Os candidatos são copiados para a votação: editar a seleção ou aceitar uma indicação não altera votos em andamento. O encerramento roda a cada minuto e ao iniciar; votos após o prazo são rejeitados mesmo antes da atualização visual. Se o bot estava desligado, apura ao voltar. Falhas ao publicar/fixar são registradas e repetidas automaticamente; `/cinema sync` permite tentar novamente manualmente.
+Cada membro tem um único voto e pode trocá-lo até o prazo. Os candidatos são copiados para a votação: editar a seleção ou aceitar uma indicação não altera votos em andamento. O encerramento roda a cada minuto e ao iniciar; votos após o prazo são rejeitados mesmo antes da atualização visual. Se o bot estava desligado, apura ao voltar. Falhas ao publicar/fixar são registradas e repetidas automaticamente; **Reenviar cartaz** em `/cinema panel` permite tentar novamente.
 
-O vencedor anterior continua fixado até a próxima escolha concluída. A seleção é reutilizada entre votações; remova filmes assistidos manualmente. A data da sessão é informativa: este módulo não cria evento, não inicia transmissão nem administra a sala de voz. Rodar uma única instância evita publicações simultâneas.
+O vencedor anterior continua fixado até a próxima escolha concluída. Quando um vencedor é definido, o bot limpa toda a seleção para a próxima votação. Empates, votações sem votos e cancelamentos preservam a seleção até que haja um vencedor em uma votação. A data da sessão é informativa: este módulo não cria evento, não inicia transmissão nem administra a sala de voz. Rodar uma única instância evita publicações simultâneas.
 
 O bot precisa de **Ver canal**, **Enviar mensagens**, **Inserir links**, **Ler histórico de mensagens** e **Fixar mensagens** no canal público. Pôsteres usam links do TMDB, sem baixar imagens para o Neon. Votos, candidatos, sugestões e prazos ficam salvos no banco.
 
 ### Como testar
 
 1. Abra `/cinema panel`, busque dois filmes e confira que nada aparece no canal público.
-2. Como membro sem Gerenciar servidor, envie `/cinema suggest` e confira o retorno em `/cinema suggestions`.
+2. Como membro sem cargo de organização, envie `/cinema suggest` e confira o retorno em `/cinema suggestions`.
 3. Como organizador, analise a fila: aceitar deve incluir na seleção privada; recusar não deve incluir.
 4. Prepare uma votação com prazo de **1 minuto** e sessão numa data futura. Nada aparece no canal até confirmar **Publicar votação**.
 5. Vote pelo menu, troque o voto e aguarde até dois minutos. O vencedor deve aparecer fixado, com botão para indicar filmes para próximas sessões.

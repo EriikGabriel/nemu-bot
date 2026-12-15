@@ -40,7 +40,7 @@ test('membro pode abrir sugestão, mas não aceitar indicação nem manipular co
  try {
   const forbidden=interaction('cinema/decision/member/suggestion/accept','member',false)
   await handleCinemaInteraction(forbidden)
-  assert.match(forbidden.calls.at(-1).content,/Somente quem tem Gerenciar/)
+  assert.match(forbidden.calls.at(-1).content,/Somente a equipe autorizada/)
   const other=interaction('cinema/manage/open/owner','member',true)
   await handleCinemaInteraction(other)
   assert.match(other.calls.at(-1).content,/outra pessoa/)
@@ -109,4 +109,56 @@ test('indicações ficam pendentes, rejeitam duplicatas e respeitam limites da f
   perUser=0;total=50
   await assert.rejects(suggestCinemaMovie('guild','member',1,''),/fila está cheia/)
  }finally{globalThis.fetch=original;if(token===undefined)delete process.env.TMDB_READ_ACCESS_TOKEN;else process.env.TMDB_READ_ACCESS_TOKEN=token}
+})
+
+test('cargo de cinema abre o formulário e perde acesso ao controle quando removido', async t => {
+ const {canManage} = await import('../build/discord/services/commandAccess.js')
+ t.mock.method(console, 'error', () => {})
+ const previous = process.env.CINEMA_ROLE_IDS
+ process.env.CINEMA_ROLE_IDS = '123, 456'
+ t.after(() => { if (previous === undefined) delete process.env.CINEMA_ROLE_IDS; else process.env.CINEMA_ROLE_IDS = previous })
+ const i = interaction('cinema/manage/open/member', 'member', false)
+ i.member = {roles: ['456']}
+ assert.equal(canManage(i, 'festivity'), false)
+ assert.equal(canManage(i, 'config'), false)
+ await handleCinemaInteraction(i)
+ assert.equal(i.calls.at(-1).data.custom_id, 'cinema/open/member')
+ i.member.roles = []
+ await handleCinemaInteraction(i)
+ assert.match(i.calls.at(-1).content, /Somente a equipe autorizada/)
+})
+
+test('painel oferece apenas as ações disponíveis para o estado da votação', async () => {
+  const {cinemaPanel} = await import('../build/discord/services/cinemaUI.js')
+  prisma.cinemaSettings.findUnique = async () => ({channelId:'canal'})
+  prisma.cinemaSuggestion.count = async () => 0
+  for (const [status, count, pending, actions] of [
+    [null, 0, false, []], [null, 2, false, ['open']],
+    ['OPEN', 2, false, ['close','cancel']], ['TIE', 2, false, ['choose','cancel']],
+    ['NO_VOTES', 0, false, ['choose','cancel']], ['CLOSED', 2, true, ['sync']],
+    ['CANCELLED', 2, false, ['open']],
+  ]) {
+    prisma.cinemaMovie.count = async () => count
+    prisma.cinemaPoll.findFirst = async () => status && ({status, sessionAt:new Date(), needsPublish:pending})
+    const view = await cinemaPanel('guild','owner')
+    const ids = view.components.flatMap(row => row.toJSON().components.map(component => component.custom_id))
+    assert.deepEqual(ids.slice(3), actions.map(action => `cinema/manage/${action}/owner`))
+  }
+})
+
+test('busca por #ID vai direto à prévia e títulos numéricos continuam pesquisáveis', async t => {
+  const {cinemaSearchView} = await import('../build/discord/services/cinemaUI.js')
+  const previous = process.env.TMDB_READ_ACCESS_TOKEN
+  process.env.TMDB_READ_ACCESS_TOKEN = 'test'
+  t.after(() => { if (previous === undefined) delete process.env.TMDB_READ_ACCESS_TOKEN; else process.env.TMDB_READ_ACCESS_TOKEN = previous })
+  const requests = []
+  t.mock.method(globalThis, 'fetch', async url => {
+    requests.push(url.pathname)
+    const item = {id:157336,title:'Interestelar'}
+    return Response.json(url.pathname.includes('/search/') ? {results:[item]} : item)
+  })
+  const preview = await cinemaSearchView('#157336','add','owner')
+  assert.equal(preview.components[0].components[0].data.custom_id,'cinema/confirm/add/owner/157336')
+  await cinemaSearchView('1917','add','owner')
+  assert.deepEqual(requests,['/3/movie/157336','/3/search/movie'])
 })

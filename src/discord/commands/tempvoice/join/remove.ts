@@ -1,3 +1,4 @@
+import { canManage } from "../../../services/commandAccess.js"
 import {
   createJoinChannelNotFoundContainer,
   createJoinChannelRemovedContainer,
@@ -20,8 +21,8 @@ group.subcommand({
   ],
 
   async run(interaction) {
-    if (!interaction.guild || !interaction.memberPermissions?.has("ManageChannels")) {
-      await interaction.reply({ content: "Você precisa de Gerenciar canais para configurar o TempVoice.", flags: ["Ephemeral"] }); return
+    if (!interaction.guild || !canManage(interaction, "config")) {
+      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
     }
     const { options, guild } = interaction
 

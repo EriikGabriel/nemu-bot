@@ -38,7 +38,7 @@ export async function addCinemaMovie(guild:Guild,tmdbId:number) {
   const settings=await prisma.cinemaSettings.findUnique({where:{guildId:guild.id}})
   if(!settings) throw new Error("Configure /cinema setup primeiro.")
   const existing=await prisma.cinemaMovie.findUnique({where:{guildId_tmdbId:{guildId:guild.id,tmdbId}}})
-  if(!existing && await prisma.cinemaMovie.count({where:{guildId:guild.id}})>=10) throw new Error("A seleção aceita até 10 filmes. Remova um com /cinema remove.")
+  if(!existing && await prisma.cinemaMovie.count({where:{guildId:guild.id}})>=10) throw new Error("A seleção aceita até 10 filmes. Remova um com Ver seleção em /cinema panel.")
   const movie=await movieDetails(tmdbId)
   await prisma.cinemaMovie.upsert({where:{guildId_tmdbId:{guildId:guild.id,tmdbId}},create:{guildId:guild.id,...movie},update:movie})
   return movie
@@ -47,7 +47,7 @@ export function cinemaSelectionKey(movies: CardMovie[], settings?: {channelId: s
   return createHash("sha256").update(JSON.stringify({settings:settings?{channelId:settings.channelId,voiceChannelId:settings.voiceChannelId??null}:null,movies:[...movies].sort((a,b)=>a.tmdbId-b.tmdbId).map(({tmdbId,title,year,overview,runtime,posterUrl,trailerUrl})=>({tmdbId,title,year,overview,runtime,posterUrl,trailerUrl}))})).digest("hex").slice(0,12)
 }
 export async function openCinemaPoll(guild:Guild,minutes:number,sessionAt:Date,expectedSelection?:string) {
-  if(!Number.isInteger(minutes)||minutes<1||minutes>10080) throw new Error("Informe duração de 1 a 10080 minutos (7 dias).")
+  if(!Number.isInteger(minutes)||minutes<1||minutes>10080) throw new Error("Informe uma duração de 1 minuto a 7 dias.")
   const endsAt=new Date(Date.now()+minutes*60000)
   if(sessionAt<=endsAt) throw new Error("A sessão precisa ser depois do encerramento da votação.")
   const settings=await prisma.cinemaSettings.findUniqueOrThrow({where:{guildId:guild.id}})
@@ -59,10 +59,10 @@ export async function openCinemaPoll(guild:Guild,minutes:number,sessionAt:Date,e
   return prisma.$transaction(async tx=>{
     await databaseLock(tx,guild.id)
     const active=await tx.cinemaPoll.findFirst({where:{guildId:guild.id,OR:[{status:{in:["OPEN","TIE","NO_VOTES"]}},{needsPublish:true}]}})
-    if(active) throw new Error("Há uma votação aberta ou aguardando escolha. Use /cinema status, choose ou cancel.")
+    if(active) throw new Error("Há uma votação aberta ou aguardando escolha. Use /cinema panel.")
     const movies=await tx.cinemaMovie.findMany({where:{guildId:guild.id},orderBy:{title:"asc"}})
     if(expectedSelection && cinemaSelectionKey(movies,settings)!==expectedSelection) throw new Error("A seleção mudou desde a prévia. Prepare a votação novamente para conferir os filmes.")
-    if(movies.length<2) throw new Error("Selecione pelo menos dois filmes com /cinema search ou add.")
+    if(movies.length<2) throw new Error("Selecione pelo menos dois filmes com /cinema search.")
     return tx.cinemaPoll.create({data:{guildId:guild.id,channelId:settings.channelId,voiceChannelId:settings.voiceChannelId,endsAt,sessionAt,
       options:{create:movies.map(({id:_id,guildId:_guildId,...movie})=>movie)}}})
   })
@@ -91,7 +91,12 @@ export async function finishCinemaPoll(guildId:string,pollId:string,choice?:numb
       if(!option || poll.status==="TIE"&&!result.leaders.includes(option.id)) throw new Error("Escolha um filme empatado; sem votos, escolha qualquer opção da votação.")
       winnerId=option.id
     }
-    return tx.cinemaPoll.update({where:{id:pollId},data:{status:winnerId?"CLOSED":result.status,winnerId,needsPublish:true}})
+    const updated = await tx.cinemaPoll.update({
+      where: { id: pollId },
+      data: { status: winnerId ? "CLOSED" : result.status, winnerId, needsPublish: true },
+    })
+    if (winnerId) await tx.cinemaMovie.deleteMany({ where: { guildId } })
+    return updated
   })
 }
 export async function publishCinemaPoll(guild:Guild,pollId:string) {

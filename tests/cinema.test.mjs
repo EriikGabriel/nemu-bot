@@ -18,6 +18,8 @@ test('horário de sessão usa São Paulo e rejeita datas inexistentes',()=>{
 test('um voto por membro, troca, encerramento e autorização por servidor',async()=>{
  let poll={id:'poll',guildId:'guild',status:'OPEN',endsAt:new Date(Date.now()+60000),options:[{id:'a',tmdbId:1},{id:'b',tmdbId:2}],votes:[]}
  const votes=new Map()
+ const resets=[]
+ prisma.cinemaMovie.deleteMany=async ({where})=>resets.push(where.guildId)
  prisma.$transaction=async fn=>fn(prisma)
  prisma.$queryRaw=async()=>[]
  prisma.cinemaPoll.findUnique=async()=>poll
@@ -38,6 +40,10 @@ test('um voto por membro, troca, encerramento e autorização por servidor',asyn
  await finishCinemaPoll('guild','poll',1);assert.equal(poll.winnerId,'a')
  votes.clear();poll.status='NO_VOTES';poll.winnerId=null
  await finishCinemaPoll('guild','poll',3);assert.equal(poll.winnerId,'c')
+ await finishCinemaPoll('guild','poll')
+ poll.status='OPEN';poll.winnerId=null
+ await finishCinemaPoll('guild','poll',undefined,true)
+ assert.deepEqual(resets,['guild','guild','guild'])
 })
 test('TMDB exige token, pede pt-BR e produz cartaz/trailer sem baixar imagens',async()=>{
  const original=globalThis.fetch, token=process.env.TMDB_READ_ACCESS_TOKEN

@@ -1,3 +1,4 @@
+import { canManage } from "../../services/commandAccess.js"
 import { ApplicationCommandOptionType } from "discord.js"
 import { announceBirthdays, birthdayDate } from "../../jobs/birthdayAnnounce.js"
 import { command } from "./command.js"
@@ -10,6 +11,10 @@ command.subcommand({
     { name: "month", description: "Mês a simular (padrão: mês atual em São Paulo)", type: ApplicationCommandOptionType.Integer, minValue: 1, maxValue: 12 },
   ],
   async run(interaction) {
+    if (!canManage(interaction, "config")) {
+      await interaction.reply({ content: "Somente administradores e moderadores podem gerenciar aniversários.", flags: ["Ephemeral"] })
+      return
+    }
     await interaction.deferReply({ flags: ["Ephemeral"] })
     const today = birthdayDate()
     const day = interaction.options.getInteger("day") ?? today.day

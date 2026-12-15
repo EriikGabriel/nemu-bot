@@ -1,3 +1,4 @@
+import { canManage } from "../../services/commandAccess.js"
 import {
   createBirthdayNotFoundContainer,
   createBirthdayRemovedContainer,
@@ -22,6 +23,10 @@ command.subcommand({
     const { options } = interaction
 
     const user = options.getUser("user") ?? interaction.user
+    if (!interaction.guild || (user.id !== interaction.user.id && !canManage(interaction, "config"))) {
+      await interaction.reply({ content: "Você pode alterar o próprio aniversário. Alterar o cadastro de outra pessoa exige administração ou moderação.", flags: ["Ephemeral"] })
+      return
+    }
 
     let deleted = false
     try {

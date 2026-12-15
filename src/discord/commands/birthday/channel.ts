@@ -1,3 +1,4 @@
+import { canManage } from "../../services/commandAccess.js"
 import { createBirthdayChannelConfiguredContainer } from "#components"
 import { prisma } from "#database"
 import { ApplicationCommandOptionType } from "discord.js"
@@ -16,6 +17,10 @@ command.subcommand({
   ],
 
   async run(interaction) {
+    if (!canManage(interaction, "config")) {
+      await interaction.reply({ content: "Somente administradores e moderadores podem gerenciar aniversários.", flags: ["Ephemeral"] })
+      return
+    }
     const { options } = interaction
 
     const channel = options.getChannel("channel", true)

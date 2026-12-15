@@ -1,3 +1,4 @@
+import { canManage } from "../../services/commandAccess.js"
 import { createBirthdayListContainer } from "#components"
 import { prisma } from "#database"
 import { months } from "#types"
@@ -25,6 +26,10 @@ command.subcommand({
   ],
 
   async run(interaction) {
+    if (!canManage(interaction, "config")) {
+      await interaction.reply({ content: "Somente administradores e moderadores podem gerenciar aniversários.", flags: ["Ephemeral"] })
+      return
+    }
     const { options } = interaction
 
     const monthFilter = options.getInteger("month")
@@ -58,7 +63,7 @@ command.subcommand({
     )
 
     await interaction.reply({
-      flags: ["IsComponentsV2"],
+      flags: ["IsComponentsV2", "Ephemeral"],
       components: [container],
       allowedMentions: { parse: [] },
     })
