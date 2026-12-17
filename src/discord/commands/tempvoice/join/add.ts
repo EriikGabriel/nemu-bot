@@ -1,200 +1,204 @@
-import { canManage } from "../../../services/commandAccess.js"
-import { brBuilder } from "../../../../lib/text.js"
-import {
-  createJoinChannelAddedContainer,
-  createSystemNotFoundContainer,
-  createTemplateNotFoundContainer,
-} from "#components"
-import { prisma } from "#database"
-import { createContainer, createSection } from "@magicyan/discord"
-import { ApplicationCommandOptionType, ChannelType } from "discord.js"
-import group from "./group.js"
+import { createJoinChannelAddedContainer } from "@features/tempvoice/joinContainers.js";
+import { createSystemNotFoundContainer } from "@features/tempvoice/systemsContainer.js";
+import { createTemplateNotFoundContainer } from "@features/tempvoice/templatesContainer.js";
+import { brBuilder } from "@lib/text.js";
+import { createContainer, createSection } from "@magicyan/discord";
+import { canManage } from "@shared/commandAccess.js";
+import { ApplicationCommandOptionType, ChannelType } from "discord.js";
+import { prisma } from "#database";
+import group from "./group.js";
 
 group.subcommand({
-  name: "add",
-  description:
-    "Adicionar um canal de voz como canal de entrada para canais temporários",
-  options: [
-    {
-      name: "system",
-      autocomplete: true,
-      description:
-        "Nome do sistema de canais temporários ao qual adicionar o canal de entrada.",
-      type: ApplicationCommandOptionType.String,
-      required: true,
-    },
-    {
-      name: "channel",
-      description: "Canal de voz a ser adicionado como canal de entrada.",
-      type: ApplicationCommandOptionType.Channel,
+	name: "add",
+	description:
+		"Adicionar um canal de voz como canal de entrada para canais temporários",
+	options: [
+		{
+			name: "system",
+			autocomplete: true,
+			description:
+				"Nome do sistema de canais temporários ao qual adicionar o canal de entrada.",
+			type: ApplicationCommandOptionType.String,
+			required: true,
+		},
+		{
+			name: "channel",
+			description: "Canal de voz a ser adicionado como canal de entrada.",
+			type: ApplicationCommandOptionType.Channel,
 
-      required: true,
-      channelTypes: [ChannelType.GuildVoice],
-    },
-    {
-      name: "type",
-      description: "Tipo de template que será usado quando entrar neste canal.",
-      type: ApplicationCommandOptionType.String,
-      required: true,
-      choices: [
-        { name: "GAMES 🎮", value: "GAMES" },
-        { name: "QUARTINHOS 🏠", value: "QUARTINHOS" },
-      ],
-    },
-  ],
+			required: true,
+			channelTypes: [ChannelType.GuildVoice],
+		},
+		{
+			name: "type",
+			description: "Tipo de template que será usado quando entrar neste canal.",
+			type: ApplicationCommandOptionType.String,
+			required: true,
+			choices: [
+				{ name: "GAMES 🎮", value: "GAMES" },
+				{ name: "QUARTINHOS 🏠", value: "QUARTINHOS" },
+			],
+		},
+	],
 
-  async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
-    const { options, guild } = interaction
+	async run(interaction) {
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
 
-    const systemName = options.getString("system", true)
-    const joinChannel = options.getChannel("channel", true)
-    const templateType = options.getString("type", true) as
-      | "GAMES"
-      | "QUARTINHOS"
+		const { options, guild } = interaction;
 
-    const system = await prisma.tempVoiceSystem.findUnique({
-      where: { guildId_name: { guildId: guild.id, name: systemName } },
-      include: {
-        templates: {
-          where: {
-            type: templateType,
-          },
-        },
-      },
-    })
+		const systemName = options.getString("system", true);
+		const joinChannel = options.getChannel("channel", true);
+		const templateType = options.getString("type", true) as
+			| "GAMES"
+			| "QUARTINHOS";
 
-    if (!system) {
-      const container = createSystemNotFoundContainer(systemName)
+		const system = await prisma.tempVoiceSystem.findUnique({
+			where: { guildId_name: { guildId: guild.id, name: systemName } },
+			include: {
+				templates: {
+					where: {
+						type: templateType,
+					},
+				},
+			},
+		});
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
+		if (!system) {
+			const container = createSystemNotFoundContainer(systemName);
 
-      return
-    }
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
 
-    if (system.templates.length === 0) {
-      const container = createTemplateNotFoundContainer(
-        templateType,
-        systemName
-      )
+			return;
+		}
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
+		if (system.templates.length === 0) {
+			const container = createTemplateNotFoundContainer(
+				templateType,
+				systemName,
+			);
 
-      return
-    }
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
 
-    const alreadyLinked = await prisma.tempVoiceJoinChannel.findUnique({
-      where: {
-        channelId: joinChannel.id,
-      },
-      include: {
-        system: true,
-      },
-    })
+			return;
+		}
 
-    if (alreadyLinked) {
-      // Se já está no mesmo sistema, apenas atualizar o tipo
-      if (alreadyLinked.systemId === system.id) {
-        if (alreadyLinked.templateType === templateType) {
-          const container = createContainer(
-            "#f39c12",
-            createSection({
-              content: brBuilder(
-                "## ⚠️ Canal Já Configurado",
-                `O canal ${joinChannel} já está configurado exatamente assim.`,
-                "",
-                `**Sistema:** ${systemName}`,
-                `**Template:** ${templateType}`,
-                "",
-                "Não é necessário fazer nenhuma alteração."
-              ),
-              thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-            })
-          )
+		const alreadyLinked = await prisma.tempVoiceJoinChannel.findUnique({
+			where: {
+				channelId: joinChannel.id,
+			},
+			include: {
+				system: true,
+			},
+		});
 
-          await interaction.reply({
-            flags: ["IsComponentsV2", "Ephemeral"],
-            components: [container],
-          })
-          return
-        }
+		if (alreadyLinked) {
+			// Se já está no mesmo sistema, apenas atualizar o tipo
+			if (alreadyLinked.systemId === system.id) {
+				if (alreadyLinked.templateType === templateType) {
+					const container = createContainer(
+						"#f39c12",
+						createSection({
+							content: brBuilder(
+								"## ⚠️ Canal Já Configurado",
+								`O canal ${joinChannel} já está configurado exatamente assim.`,
+								"",
+								`**Sistema:** ${systemName}`,
+								`**Template:** ${templateType}`,
+								"",
+								"Não é necessário fazer nenhuma alteração.",
+							),
+							thumbnail: "https://i.imgur.com/GjNu2Gv.png",
+						}),
+					);
 
-        // Atualizar o tipo
-        await prisma.tempVoiceJoinChannel.update({
-          where: { channelId: joinChannel.id },
-          data: { templateType },
-        })
+					await interaction.reply({
+						flags: ["IsComponentsV2", "Ephemeral"],
+						components: [container],
+					});
+					return;
+				}
 
-        const container = createContainer(
-          "#2ecc71",
-          createSection({
-            content: brBuilder(
-              "## ✅ Canal Atualizado",
-              `O canal ${joinChannel} foi atualizado com sucesso!`,
-              "",
-              `**Sistema:** ${systemName}`,
-              `**Template:** ${alreadyLinked.templateType} → ${templateType}`,
-              "",
-              "O template será aplicado quando alguém entrar no canal."
-            ),
-            thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-          })
-        )
+				// Atualizar o tipo
+				await prisma.tempVoiceJoinChannel.update({
+					where: { channelId: joinChannel.id },
+					data: { templateType },
+				});
 
-        await interaction.reply({
-          flags: ["IsComponentsV2", "Ephemeral"],
-          components: [container],
-        })
-        return
-      }
+				const container = createContainer(
+					"#2ecc71",
+					createSection({
+						content: brBuilder(
+							"## ✅ Canal Atualizado",
+							`O canal ${joinChannel} foi atualizado com sucesso!`,
+							"",
+							`**Sistema:** ${systemName}`,
+							`**Template:** ${alreadyLinked.templateType} → ${templateType}`,
+							"",
+							"O template será aplicado quando alguém entrar no canal.",
+						),
+						thumbnail: "https://i.imgur.com/GjNu2Gv.png",
+					}),
+				);
 
-      // Está vinculado a outro sistema
-      const container = createContainer(
-        "#e74c3c",
-        createSection({
-          content: brBuilder(
-            "## ❌ Canal Já Vinculado",
-            `O canal ${joinChannel} já está vinculado ao sistema \`${alreadyLinked.system.name}\`.`,
-            "",
-            "Use `/tempvoice join remove` para removê-lo primeiro."
-          ),
-          thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-        })
-      )
+				await interaction.reply({
+					flags: ["IsComponentsV2", "Ephemeral"],
+					components: [container],
+				});
+				return;
+			}
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
+			// Está vinculado a outro sistema
+			const container = createContainer(
+				"#e74c3c",
+				createSection({
+					content: brBuilder(
+						"## ❌ Canal Já Vinculado",
+						`O canal ${joinChannel} já está vinculado ao sistema \`${alreadyLinked.system.name}\`.`,
+						"",
+						"Use `/tempvoice join remove` para removê-lo primeiro.",
+					),
+					thumbnail: "https://i.imgur.com/GjNu2Gv.png",
+				}),
+			);
 
-      return
-    }
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
 
-    await prisma.tempVoiceJoinChannel.create({
-      data: {
-        systemId: system.id,
-        channelId: joinChannel.id,
-        templateType,
-      },
-    })
+			return;
+		}
 
-    const container = createJoinChannelAddedContainer(
-      joinChannel.toString(),
-      systemName,
-      templateType
-    )
+		await prisma.tempVoiceJoinChannel.create({
+			data: {
+				systemId: system.id,
+				channelId: joinChannel.id,
+				templateType,
+			},
+		});
 
-    await interaction.reply({
-      flags: ["IsComponentsV2", "Ephemeral"],
-      components: [container],
-    })
-  },
-})
+		const container = createJoinChannelAddedContainer(
+			joinChannel.toString(),
+			systemName,
+			templateType,
+		);
+
+		await interaction.reply({
+			flags: ["IsComponentsV2", "Ephemeral"],
+			components: [container],
+		});
+	},
+});

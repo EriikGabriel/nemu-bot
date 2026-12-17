@@ -146,11 +146,16 @@ O plano gratuito do Render tem 750 horas mensais por workspace; com o serviço a
 
 Para rodar localmente, `pnpm start` carrega `.env` depois de compilar.
 
-## Structures
+## Estrutura do projeto
 
-- [Commands](https://constatic-docs.vercel.app/docs/discord/commands)
-- [Responder](https://constatic-docs.vercel.app/docs/discord/responders)
-- [Events](https://constatic-docs.vercel.app/docs/discord/events)
+- `src/discord/features/` reúne regras, consultas, painéis e rotinas de aniversários, cinema, festividades e voz temporária.
+- `src/discord/commands/`, `events/` e `responders/` contêm os pontos de registro do Constatic para comandos, eventos e formulários do Discord.
+- `src/discord/shared/` reúne permissões e componentes reutilizados pelas funcionalidades. `src/lib/` contém utilitários independentes do Discord.
+- `src/database/` contém a conexão e o cliente Prisma gerado. O schema e as migrações ficam em `prisma/`.
+- `src/server/` contém a rota de health check. As suítes automatizadas ficam em `tests/`.
+
+Use `@features/`, `@shared/`, `@commands/`, `@database/` e `@lib/` para importar entre pastas.
+Mantenha a extensão `.js` nos imports, como em `@features/cinema/tmdb.js`.
 
 ## Tasks and Features
 

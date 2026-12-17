@@ -1,5 +1,5 @@
+import { command } from "@commands/tempvoice/command.js";
 import { ChannelType } from "discord.js";
-import { command } from "../command.js";
 
 export const guildChannelTypes = [
 	ChannelType.GuildAnnouncement,

@@ -1,12 +1,10 @@
-import { brBuilder } from "../../../lib/text.js"
+import { brBuilder } from "@lib/text.js"
 import { createContainer, createSection } from "@magicyan/discord"
 
 /**
  * Container para confirmação de configuração de canal de aniversário
  */
-export function createBirthdayChannelConfiguredContainer(
-  channelMention: string
-) {
+export function createBirthdayChannelConfiguredContainer(channelMention: string) {
   return createContainer(
     constants.colors.pumping,
     createSection({
@@ -16,10 +14,10 @@ export function createBirthdayChannelConfiguredContainer(
         "",
         `**Canal selecionado:** ${channelMention}`,
         "",
-        "Os anúncios de aniversário serão enviados automaticamente neste canal."
+        "Os anúncios de aniversário serão enviados automaticamente neste canal.",
       ),
       thumbnail: constants.images.cake,
-    })
+    }),
   )
 }
 
@@ -32,17 +30,14 @@ export function createBirthdaySetContainer(desc: string) {
     createSection({
       content: brBuilder("## 🎉 Aniversário", desc),
       thumbnail: constants.images.cake,
-    })
+    }),
   )
 }
 
 /**
  * Container para lista de aniversários
  */
-export function createBirthdayListContainer(
-  guildName: string,
-  birthdayList: string
-) {
+export function createBirthdayListContainer(guildName: string, birthdayList: string) {
   return createContainer(
     constants.colors.pumping,
     createSection({
@@ -50,10 +45,10 @@ export function createBirthdayListContainer(
         `## 🎂 Lista de Aniversários - ${guildName}`,
         "Confira todos os aniversariantes registrados:",
         "",
-        birthdayList
+        birthdayList,
       ),
       thumbnail: constants.images.cake,
-    })
+    }),
   )
 }
 
@@ -68,10 +63,10 @@ export function createBirthdayRemovedContainer(subject: string) {
         "## ✅ Aniversário Removido",
         `${subject} foi removido com sucesso dos registros.`,
         "",
-        "O aniversário não será mais anunciado automaticamente."
+        "O aniversário não será mais anunciado automaticamente.",
       ),
       thumbnail: constants.images.cake,
-    })
+    }),
   )
 }
 
@@ -86,9 +81,9 @@ export function createBirthdayNotFoundContainer(subject: string) {
         "## ❌ Aniversário Não Encontrado",
         `${subject} não está registrado no sistema.`,
         "",
-        "Use `/birthday set` para registrar um aniversário."
+        "Use `/birthday set` para registrar um aniversário.",
       ),
       thumbnail: constants.images.cake,
-    })
+    }),
   )
 }

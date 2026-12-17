@@ -1,3 +1,3 @@
-import { setupCreators } from "@constatic/base"
+import { setupCreators } from "@constatic/base";
 
-export const { createCommand, createEvent, createResponder } = setupCreators()
+export const { createCommand, createEvent, createResponder } = setupCreators();

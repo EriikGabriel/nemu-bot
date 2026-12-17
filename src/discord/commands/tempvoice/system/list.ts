@@ -1,11 +1,10 @@
-import { canManage } from "../../../services/commandAccess.js"
-import { formatDuration } from "../../../../lib/duration.js";
-import { brBuilder } from "../../../../lib/text.js"
-;
 import {
 	createNoSystemsFoundContainer,
 	createSystemListContainer,
-} from "#components";
+} from "@features/tempvoice/systemsContainer.js";
+import { formatDuration } from "@lib/duration.js";
+import { brBuilder } from "@lib/text.js";
+import { canManage } from "@shared/commandAccess.js";
 import { prisma } from "#database";
 import group from "./group.js";
 
@@ -14,9 +13,15 @@ group.subcommand({
 	description: "Listar todos os sistemas de canais temporários",
 
 	async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
+
 		const { guild } = interaction;
 
 		const systems = await prisma.tempVoiceSystem.findMany({

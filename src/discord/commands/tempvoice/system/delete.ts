@@ -1,6 +1,6 @@
-import { canManage } from "../../../services/commandAccess.js"
+import { createSystemDeletedContainer } from "@features/tempvoice/systemsContainer.js";
+import { canManage } from "@shared/commandAccess.js";
 import { ApplicationCommandOptionType } from "discord.js";
-import { createSystemDeletedContainer } from "#components";
 import { prisma } from "#database";
 import group from "./group.js";
 
@@ -18,17 +18,34 @@ group.subcommand({
 	],
 
 	async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
+
 		const { options, guild } = interaction;
 
 		const systemName = options.getString("name", true);
 
-    const system = await prisma.tempVoiceSystem.findUnique({ where: { guildId_name: { guildId: guild.id, name: systemName } }, include: { _count: { select: { channels: true } } } })
-    if (!system || system._count.channels) {
-      await interaction.reply({ content: system ? "Desative o sistema e aguarde suas salas esvaziarem antes de excluí-lo." : "Sistema não encontrado.", flags: ["Ephemeral"] }); return
-    }
+		const system = await prisma.tempVoiceSystem.findUnique({
+			where: { guildId_name: { guildId: guild.id, name: systemName } },
+			include: { _count: { select: { channels: true } } },
+		});
+
+		if (!system || system._count.channels) {
+			await interaction.reply({
+				content: system
+					? "Desative o sistema e aguarde suas salas esvaziarem antes de excluí-lo."
+					: "Sistema não encontrado.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
+
 		await prisma.tempVoiceSystem.delete({
 			where: { guildId_name: { guildId: guild.id, name: systemName } },
 		});

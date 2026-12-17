@@ -9,7 +9,12 @@ export async function saveRoomProfile(room: Room) {
   const { record } = room
   const guildId = channel.guild.id
   const userId = record.ownerId
-  const settings = { name: channel.name, userLimit: channel.userLimit, bitrate: channel.bitrate, privacy: record.privacy }
+  const settings = {
+    name: channel.name,
+    userLimit: channel.userLimit,
+    bitrate: channel.bitrate,
+    privacy: record.privacy,
+  }
   await prisma.tempVoiceProfile.upsert({
     where: { guildId_userId: { guildId, userId } },
     create: { guildId, userId, ...settings },
@@ -38,14 +43,18 @@ export async function applyRoomProfile({ channel, record }: Room): Promise<Room>
   const where = { channelId: channel.id }
   await prisma.tempVoiceChannel.update({ where, data: { privacy: profile.privacy } })
   let updatedChannel: VoiceChannel
+
   try {
     updatedChannel = await channel.edit({ ...settings, permissionOverwrites })
   } catch (error) {
-    await prisma.tempVoiceChannel.updateMany({
-      where: { ...where, ownerId: record.ownerId, privacy: profile.privacy },
-      data: { privacy: previousPrivacy },
-    }).catch(cause => console.error("[TempVoice] Falha ao restaurar privacidade", channel.id, cause))
+    await prisma.tempVoiceChannel
+      .updateMany({
+        where: { ...where, ownerId: record.ownerId, privacy: profile.privacy },
+        data: { privacy: previousPrivacy },
+      })
+      .catch((cause) => console.error("[TempVoice] Falha ao restaurar privacidade", channel.id, cause))
     throw error
   }
+
   return { channel: updatedChannel, record: { ...record, privacy: profile.privacy } }
 }

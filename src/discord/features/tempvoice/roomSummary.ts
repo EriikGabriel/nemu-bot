@@ -1,5 +1,5 @@
 import { EmbedBuilder, escapeMarkdown, type VoiceChannel } from "discord.js"
-import { privacyLabels, type Privacy } from "../../services/tempvoice.js"
+import { privacyLabels, type Privacy } from "./tempvoice.js"
 
 interface RoomPanelRecord {
   ownerId: string
@@ -8,7 +8,12 @@ interface RoomPanelRecord {
 }
 
 function accessList(access: RoomPanelRecord["access"], kind: string) {
-  return access.filter(entry => entry.kind === kind).map(entry => `<@${entry.userId}>`).join(", ") || "Nenhum"
+  return (
+    access
+      .filter((entry) => entry.kind === kind)
+      .map((entry) => `<@${entry.userId}>`)
+      .join(", ") || "Nenhum"
+  )
 }
 
 export function createRoomPanel(
@@ -18,14 +23,17 @@ export function createRoomPanel(
   notice?: string,
 ) {
   const summary = new EmbedBuilder().setTitle(`🎙️ ${escapeMarkdown(channel.name)}`)
+
   if (viewerId === record.ownerId) {
-    summary.setDescription([
-      `Dono: <@${record.ownerId}>`,
-      `Privacidade: ${privacyLabels[record.privacy as Privacy]} · Limite: ${channel.userLimit || "sem limite"}`,
-      `Bitrate: ${channel.bitrate / 1000} kb/s`,
-      `Convidados: ${accessList(record.access, "ALLOW")}`,
-      `Bloqueados: ${accessList(record.access, "BLOCK")}`,
-    ].join("\n"))
+    summary.setDescription(
+      [
+        `Dono: <@${record.ownerId}>`,
+        `Privacidade: ${privacyLabels[record.privacy as Privacy]} · Limite: ${channel.userLimit || "sem limite"}`,
+        `Bitrate: ${channel.bitrate / 1000} kb/s`,
+        `Convidados: ${accessList(record.access, "ALLOW")}`,
+        `Bloqueados: ${accessList(record.access, "BLOCK")}`,
+      ].join("\n"),
+    )
   }
 
   return {

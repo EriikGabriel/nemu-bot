@@ -1,4 +1,4 @@
-import { formatDuration, parseDuration } from "../../../../lib/duration.js";
+import { formatDuration, parseDuration } from "@lib/duration.js";
 import { createLabel, createTextInput } from "@magicyan/discord";
 import {
 	ChannelType,

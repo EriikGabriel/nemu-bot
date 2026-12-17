@@ -14,7 +14,7 @@ export function parseDuration(value: string, bareUnit: number): number | null {
   while (remaining) {
     const part = /^(\d+)\s*([a-z]+)/i.exec(remaining)
     if (!part) return null
-    const unit = units.find(unit => unit.pattern.test(part[2]))
+    const unit = units.find((unit) => unit.pattern.test(part[2]))
     if (!unit || unit.seconds >= previousUnit) return null
     total += Number(part[1]) * unit.seconds
     previousUnit = unit.seconds
@@ -25,10 +25,12 @@ export function parseDuration(value: string, bareUnit: number): number | null {
 
 export function formatDuration(seconds: number): string {
   const parts = []
+
   for (const unit of units) {
     const count = Math.floor(seconds / unit.seconds)
     if (count) parts.push(`${count} ${count === 1 ? unit.singular : unit.plural}`)
     seconds %= unit.seconds
   }
+
   return parts.join(" e ") || "0 segundos"
 }

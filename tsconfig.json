@@ -9,20 +9,12 @@
     "paths": {
       "#env": ["./src/env.ts"],
       "#base": ["./src/discord/index.ts"],
-      "#functions": ["./src/functions/index.ts"],
       "#database": ["./src/database/index.ts"],
-      "#server": ["./src/server/index.ts"],
-      "#menus": ["./src/menus/index.ts"],
-      "#tools": ["./src/tools/index.ts"],
-      "#lib/*": ["./src/lib/*"],
-      "#shared/*": ["./src/shared/*"],
-      "#types/*": ["./src/@types/*"],
-      "#emojis": ["./emojis.json"],
-      "#types": ["./src/types/index.ts"],
-      "#components": ["./src/discord/components/index.ts"],
-      "#commands/*": ["./src/discord/commands/*"],
-      "#responders/*": ["./src/discord/responders/*"],
-      "#events/*": ["./src/discord/events/*"]
+      "@commands/*": ["./src/discord/commands/*"],
+      "@database/*": ["./src/database/*"],
+      "@features/*": ["./src/discord/features/*"],
+      "@lib/*": ["./src/lib/*"],
+      "@shared/*": ["./src/discord/shared/*"]
     }
   },
 

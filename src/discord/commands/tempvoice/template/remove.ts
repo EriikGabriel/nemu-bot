@@ -1,101 +1,107 @@
-import { canManage } from "../../../services/commandAccess.js"
+import { createSystemNotFoundContainer } from "@features/tempvoice/systemsContainer.js";
 import {
-  createSystemNotFoundContainer,
-  createTemplateNotFoundContainer,
-  createTemplateRemovedContainer,
-} from "#components"
-import { prisma } from "#database"
-import { ApplicationCommandOptionType } from "discord.js"
-import group from "./group.js"
+	createTemplateNotFoundContainer,
+	createTemplateRemovedContainer,
+} from "@features/tempvoice/templatesContainer.js";
+import { canManage } from "@shared/commandAccess.js";
+import { ApplicationCommandOptionType } from "discord.js";
+import { prisma } from "#database";
+import group from "./group.js";
 
 group.subcommand({
-  name: "remove",
-  description: "Remove um template de canal temporário",
-  options: [
-    {
-      name: "system",
-      autocomplete: true,
-      description: "Nome do sistema de canais temporários.",
-      type: ApplicationCommandOptionType.String,
-      required: true,
-    },
-    {
-      name: "type",
-      description: "Tipo do template a ser removido.",
-      type: ApplicationCommandOptionType.String,
-      required: true,
-      choices: [
-        { name: "GAMES 🎮", value: "GAMES" },
-        { name: "QUARTINHOS 🏠", value: "QUARTINHOS" },
-      ],
-    },
-  ],
+	name: "remove",
+	description: "Remove um template de canal temporário",
+	options: [
+		{
+			name: "system",
+			autocomplete: true,
+			description: "Nome do sistema de canais temporários.",
+			type: ApplicationCommandOptionType.String,
+			required: true,
+		},
+		{
+			name: "type",
+			description: "Tipo do template a ser removido.",
+			type: ApplicationCommandOptionType.String,
+			required: true,
+			choices: [
+				{ name: "GAMES 🎮", value: "GAMES" },
+				{ name: "QUARTINHOS 🏠", value: "QUARTINHOS" },
+			],
+		},
+	],
 
-  async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
-    const { options, guild } = interaction
+	async run(interaction) {
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
 
-    const systemName = options.getString("system", true)
-    const templateType = options.getString("type", true) as
-      | "GAMES"
-      | "QUARTINHOS"
+		const { options, guild } = interaction;
 
-    const system = await prisma.tempVoiceSystem.findUnique({
-      where: { guildId_name: { guildId: guild.id, name: systemName } },
-    })
+		const systemName = options.getString("system", true);
+		const templateType = options.getString("type", true) as
+			| "GAMES"
+			| "QUARTINHOS";
 
-    if (!system) {
-      const container = createSystemNotFoundContainer(systemName)
+		const system = await prisma.tempVoiceSystem.findUnique({
+			where: { guildId_name: { guildId: guild.id, name: systemName } },
+		});
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
+		if (!system) {
+			const container = createSystemNotFoundContainer(systemName);
 
-      return
-    }
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
 
-    const template = await prisma.tempVoiceTemplate.findUnique({
-      where: {
-        systemId_type: {
-          systemId: system.id,
-          type: templateType,
-        },
-      },
-    })
+			return;
+		}
 
-    if (!template) {
-      const container = createTemplateNotFoundContainer(
-        templateType,
-        systemName
-      )
+		const template = await prisma.tempVoiceTemplate.findUnique({
+			where: {
+				systemId_type: {
+					systemId: system.id,
+					type: templateType,
+				},
+			},
+		});
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
+		if (!template) {
+			const container = createTemplateNotFoundContainer(
+				templateType,
+				systemName,
+			);
 
-      return
-    }
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
 
-    await prisma.tempVoiceTemplate.delete({
-      where: {
-        systemId_type: {
-          systemId: system.id,
-          type: templateType,
-        },
-      },
-    })
+			return;
+		}
 
-    const container = createTemplateRemovedContainer(templateType, systemName)
+		await prisma.tempVoiceTemplate.delete({
+			where: {
+				systemId_type: {
+					systemId: system.id,
+					type: templateType,
+				},
+			},
+		});
 
-    await interaction.reply({
-      flags: ["IsComponentsV2", "Ephemeral"],
-      components: [container],
-    })
+		const container = createTemplateRemovedContainer(templateType, systemName);
 
-    return
-  },
-})
+		await interaction.reply({
+			flags: ["IsComponentsV2", "Ephemeral"],
+			components: [container],
+		});
+
+		return;
+	},
+});

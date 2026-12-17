@@ -16,6 +16,7 @@ const server = createServer((request, response) => {
 server.listen(port, "0.0.0.0", () => {
   console.log(`Health endpoint listening on port ${port}`)
   const url = process.env.KEEP_ALIVE_URL ?? process.env.RENDER_EXTERNAL_URL
+
   if (url) {
     startKeepAlive({ url, path: "/api/health", intervalMin: 10 })
   } else {

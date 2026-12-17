@@ -1,121 +1,126 @@
-import { canManage } from "../../../services/commandAccess.js"
-import { brBuilder } from "../../../../lib/text.js"
 import {
-  createJoinChannelListContainer,
-  createJoinSystemNotFoundContainer,
-  createNoJoinChannelsInSystemContainer,
-} from "#components"
-import { prisma } from "#database"
-
-import { ApplicationCommandOptionType } from "discord.js"
-import group from "./group.js"
+	createJoinChannelListContainer,
+	createJoinSystemNotFoundContainer,
+	createNoJoinChannelsInSystemContainer,
+} from "@features/tempvoice/joinContainers.js";
+import { brBuilder } from "@lib/text.js";
+import { canManage } from "@shared/commandAccess.js";
+import { ApplicationCommandOptionType } from "discord.js";
+import { prisma } from "#database";
+import group from "./group.js";
 
 group.subcommand({
-  name: "list",
-  description: "Listar todos os canais de entrada para canais temporários",
-  options: [
-    {
-      name: "system",
-      autocomplete: true,
-      description: "Filtrar por sistema de canais temporários",
-      type: ApplicationCommandOptionType.String,
-      required: false,
-    },
-  ],
+	name: "list",
+	description: "Listar todos os canais de entrada para canais temporários",
+	options: [
+		{
+			name: "system",
+			autocomplete: true,
+			description: "Filtrar por sistema de canais temporários",
+			type: ApplicationCommandOptionType.String,
+			required: false,
+		},
+	],
 
-  async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
-    await interaction.deferReply({ flags: ["Ephemeral"] })
+	async run(interaction) {
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
 
-    const { options, guild } = interaction
+		await interaction.deferReply({ flags: ["Ephemeral"] });
 
-    const systemName = options.getString("system")
+		const { options, guild } = interaction;
 
-    let systems = await prisma.tempVoiceSystem.findMany({
-      where: {
-        guildId: guild.id,
-        ...(systemName ? { name: systemName } : {}),
-      },
-      include: {
-        joins: {
-          orderBy: {
-            createdAt: "asc",
-          },
-        },
-      },
-      orderBy: {
-        name: "asc",
-      },
-    })
+		const systemName = options.getString("system");
 
-    if (systems.length === 0) {
-      const container = systemName
-        ? createJoinSystemNotFoundContainer()
-        : createNoJoinChannelsInSystemContainer()
+		const systems = await prisma.tempVoiceSystem.findMany({
+			where: {
+				guildId: guild.id,
+				...(systemName ? { name: systemName } : {}),
+			},
+			include: {
+				joins: {
+					orderBy: {
+						createdAt: "asc",
+					},
+				},
+			},
+			orderBy: {
+				name: "asc",
+			},
+		});
 
-      await interaction.editReply({
-        flags: ["IsComponentsV2"],
-        components: [container],
-      })
-      return
-    }
+		if (systems.length === 0) {
+			const container = systemName
+				? createJoinSystemNotFoundContainer()
+				: createNoJoinChannelsInSystemContainer();
 
-    const systemsWithChannels = systems.filter(
-      (system) => system.joins.length > 0
-    )
+			await interaction.editReply({
+				flags: ["IsComponentsV2"],
+				components: [container],
+			});
+			return;
+		}
 
-    if (systemsWithChannels.length === 0) {
-      const container = createNoJoinChannelsInSystemContainer(
-        systemName ?? undefined
-      )
+		const systemsWithChannels = systems.filter(
+			(system) => system.joins.length > 0,
+		);
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
-      return
-    }
+		if (systemsWithChannels.length === 0) {
+			const container = createNoJoinChannelsInSystemContainer(
+				systemName ?? undefined,
+			);
 
-    const totalChannels = systemsWithChannels.reduce(
-      (total, system) => total + system.joins.length,
-      0
-    )
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
+			return;
+		}
 
-    const systemsInfo = systemsWithChannels
-      .map((system, index) => {
-        const channels = system.joins
-          .map((jc) => {
-            const icon = jc.templateType === "GAMES" ? "🎮" : "🏠"
-            return `  └ ${icon} <#${jc.channelId}> - ${jc.templateType}`
-          })
-          .join("\n")
+		const totalChannels = systemsWithChannels.reduce(
+			(total, system) => total + system.joins.length,
+			0,
+		);
 
-        const separator =
-          index < systemsWithChannels.length - 1
-            ? "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
-            : ""
+		const systemsInfo = systemsWithChannels
+			.map((system, index) => {
+				const channels = system.joins
+					.map((jc) => {
+						const icon = jc.templateType === "GAMES" ? "🎮" : "🏠";
+						return `  └ ${icon} <#${jc.channelId}> - ${jc.templateType}`;
+					})
+					.join("\n");
 
-        return brBuilder(
-          `**${system.name}**`,
-          `📁 Categoria: <#${system.categoryId}>`,
-          `⏱️ Delay de exclusão: ${system.deleteDelay}s`,
-          `**Canais de entrada (${system.joins.length}):**`,
-          channels,
-          separator
-        )
-      })
-      .join("\n")
+				const separator =
+					index < systemsWithChannels.length - 1
+						? "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"
+						: "";
 
-    const embed = createJoinChannelListContainer(
-      systemsInfo,
-      totalChannels,
-      systemsWithChannels.length
-    )
+				return brBuilder(
+					`**${system.name}**`,
+					`📁 Categoria: <#${system.categoryId}>`,
+					`⏱️ Delay de exclusão: ${system.deleteDelay}s`,
+					`**Canais de entrada (${system.joins.length}):**`,
+					channels,
+					separator,
+				);
+			})
+			.join("\n");
 
-    await interaction.editReply({
-      embeds: [embed],
-    })
-  },
-})
+		const embed = createJoinChannelListContainer(
+			systemsInfo,
+			totalChannels,
+			systemsWithChannels.length,
+		);
+
+		await interaction.editReply({
+			embeds: [embed],
+		});
+	},
+});

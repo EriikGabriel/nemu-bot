@@ -1,72 +1,78 @@
-import { canManage } from "../../../services/commandAccess.js"
 import {
-  createJoinChannelNotFoundContainer,
-  createJoinChannelRemovedContainer,
-} from "#components"
-import { prisma } from "#database"
-import { ApplicationCommandOptionType, ChannelType } from "discord.js"
-import group from "./group.js"
+	createJoinChannelNotFoundContainer,
+	createJoinChannelRemovedContainer,
+} from "@features/tempvoice/joinContainers.js";
+import { canManage } from "@shared/commandAccess.js";
+import { ApplicationCommandOptionType, ChannelType } from "discord.js";
+import { prisma } from "#database";
+import group from "./group.js";
 
 group.subcommand({
-  name: "remove",
-  description: "Remover um canal de entrada para canais temporários",
-  options: [
-    {
-      name: "channel",
-      description: "Canal de entrada a ser removido.",
-      type: ApplicationCommandOptionType.Channel,
-      required: true,
-      channelTypes: [ChannelType.GuildVoice],
-    },
-  ],
+	name: "remove",
+	description: "Remover um canal de entrada para canais temporários",
+	options: [
+		{
+			name: "channel",
+			description: "Canal de entrada a ser removido.",
+			type: ApplicationCommandOptionType.Channel,
+			required: true,
+			channelTypes: [ChannelType.GuildVoice],
+		},
+	],
 
-  async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
-    const { options, guild } = interaction
+	async run(interaction) {
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
 
-    const joinChannel = options.getChannel("channel", true)
+		const { options, guild } = interaction;
 
-    const tempJoinVoice = await prisma.tempVoiceJoinChannel.findUnique({
-      where: {
-        channelId: joinChannel.id,
-      },
-      include: {
-        system: true,
-      },
-    })
+		const joinChannel = options.getChannel("channel", true);
 
-    if (!tempJoinVoice || tempJoinVoice.system.guildId !== guild.id) {
-      const container = createJoinChannelNotFoundContainer(
-        joinChannel.toString()
-      )
+		const tempJoinVoice = await prisma.tempVoiceJoinChannel.findUnique({
+			where: {
+				channelId: joinChannel.id,
+			},
+			include: {
+				system: true,
+			},
+		});
 
-      await interaction.reply({
-        flags: ["IsComponentsV2", "Ephemeral"],
-        components: [container],
-      })
-      return
-    }
+		if (!tempJoinVoice || tempJoinVoice.system.guildId !== guild.id) {
+			const container = createJoinChannelNotFoundContainer(
+				joinChannel.toString(),
+			);
 
-    const systemName = tempJoinVoice.system.name
+			await interaction.reply({
+				flags: ["IsComponentsV2", "Ephemeral"],
+				components: [container],
+			});
+			return;
+		}
 
-    await prisma.tempVoiceJoinChannel.delete({
-      where: {
-        channelId: joinChannel.id,
-      },
-    })
+		const systemName = tempJoinVoice.system.name;
 
-    const container = createJoinChannelRemovedContainer(
-      joinChannel.toString(),
-      systemName
-    )
+		await prisma.tempVoiceJoinChannel.delete({
+			where: {
+				channelId: joinChannel.id,
+			},
+		});
 
-    await interaction.reply({
-      flags: ["IsComponentsV2", "Ephemeral"],
-      components: [container],
-    })
+		const container = createJoinChannelRemovedContainer(
+			joinChannel.toString(),
+			systemName,
+		);
 
-    return
-  },
-})
+		await interaction.reply({
+			flags: ["IsComponentsV2", "Ephemeral"],
+			components: [container],
+		});
+
+		return;
+	},
+});

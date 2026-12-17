@@ -1,71 +1,78 @@
-import { canManage } from "../../services/commandAccess.js"
-import { createBirthdayListContainer } from "#components"
-import { prisma } from "#database"
-import { months } from "#types"
-import { ApplicationCommandOptionType } from "discord.js"
-import { command } from "./command.js"
+import { createBirthdayListContainer } from "@features/birthday/birthdayContainer.js";
+import { months } from "@features/birthday/months.js";
+import { canManage } from "@shared/commandAccess.js";
+import { ApplicationCommandOptionType } from "discord.js";
+import { prisma } from "#database";
+import { command } from "./command.js";
 import {
-  createMonthChoices,
-  formatBirthdayDate,
-  groupBirthdaysByMonth,
-} from "./helpers.js"
+	createMonthChoices,
+	formatBirthdayDate,
+	groupBirthdaysByMonth,
+} from "./helpers.js";
 
 command.subcommand({
-  name: "list",
-  description: "Lista os aniversários registrados",
-  options: [
-    {
-      name: "month",
-      description: "Filtra os aniversários por mês",
-      choices: createMonthChoices(),
-      type: ApplicationCommandOptionType.Integer,
-      minValue: 1,
-      maxValue: 12,
-      required: false,
-    },
-  ],
+	name: "list",
+	description: "Lista os aniversários registrados",
+	options: [
+		{
+			name: "month",
+			description: "Filtra os aniversários por mês",
+			choices: createMonthChoices(),
+			type: ApplicationCommandOptionType.Integer,
+			minValue: 1,
+			maxValue: 12,
+			required: false,
+		},
+	],
 
-  async run(interaction) {
-    if (!canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem gerenciar aniversários.", flags: ["Ephemeral"] })
-      return
-    }
-    const { options } = interaction
+	async run(interaction) {
+		if (!canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem gerenciar aniversários.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
 
-    const monthFilter = options.getInteger("month")
-    const birthdays = await prisma.birthday.findMany(
-      monthFilter ? { where: { month: monthFilter } } : undefined
-    )
+		const { options } = interaction;
 
-    const grouped = groupBirthdaysByMonth(birthdays)
+		const monthFilter = options.getInteger("month");
+		const birthdays = await prisma.birthday.findMany(
+			monthFilter ? { where: { month: monthFilter } } : undefined,
+		);
 
-    const embedLines: string[] = [
-      "» Registre seu aniversário com o comando:",
-      "`/birthday set <day> <month> [year]`",
-      "",
-    ]
+		const grouped = groupBirthdaysByMonth(birthdays);
 
-    for (let m = 1; m <= 12; m++) {
-      if (grouped[m]) {
-        embedLines.push(`**__${months[m]}__**`)
-        for (const entry of grouped[m]) {
-          const mention = `<@${entry.userId}>`
-          const date = formatBirthdayDate(entry.day, m, entry.year)
-          embedLines.push(`${mention} - ${date}`)
-        }
-        embedLines.push("")
-      }
-    }
+		const embedLines: string[] = [
+			"» Registre seu aniversário com o comando:",
+			"`/birthday set <day> <month> [year]`",
+			"",
+		];
 
-    const container = createBirthdayListContainer(
-      interaction.guild?.name ?? "Servidor",
-      embedLines.join("\n")
-    )
+		for (let m = 1; m <= 12; m++) {
+			if (grouped[m]) {
+				embedLines.push(`**__${months[m]}__**`);
 
-    await interaction.reply({
-      flags: ["IsComponentsV2", "Ephemeral"],
-      components: [container],
-      allowedMentions: { parse: [] },
-    })
-  },
-})
+				for (const entry of grouped[m]) {
+					const mention = `<@${entry.userId}>`;
+					const date = formatBirthdayDate(entry.day, m, entry.year);
+					embedLines.push(`${mention} - ${date}`);
+				}
+
+				embedLines.push("");
+			}
+		}
+
+		const container = createBirthdayListContainer(
+			interaction.guild?.name ?? "Servidor",
+			embedLines.join("\n"),
+		);
+
+		await interaction.reply({
+			flags: ["IsComponentsV2", "Ephemeral"],
+			components: [container],
+			allowedMentions: { parse: [] },
+		});
+	},
+});

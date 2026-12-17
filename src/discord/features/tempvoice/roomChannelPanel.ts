@@ -1,8 +1,15 @@
 import {
-  ActionRowBuilder, ButtonStyle, ContainerBuilder, MessageFlags, SectionBuilder, SeparatorBuilder,
-  StringSelectMenuBuilder, TextDisplayBuilder, ThumbnailBuilder,
+  ActionRowBuilder,
+  ButtonStyle,
+  ContainerBuilder,
+  MessageFlags,
+  SectionBuilder,
+  SeparatorBuilder,
+  StringSelectMenuBuilder,
+  TextDisplayBuilder,
+  ThumbnailBuilder,
 } from "discord.js"
-import { button, buttons } from "../buttons.js"
+import { button, buttons } from "@shared/buttons.js"
 
 export const roomMenuOptions = {
   settings: [
@@ -32,14 +39,21 @@ export function createRoomChannelPanel(channelId: string, avatarUrl: string, gam
         .addOptions(roomMenuOptions[group]),
     )
 
-  const card = new ContainerBuilder().setAccentColor(0xfca620)
-    .addSectionComponents(new SectionBuilder()
-      .addTextDisplayComponents(new TextDisplayBuilder().setContent(
-        "## 🎙️ Sala temporária · Nemu\nUse os menus para gerenciar a sala. Os controles abrem em privado.",
-      ))
-      .setThumbnailAccessory(new ThumbnailBuilder()
-        .setURL(gameArtworkUrl ?? avatarUrl)
-        .setDescription(gameArtworkUrl ? "Imagem do jogo detectado" : "Avatar do Nemu")))
+  const card = new ContainerBuilder()
+    .setAccentColor(0xfca620)
+    .addSectionComponents(
+      new SectionBuilder()
+        .addTextDisplayComponents(
+          new TextDisplayBuilder().setContent(
+            "## 🎙️ Sala temporária · Nemu\nUse os menus para gerenciar a sala. Os controles abrem em privado.",
+          ),
+        )
+        .setThumbnailAccessory(
+          new ThumbnailBuilder()
+            .setURL(gameArtworkUrl ?? avatarUrl)
+            .setDescription(gameArtworkUrl ? "Imagem do jogo detectado" : "Avatar do Nemu"),
+        ),
+    )
     .addSeparatorComponents(new SeparatorBuilder())
     .addTextDisplayComponents(new TextDisplayBuilder().setContent("**Configurações**"))
     .addActionRowComponents(menu("settings", "Ajustes da sala e perfil"))
@@ -47,10 +61,12 @@ export function createRoomChannelPanel(channelId: string, avatarUrl: string, gam
     .addTextDisplayComponents(new TextDisplayBuilder().setContent("**Acesso e membros**"))
     .addActionRowComponents(menu("access", "Privacidade e acesso à sala"))
     .addSeparatorComponents(new SeparatorBuilder())
-    .addActionRowComponents(buttons(
-      button(`${prefix}/panel`, "Ver resumo privado", ButtonStyle.Secondary, "🔐"),
-      button(`${prefix}/apply-profile`, "Aplicar perfil", ButtonStyle.Primary, "📂"),
-    ))
+    .addActionRowComponents(
+      buttons(
+        button(`${prefix}/panel`, "Ver resumo privado", ButtonStyle.Secondary, "🔐"),
+        button(`${prefix}/apply-profile`, "Aplicar perfil", ButtonStyle.Primary, "📂"),
+      ),
+    )
 
   return { flags: MessageFlags.IsComponentsV2 as const, components: [card], allowedMentions: { parse: [] } }
 }

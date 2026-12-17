@@ -1,12 +1,12 @@
-import { canManage } from "../../../services/commandAccess.js"
-import { createModalFields } from "@magicyan/discord";
-import { ApplicationCommandOptionType } from "discord.js";
 import {
 	createCategorySelect,
 	createDeleteDelayInput,
 	createNameInput,
-} from "#commands/tempvoice/system/helpers.js";
-import { createSystemNotFoundContainer } from "#components";
+} from "@commands/tempvoice/system/helpers.js";
+import { createSystemNotFoundContainer } from "@features/tempvoice/systemsContainer.js";
+import { createModalFields } from "@magicyan/discord";
+import { canManage } from "@shared/commandAccess.js";
+import { ApplicationCommandOptionType } from "discord.js";
 import { prisma } from "#database";
 import group from "./group.js";
 
@@ -24,9 +24,15 @@ group.subcommand({
 	],
 
 	async run(interaction) {
-    if (!interaction.guild || !canManage(interaction, "config")) {
-      await interaction.reply({ content: "Somente administradores e moderadores podem configurar o TempVoice.", flags: ["Ephemeral"] }); return
-    }
+		if (!interaction.guild || !canManage(interaction, "config")) {
+			await interaction.reply({
+				content:
+					"Somente administradores e moderadores podem configurar o TempVoice.",
+				flags: ["Ephemeral"],
+			});
+			return;
+		}
+
 		const { options, guild } = interaction;
 
 		const systemName = options.getString("name", true);

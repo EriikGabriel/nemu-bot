@@ -1,13 +1,10 @@
-import { brBuilder } from "../../../lib/text.js"
+import { brBuilder } from "@lib/text.js"
 import { createContainer, createEmbed, createSection } from "@magicyan/discord"
 
 /**
  * Container para lista de sistemas
  */
-export function createSystemListContainer(
-  systemsInfo: string,
-  totalSystems: number
-) {
+export function createSystemListContainer(systemsInfo: string, totalSystems: number) {
   return createEmbed({
     title: "📋 Sistemas de Canais Temporários",
     description: systemsInfo,
@@ -32,21 +29,17 @@ export function createNoSystemsFoundContainer() {
         "## ❌ Nenhum Sistema Encontrado",
         "Não há sistemas de canais temporários configurados.",
         "",
-        "Crie um com `/tempvoice system create`."
+        "Crie um com `/tempvoice system create`.",
       ),
       thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-    })
+    }),
   )
 }
 
 /**
  * Container para sistema criado
  */
-export function createSystemCreatedContainer(
-  systemName: string,
-  categoryMention: string,
-  delay: string
-) {
+export function createSystemCreatedContainer(systemName: string, categoryMention: string, delay: string) {
   return createContainer(
     "#2ecc71",
     createSection({
@@ -58,21 +51,17 @@ export function createSystemCreatedContainer(
         `📁 Categoria: ${categoryMention}`,
         `⏱️ Delay de exclusão: ${delay}`,
         "",
-        "Configure templates com `/tempvoice template set` e canais de join com `/tempvoice join add`."
+        "Configure templates com `/tempvoice template set` e canais de join com `/tempvoice join add`.",
       ),
       thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-    })
+    }),
   )
 }
 
 /**
  * Container para sistema editado
  */
-export function createSystemEditedContainer(
-  systemName: string,
-  categoryMention: string,
-  delay: string
-) {
+export function createSystemEditedContainer(systemName: string, categoryMention: string, delay: string) {
   return createContainer(
     "#2ecc71",
     createSection({
@@ -84,10 +73,10 @@ export function createSystemEditedContainer(
         `📁 Categoria: ${categoryMention}`,
         `⏱️ Delay de exclusão: ${delay}`,
         "",
-        "As mudanças serão aplicadas aos novos canais criados."
+        "As mudanças serão aplicadas aos novos canais criados.",
       ),
       thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-    })
+    }),
   )
 }
 
@@ -104,10 +93,10 @@ export function createSystemDeletedContainer(systemName: string) {
         "",
         "Todos os canais temporários, templates e canais de join associados foram removidos.",
         "",
-        "Os canais de voz criados continuarão existindo normalmente."
+        "Os canais de voz criados continuarão existindo normalmente.",
       ),
       thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-    })
+    }),
   )
 }
 
@@ -122,9 +111,27 @@ export function createSystemIdNotFoundContainer() {
         "## ❌ Erro Interno",
         "ID do sistema não encontrado.",
         "",
-        "Por favor, tente novamente."
+        "Por favor, tente novamente.",
       ),
       thumbnail: "https://i.imgur.com/GjNu2Gv.png",
-    })
+    }),
+  )
+}
+
+/**
+ * Container para sistema não encontrado
+ */
+export function createSystemNotFoundContainer(systemName: string) {
+  return createContainer(
+    "#e74c3c",
+    createSection({
+      content: brBuilder(
+        "## ❌ Sistema Não Encontrado",
+        `O sistema de canais temporários \`${systemName}\` não foi encontrado.`,
+        "",
+        "Para ver a lista de sistemas, use `/tempvoice system list`.",
+      ),
+      thumbnail: "https://i.imgur.com/GjNu2Gv.png",
+    }),
   )
 }
