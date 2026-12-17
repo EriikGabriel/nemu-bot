@@ -42,9 +42,9 @@ test("registra comandos públicos e restritos em grupos com permissões distinta
   assert.ok(sidequestAdmin.options.every(({ description }) => description.endsWith(" — Apenas administradores")))
   const sidequestOptions = {
     calendar: ["year", "page"],
-    create: ["date", "slot", "title", "objective", "type", "minutes", "points", "genre", "games", "event", "thanks"],
+    create: ["date", "slot", "points", "genre", "games", "event"],
     delete: ["date", "slot"],
-    edit: ["date", "slot", "title", "objective", "type", "minutes", "points", "genre", "games", "event", "thanks", "new-date"],
+    edit: ["date", "slot", "points", "genre", "games", "event", "new-date"],
     inspect: [],
     mission: ["date", "slot"],
     restore: ["date", "slot"],

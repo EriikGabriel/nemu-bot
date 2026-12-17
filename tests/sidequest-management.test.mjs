@@ -1,5 +1,9 @@
 import assert from "node:assert/strict"
 import { test } from "node:test"
+import {
+  ApplicationCommandType, ComponentType, DiscordjsError, DiscordjsErrorCodes, MessageFlags,
+  ModalSubmitFields, PermissionFlagsBits, PermissionsBitField,
+} from "discord.js"
 
 process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 
@@ -9,12 +13,124 @@ const { missionDate, sidequestCalendar } = await import("../build/discord/featur
 const { draftWeek } = await import("../build/discord/features/sidequest/missions.js")
 const { acceptSidequest, manageSidequestMission, missionIsOpen } = await import("../build/discord/features/sidequest/sidequest.js")
 const { weekWindow } = await import("../build/lib/saoPauloCalendar.js")
+const { ConstaticApp } = await import(new URL("./app.js", import.meta.resolve("@constatic/base")))
+await import("../build/discord/commands/sidequest/admin.js")
+const commands = ConstaticApp.getInstance().commands
+commands.build()
 
 function replace(test, target, key, value) {
   const original = target[key]
   test.after(() => { target[key] = original })
   target[key] = value
 }
+
+async function runMissionCommand(action, {
+  options = {}, fields = {}, isAdmin = true, canSubmit = true, expires = false,
+} = {}) {
+  const result = {}
+  const permissions = (allowed) => new PermissionsBitField(allowed ? PermissionFlagsBits.Administrator : 0n)
+  const user = { id: "admin" }
+  const guild = { id: "guild" }
+  const reply = (target) => async ({ content, flags }) => {
+    assert.equal(flags, MessageFlags.Ephemeral)
+    result[target] = content
+  }
+  const values = { date: "2027-03-08", slot: 1, ...options }
+  await commands.onCommand({
+    id: "interaction", guild, guildId: guild.id, user, memberPermissions: permissions(isAdmin),
+    commandName: "sidequest-admin", commandType: ApplicationCommandType.ChatInput,
+    isPrimaryEntryPointCommand: () => false, isChatInputCommand: () => true,
+    options: {
+      getSubcommandGroup: () => null,
+      getSubcommand: () => action,
+      getString: (name) => values[name] ?? null,
+      getInteger: (name) => values[name] ?? null,
+    },
+    reply: reply("slashReply"),
+    showModal: async (modal) => { result.modal = modal.toJSON() },
+    awaitModalSubmit: async ({ time, filter }) => {
+      assert.equal(time, 300_000)
+      assert.equal(result.modal.custom_id, "sidequest/mission/interaction")
+      const submission = {
+        guild, guildId: guild.id, user, customId: result.modal.custom_id,
+        memberPermissions: permissions(canSubmit),
+        fields: new ModalSubmitFields(Object.entries(fields).map(([customId, value]) => ({
+          type: ComponentType.Label,
+          component: customId === "type"
+            ? { customId, type: ComponentType.StringSelect, values: [value] }
+            : { customId, type: ComponentType.TextInput, value },
+        }))),
+        reply: reply("submissionReply"),
+        deferReply: async ({ flags }) => assert.equal(flags, MessageFlags.Ephemeral),
+        editReply: async (content) => { result.submissionReply = content },
+      }
+      assert.equal(filter(submission), true)
+      assert.equal(filter({ ...submission, customId: "sidequest/mission/other" }), false)
+      assert.equal(filter({ ...submission, user: { id: "other" } }), false)
+      assert.equal(filter({ ...submission, guildId: "other" }), false)
+      if (expires) throw new DiscordjsError(DiscordjsErrorCodes.InteractionCollectorError, "time")
+      return submission
+    },
+  })
+  return result
+}
+
+test("os subcomandos abrem o modal, aplicam os padrões e aceitam edição parcial e reagendamento", async (t) => {
+  const overrides = new Map()
+  replace(t, prisma.sidequestMissionOverride, "findMany", async ({ where }) =>
+    [...overrides.values()].filter(({ week }) => where.week.in.includes(week)))
+  replace(t, prisma.sidequestBoard, "findUnique", async () => null)
+  replace(t, prisma, "$transaction", async (run) => run({
+    sidequestMissionOverride: {
+      upsert: async ({ create }) => overrides.set(create.week, create),
+    },
+  }))
+
+  const created = await runMissionCommand("create", {
+    fields: { title: "  Novo pedido ", objective: "Jogue um pouco", type: "time", minutes: "30" },
+  })
+  assert.deepEqual(created.modal.components.map(({ component }) => [component.custom_id, component.required]), [
+    ["title", true], ["objective", true], ["type", true], ["minutes", true], ["thanks", false],
+  ])
+  assert.deepEqual(created.modal.components[2].component.options.map(({ value }) => value), ["time", "games", "sessions"])
+  assert.match(created.submissionReply, /Missão salva/)
+  const mission = overrides.get("2027-03-08").mission
+  assert.deepEqual(mission, {
+    title: "Novo pedido", request: "Jogue um pouco", mode: "time", minutes: 30,
+    thanks: "Obrigada por me ajudar no Quartinho!",
+    points: draftWeek(new Date("2027-03-08"))[0].points,
+    availableOn: "2027-03-08",
+  })
+
+  const edited = await runMissionCommand("edit", { fields: { title: "Título atualizado", thanks: "" } })
+  assert.ok(edited.modal.components.every(({ component }) => !component.required && !component.value))
+  assert.match(edited.submissionReply, /Missão salva/)
+  assert.deepEqual(overrides.get("2027-03-08").mission, { ...mission, title: "Título atualizado" })
+
+  const moved = await runMissionCommand("edit", { options: { "new-date": "2027-03-16", points: 25 } })
+  assert.match(moved.submissionReply, /2027-03-15/)
+  assert.equal(overrides.get("2027-03-15").mission.availableOn, "2027-03-16")
+  assert.equal(overrides.get("2027-03-15").mission.points, 25)
+})
+
+test("o formulário rejeita dados inválidos e falta de permissão e permite expirar sem gravar", async (t) => {
+  replace(t, prisma.sidequestMissionOverride, "findMany", async () => assert.fail("O catálogo não deve ser consultado"))
+  const denied = await runMissionCommand("create", { isAdmin: false })
+  assert.match(denied.slashReply, /Apenas administradores/)
+  assert.equal(denied.modal, undefined)
+  const invalidDate = await runMissionCommand("edit", { options: { "new-date": "2027-02-29" } })
+  assert.match(invalidDate.slashReply, /data válida/)
+  assert.equal(invalidDate.modal, undefined)
+  assert.match((await runMissionCommand("create")).submissionReply, /Título/)
+  assert.match((await runMissionCommand("edit")).submissionReply, /pelo menos um campo/)
+  assert.match((await runMissionCommand("edit", { fields: { minutes: "1.5" } })).submissionReply, /inteiro de 1 a 180/)
+  assert.match((await runMissionCommand("edit", { fields: { minutes: "181" } })).submissionReply, /inteiro de 1 a 180/)
+  assert.match((await runMissionCommand("edit", { fields: { title: "a".repeat(76) } })).submissionReply, /75 caracteres/)
+  assert.match((await runMissionCommand("edit", { canSubmit: false })).submissionReply, /Apenas administradores/)
+  const expired = await runMissionCommand("edit", { expires: true })
+  assert.ok(expired.modal)
+  assert.equal(expired.submissionReply, undefined)
+})
 
 test("o calendário mostra toda a rotação e mescla alterações apenas do próprio servidor", async (t) => {
   const date = "2027-03-08"

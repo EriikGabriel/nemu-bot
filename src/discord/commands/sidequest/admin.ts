@@ -8,7 +8,8 @@ import { weekWindow } from "@lib/saoPauloCalendar.js"
 import { validateDecorativeRole } from "@shared/decorativeRole.js"
 import {
   ApplicationCommandOptionType as Option, ChannelType, type ChatInputCommandInteraction,
-  GatewayIntentBits, MessageFlags, PermissionFlagsBits,
+  DiscordjsError, DiscordjsErrorCodes, GatewayIntentBits, LabelBuilder, MessageFlags, ModalBuilder,
+  type ModalSubmitInteraction, PermissionFlagsBits, StringSelectMenuBuilder, TextInputBuilder, TextInputStyle,
 } from "discord.js"
 import { createCommand } from "#base"
 import { prisma } from "#database"
@@ -91,9 +92,11 @@ admin.subcommand({
   },
 })
 
-async function adminRun(interaction: ChatInputCommandInteraction, run: (guild: NonNullable<ChatInputCommandInteraction["guild"]>) => Promise<void>) {
+const adminOnly = "Apenas administradores podem gerenciar as sidequests."
+
+async function adminRun(interaction: ChatInputCommandInteraction | ModalSubmitInteraction, run: (guild: NonNullable<ChatInputCommandInteraction["guild"]>) => Promise<void>) {
   if (!interaction.guild || !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
-    await interaction.reply({ content: "Apenas administradores podem gerenciar as sidequests.", flags: MessageFlags.Ephemeral })
+    await interaction.reply({ content: adminOnly, flags: MessageFlags.Ephemeral })
     return
   }
   await interaction.deferReply({ flags: MessageFlags.Ephemeral })
@@ -110,29 +113,73 @@ const missionOptions = [
   { name: "slot", description: "Vaga no quadro semanal", type: Option.Integer, required: true, minValue: 1, maxValue: 3 },
 ] as const
 
-const types = [
-  { name: "Accumulated time", value: "time" }, { name: "Two different games", value: "games" },
-  { name: "Two sessions in the same game", value: "sessions" },
+const missionTypes = [
+  { label: "Tempo acumulado", value: "time" },
+  { label: "Dois jogos diferentes", value: "games" },
+  { label: "Duas sessões no mesmo jogo", value: "sessions" },
 ] as const
 
-function fields(required: boolean) {
-  return [
-    { name: "title", description: "Título do pedido da Nemu", type: Option.String, required, maxLength: 75 },
-    { name: "objective", description: "Texto do pedido que aparece para os participantes", type: Option.String, required, maxLength: 320 },
-    { name: "type", description: "Como a Nemu valida a missão", type: Option.String, required, choices: [...types] },
-    { name: "minutes", description: "Minutos necessários no total, por jogo ou por sessão", type: Option.Integer, required, minValue: 1, maxValue: 180 },
-    { name: "points", description: "Pontos por concluir a missão", type: Option.Integer, minValue: 1, maxValue: 100 },
-    { name: "genre", description: "Gênero aceito", type: Option.Integer, choices: [
-      ...genres.map(({ id, name }) => ({ name, value: id })), { name: "Any genre", value: 0 },
-    ] },
-    { name: "games", description: "Slugs do IGDB separados por vírgula (até 4). Use - para limpar", type: Option.String, maxLength: 200 },
-    { name: "event", description: "Nome da data especial. Use - para limpar", type: Option.String, maxLength: 50 },
-    { name: "thanks", description: "Resposta da Nemu ao concluir", type: Option.String, maxLength: 200 },
-  ] as const
+const missionAdvancedOptions = [
+  { name: "points", description: "Pontos por concluir a missão", type: Option.Integer, minValue: 1, maxValue: 100 },
+  { name: "genre", description: "Gênero aceito", type: Option.Integer, choices: [
+    ...genres.map(({ id, name }) => ({ name, value: id })), { name: "Any genre", value: 0 },
+  ] },
+  { name: "games", description: "Slugs do IGDB separados por vírgula (até 4). Use - para limpar", type: Option.String, maxLength: 200 },
+  { name: "event", description: "Nome da data especial. Use - para limpar", type: Option.String, maxLength: 50 },
+] as const
+
+const missionTextFields = {
+  title: { label: "Título", maxLength: 75, style: TextInputStyle.Short },
+  objective: { label: "Objetivo", maxLength: 320, style: TextInputStyle.Paragraph },
+  minutes: { label: "Minutos", maxLength: 3, style: TextInputStyle.Short },
+  thanks: { label: "Agradecimento", maxLength: 200, style: TextInputStyle.Paragraph },
+} as const
+
+function missionModal(customId: string, creating: boolean) {
+  function textField(id: keyof typeof missionTextFields) {
+    const { label, maxLength, style } = missionTextFields[id]
+    return new LabelBuilder().setLabel(label).setTextInputComponent(
+      new TextInputBuilder().setCustomId(id).setStyle(style).setMaxLength(maxLength)
+        .setRequired(creating && id !== "thanks"),
+    )
+  }
+
+  return new ModalBuilder()
+    .setCustomId(customId)
+    .setTitle(creating ? "Criar missão" : "Editar missão")
+    .addLabelComponents(
+      textField("title"),
+      textField("objective"),
+      new LabelBuilder().setLabel("Tipo de missão").setStringSelectMenuComponent(
+        new StringSelectMenuBuilder().setCustomId("type").setRequired(creating).addOptions(...missionTypes),
+      ),
+      textField("minutes").setDescription("De 1 a 180, no total, por jogo ou por sessão."),
+      textField("thanks"),
+    )
 }
 
-function editFields(interaction: ChatInputCommandInteraction) {
-  const { options } = interaction
+function editFields(options: ChatInputCommandInteraction["options"], fields: ModalSubmitInteraction["fields"], creating: boolean) {
+  function readText(id: keyof typeof missionTextFields) {
+    const raw = fields.fields.has(id) ? fields.getTextInputValue(id) : ""
+    const value = raw?.trim()
+    const { label, maxLength } = missionTextFields[id]
+    if (!value && ((creating && id !== "thanks") || raw)) throw new SidequestError("Preencha o campo " + label + ".")
+    if (raw?.length > maxLength) throw new SidequestError("O campo " + label + " aceita até " + maxLength + " caracteres.")
+    return value || undefined
+  }
+
+  const title = readText("title")
+  const request = readText("objective")
+  const thanks = readText("thanks")
+  const modeValue = fields.fields.has("type") ? fields.getStringSelectValues("type")?.[0] : undefined
+  const mode = missionTypes.find(({ value }) => value === modeValue)?.value
+  if (!mode && (creating || modeValue)) throw new SidequestError("Escolha um tipo de missão válido.")
+  const minutesText = readText("minutes")
+  const minutes = minutesText === undefined ? undefined : Number(minutesText)
+  if (minutesText !== undefined && (!/^[0-9]+$/.test(minutesText) || !minutes || minutes > 180)) {
+    throw new SidequestError("Informe um número inteiro de 1 a 180 no campo Minutos.")
+  }
+
   const genreOption = options.getInteger("genre")
   const genre = genres.find(({ id }) => id === genreOption)
   const slugsInput = options.getString("games")?.trim()
@@ -142,14 +189,9 @@ function editFields(interaction: ChatInputCommandInteraction) {
   if (slugs && (slugs.length > 4 || slugs.some((slug) => !/^[a-z0-9-]+$/.test(slug)))) {
     throw new SidequestError("Informe até quatro slugs do IGDB separados por vírgula. Exemplo: celeste, gone-home.")
   }
-  const title = options.getString("title")?.trim()
-  const request = options.getString("objective")?.trim()
-  const thanks = options.getString("thanks")?.trim()
   const event = options.getString("event")?.trim()
-  const mode = options.getString("type") as Draft["mode"] | null
-  const minutes = options.getInteger("minutes")
   const points = options.getInteger("points")
-  if (title === "" || request === "" || thanks === "" || event === "" || slugsInput === "") {
+  if (event === "" || slugsInput === "") {
     throw new SidequestError("Preencha os campos de texto com conteúdo.")
   }
 
@@ -229,27 +271,54 @@ for (const action of ["create", "edit"] as const) {
     name: action,
     description: `${creating ? "Agende uma missão personalizada em uma vaga" : "Edite ou reagende uma missão do calendário"}${adminSuffix}`,
     options: [
-      ...missionOptions, ...fields(creating),
+      ...missionOptions, ...missionAdvancedOptions,
       ...(!creating ? [{ name: "new-date", description: "Nova data de início, inclusive em outra semana (AAAA-MM-DD)", type: Option.String as const, minLength: 10, maxLength: 10 }] : []),
     ],
-    run: (interaction) => adminRun(interaction, async (guild) => {
+    async run(interaction) {
+      if (!interaction.guild || !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
+        await interaction.reply({ content: adminOnly, flags: MessageFlags.Ephemeral })
+        return
+      }
       const { options } = interaction
       const date = options.getString("date", true)
       const slot = options.getInteger("slot", true) - 1
       const newDate = creating ? date : options.getString("new-date") ?? undefined
-      const input = editFields(interaction)
-      if (!creating && !input.changed && !newDate) throw new SidequestError("Informe pelo menos um campo para alterar.")
-      const result = await manageSidequestMission(guild, date, slot, async (current, original) => {
-        if (!creating && !current) throw new SidequestError("Essa vaga está vazia. Use /sidequest-admin create ou /sidequest-admin restore.")
-        const base = creating
-          ? { title: "", request: "", thanks: "Obrigada por me ajudar no Quartinho!", mode: "time" as const, minutes: 15, points: original.points }
-          : current!
-        const mission = input.apply(base, newDate)
-        await input.validateGames(mission)
-        return mission
-      }, newDate)
-      await interaction.editReply(`Missão salva na semana de **${result.week}**, vaga **${slot + 1}**.${result.reset ? " O progresso em aberto afetado foi reiniciado. Os pontos conquistados foram mantidos." : ""}`)
-    }),
+      try {
+        missionDate(date)
+        if (newDate && !creating) missionDate(newDate)
+      } catch (error) {
+        if (!(error instanceof SidequestError)) throw error
+        await interaction.reply({ content: error.message, flags: MessageFlags.Ephemeral })
+        return
+      }
+
+      const customId = `sidequest/mission/${interaction.id}`
+      await interaction.showModal(missionModal(customId, creating))
+      const submission = await interaction.awaitModalSubmit({
+        time: 5 * 60_000,
+        filter: (submitted) => submitted.customId === customId
+          && submitted.user.id === interaction.user.id && submitted.guildId === interaction.guildId,
+      }).catch((error: unknown) => {
+        if (error instanceof DiscordjsError && error.code === DiscordjsErrorCodes.InteractionCollectorError) return
+        throw error
+      })
+      if (!submission) return
+
+      await adminRun(submission, async (guild) => {
+        const input = editFields(options, submission.fields, creating)
+        if (!creating && !input.changed && !newDate) throw new SidequestError("Informe pelo menos um campo para alterar.")
+        const result = await manageSidequestMission(guild, date, slot, async (current, original) => {
+          if (!creating && !current) throw new SidequestError("Essa vaga está vazia. Use /sidequest-admin create ou /sidequest-admin restore.")
+          const base = creating
+            ? { title: "", request: "", thanks: "Obrigada por me ajudar no Quartinho!", mode: "time" as const, minutes: 15, points: original.points }
+            : current!
+          const mission = input.apply(base, newDate)
+          await input.validateGames(mission)
+          return mission
+        }, newDate)
+        await submission.editReply(`Missão salva na semana de **${result.week}**, vaga **${slot + 1}**.${result.reset ? " O progresso em aberto afetado foi reiniciado. Os pontos conquistados foram mantidos." : ""}`)
+      })
+    },
   })
 }
 

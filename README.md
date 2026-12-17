@@ -21,7 +21,11 @@ Para abrir uma sala de pair programming, entre em uma call do servidor e escolha
 
 Para ativar o minigame, configure `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` de um aplicativo confidencial do [Twitch Developer Console](https://dev.twitch.tv/console/apps), habilite **Presence Intent** no Discord Developer Portal e use `/sidequest-admin setup channel:#sidequests`. Administradores podem ver regras, IDs do catálogo e totais de conclusão com `/sidequest-admin inspect`.
 
-Use `/sidequest-admin calendar` para navegar pelas próximas 54 semanas ou informe `year` para consultar um ano inteiro. `mission` abre os detalhes da vaga e da missão padrão. `create`, `edit`, `delete` e `restore` administram a vaga indicada. Use a data no formato `AAAA-MM-DD`. Uma missão personalizada abre na data marcada e termina no fechamento semanal. Preencha `event` para exibir o nome de uma data especial e `new-date` ao editar para reagendar. Mudar as regras de uma vaga ativa reinicia o progresso em aberto da vaga e preserva os pontos conquistados. Alterações de semanas encerradas ficam no calendário.
+Use `/sidequest-admin calendar` para navegar pelas próximas 54 semanas ou informe `year` para consultar um ano inteiro. `mission` abre os detalhes da vaga e da missão padrão. Use a data no formato `AAAA-MM-DD`.
+
+`/sidequest-admin create date:2027-03-08 slot:1` abre um formulário com título, objetivo, tipo, minutos e agradecimento. `edit` abre o mesmo formulário e mantém os valores dos campos deixados em branco. Informe pontos, gênero, jogos do IGDB e nome de uma data especial pelas opções `points`, `genre`, `games` e `event` do comando. Use `new-date` em `edit` para reagendar, `delete` para remover a missão da vaga e `restore` para restaurar a missão padrão.
+
+Uma missão personalizada abre na data marcada e termina no fechamento semanal. Mudar as regras de uma vaga ativa reinicia o progresso em aberto da vaga e preserva os pontos conquistados. Alterações de semanas encerradas ficam no calendário.
 
 Com `/sidequest-admin roles`, escolha um cargo decorativo para o campeão mensal e três cargos distintos para o pódio anual. O mensal vale durante o mês seguinte ao fechamento. Os três anuais permanecem até a próxima premiação anual. Em caso de empate, ganha quem concluiu mais missões e depois quem atingiu a pontuação final primeiro. Se ainda houver empate, o ID do Discord define a ordem. Use cargos exclusivos para as premiações e mantenha-os abaixo do cargo do Nemu.
 
