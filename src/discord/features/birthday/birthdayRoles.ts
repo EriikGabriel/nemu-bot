@@ -1,35 +1,11 @@
 import { prisma } from "#database"
-import { PermissionFlagsBits, RESTJSONErrorCodes, type Guild, type GuildMember, type Role } from "discord.js"
+import { canUseDecorativeRole } from "@shared/decorativeRole.js"
+import { RESTJSONErrorCodes, type Guild } from "discord.js"
 import { birthdayMembers } from "./birthdayMembers.js"
 
+export { validateDecorativeRole as validateBirthdayRole } from "@shared/decorativeRole.js"
+
 const syncs = new Map<string, Promise<void>>()
-
-function grantsAccess(role: Role) {
-  return (
-    role.permissions.bitfield !== 0n ||
-    role.guild.channels.cache.some(
-      (channel) =>
-        "permissionOverwrites" in channel &&
-        (channel.permissionOverwrites.cache.get(role.id)?.allow.bitfield ?? 0n) !== 0n,
-    )
-  )
-}
-
-export function validateBirthdayRole(role: Role, actor: GuildMember) {
-  if (role.id === role.guild.id || role.managed || !role.editable) {
-    throw new Error("Escolha um cargo que o Nemu possa gerenciar e que esteja abaixo do cargo dele.")
-  }
-
-  if (
-    !actor.permissions.has(PermissionFlagsBits.ManageRoles) ||
-    (actor.id !== role.guild.ownerId && actor.roles.highest.comparePositionTo(role) <= 0)
-  ) {
-    throw new Error("Você precisa de Gerenciar cargos e o cargo escolhido deve estar abaixo do seu.")
-  }
-
-  if (grantsAccess(role))
-    throw new Error("Escolha um cargo decorativo, sem permissões próprias nem acesso extra a canais.")
-}
 
 export function syncBirthdayRoles(guild: Guild, day: number, month: number) {
   const previous = syncs.get(guild.id) ?? Promise.resolve()
@@ -48,7 +24,7 @@ async function updateBirthdayRoles(guild: Guild, day: number, month: number) {
   ])
   const role = settings?.birthdayRoleId ? await guild.roles.fetch(settings.birthdayRoleId) : null
   const members =
-    role?.editable && !role.managed && role.id !== guildId && !grantsAccess(role)
+    role && canUseDecorativeRole(role)
       ? await birthdayMembers(guild, day, month)
       : []
   const eligible = new Set(members.filter((member) => !member.user.bot).map((member) => member.id))

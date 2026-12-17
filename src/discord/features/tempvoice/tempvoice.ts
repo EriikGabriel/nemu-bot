@@ -23,6 +23,7 @@ export const privacyLabels = {
   HIDDEN: "Oculta",
 }
 export const minVoiceBitrate = 8000
+const pairJoinWindow = 120_000
 
 export function isValidVoiceBitrate(value: number, maximum: number) {
   return Number.isInteger(value) && value >= minVoiceBitrate && value <= maximum
@@ -139,7 +140,14 @@ export async function authorize(member: GuildMember, channelId: string, expected
 async function syncRoomPanel(channel: VoiceChannel, publishIfMissing: boolean) {
   const record = await prisma.tempVoiceChannel.findUnique({
     where: { channelId: channel.id },
-    select: { panelMessageId: true, gameArtworkUrl: true },
+    select: {
+      panelMessageId: true,
+      gameArtworkUrl: true,
+      pairTopic: true,
+      pairTechnology: true,
+      pairGoal: true,
+      pairUrl: true,
+    },
   })
   if (!record) return
 
@@ -148,6 +156,7 @@ async function syncRoomPanel(channel: VoiceChannel, publishIfMissing: boolean) {
     channel.id,
     channel.guild.client.user.displayAvatarURL(),
     record.gameArtworkUrl,
+    record,
   )
 
   if (record.panelMessageId) {
@@ -228,13 +237,19 @@ export async function settleChannel(channel: VoiceChannel) {
 
     await prisma.tempVoiceChannel.update({
       where: { channelId: channel.id },
-      data: { lastActiveAt: new Date() },
+      data: {
+        lastActiveAt: new Date(),
+        pairStartedAt: record.pairTopic && !record.pairStartedAt ? new Date() : undefined,
+      },
     })
     return
   }
 
   const elapsed = Date.now() - record.lastActiveAt.getTime()
-  const delay = Math.max(0, record.system.deleteDelay * 1000 - elapsed)
+  const joinWindowRemaining = record.pairTopic && !record.pairStartedAt
+    ? pairJoinWindow - (Date.now() - record.createdAt.getTime())
+    : 0
+  const delay = Math.max(0, record.system.deleteDelay * 1000 - elapsed, joinWindowRemaining)
   const remove = async () =>
     serialize(`room:${channel.id}`, async () => {
       timers.delete(channel.id)

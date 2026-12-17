@@ -10,6 +10,20 @@ Bot de Discord para celebrar aniversários, organizar sessões de cinema, person
 | Cinema | Use `/cinema suggest` para indicar um filme e `/cinema suggestions` para acompanhar suas indicações. A equipe define o canal com `/cinema setup` e prepara a seleção e a votação em `/cinema panel`. |
 | Salas temporárias | Configure o sistema com `/tempvoice system create`, o modelo com `/tempvoice template set` e o canal de entrada com `/tempvoice join add`. Ao entrar nesse canal, o membro ganha uma sala e um cartão com controles de configuração e acesso. Use `/room panel` para abrir o resumo privado. |
 | Festividades | Use `/festivity panel` para gerenciar o calendário de nome e ícone do servidor. `/festivity set` cadastra uma data e `/festivity default` define o visual fora das festividades. |
+| Programação | Use `/dev pair tema:"Aprender Rust"` para abrir uma sala temporária, `/dev binary texto:"Oi"` para converter texto em binário UTF-8, ou `/dev hello-world` para explorar exemplos por linguagem. |
+| Sidequests | Use `/sidequest` para aceitar os pedidos da Nemu e ver seu progresso. Abra `/sidequest leaderboard:Monthly` ou `/sidequest leaderboard:Yearly` para consultar os pontos do servidor. |
+
+Para abrir uma sala de pair programming, entre em uma call do servidor e escolha **Confirmar e entrar** na resposta privada. O Nemu abre a sala oculta e move você para lá. Convide outras pessoas pelo menu **Acesso e membros**. O comando usa um sistema TempVoice ativo e acessível. Se houver mais de um, indique o nome em `sistema`. O cartão da sala inclui o tema, a tecnologia, o objetivo e o link, quando informados.
+
+**Desafio Dev semanal.** A administração ou moderação escolhe o canal com `/dev challenge canal:#programacao`. Use `/dev challenge` para jogar e **Como jogar** para ler as regras. A rotação tem 54 desafios e o placar fecha à meia-noite de segunda-feira, no horário de São Paulo. Configure o prêmio com `/dev challenge cargo:@Campeão Dev`. Use um cargo decorativo dedicado abaixo do cargo do Nemu, que precisa de **Gerenciar cargos**.
+
+**Sidequests semanais.** A Nemu publica três missões às segundas, à meia-noite de São Paulo. A rotação cobre 54 semanas e inclui edições de Natal, Ano-Novo, Páscoa, Dia do Gamer e Dia das Mulheres. O tempo conta depois do aceite, enquanto um jogo elegível aparece na atividade do Discord. Fechar o jogo, ocultar a atividade ou ficar invisível pausa a contagem. O placar anual recomeça em 1º de janeiro, no horário de São Paulo.
+
+Para ativar o minigame, configure `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` de um aplicativo confidencial do [Twitch Developer Console](https://dev.twitch.tv/console/apps), habilite **Presence Intent** no Discord Developer Portal e use `/sidequest-admin setup channel:#sidequests`. Administradores podem ver regras, IDs do catálogo e totais de conclusão com `/sidequest-admin inspect`.
+
+Use `/sidequest-admin calendar` para navegar pelas próximas 54 semanas ou informe `year` para consultar um ano inteiro. `mission` abre os detalhes da vaga e da missão padrão. `create`, `edit`, `delete` e `restore` administram a vaga indicada. Use a data no formato `AAAA-MM-DD`. Uma missão personalizada abre na data marcada e termina no fechamento semanal. Preencha `event` para exibir o nome de uma data especial e `new-date` ao editar para reagendar. Mudar as regras de uma vaga ativa reinicia o progresso em aberto da vaga e preserva os pontos conquistados. Alterações de semanas encerradas ficam no calendário.
+
+Com `/sidequest-admin roles`, escolha um cargo decorativo para o campeão mensal e três cargos distintos para o pódio anual. O mensal vale durante o mês seguinte ao fechamento. Os três anuais permanecem até a próxima premiação anual. Em caso de empate, ganha quem concluiu mais missões e depois quem atingiu a pontuação final primeiro. Se ainda houver empate, o ID do Discord define a ordem. Use cargos exclusivos para as premiações e mantenha-os abaixo do cargo do Nemu.
 
 ### Permissões
 
@@ -57,3 +71,5 @@ Para validar o código, use `pnpm check`. Rode as suítes com `node --test tests
 ## Créditos
 
 O Nemu usa a base do [Constatic](https://github.com/rinckodev/constatic). O projeto usa a API, os dados e as imagens do [TMDB](https://www.themoviedb.org/) de forma independente, sem endosso ou certificação do TMDB.
+
+O catálogo de jogos das sidequests vem do [IGDB](https://www.igdb.com/).

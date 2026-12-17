@@ -2,6 +2,7 @@ import {
   ActionRowBuilder,
   ButtonStyle,
   ContainerBuilder,
+  escapeMarkdown,
   MessageFlags,
   SectionBuilder,
   SeparatorBuilder,
@@ -29,7 +30,19 @@ export const roomMenuOptions = {
   ],
 }
 
-export function createRoomChannelPanel(channelId: string, avatarUrl: string, gameArtworkUrl: string | null) {
+interface PairDetails {
+  pairTopic: string | null
+  pairTechnology: string | null
+  pairGoal: string | null
+  pairUrl: string | null
+}
+
+export function createRoomChannelPanel(
+  channelId: string,
+  avatarUrl: string,
+  gameArtworkUrl: string | null,
+  pair?: PairDetails,
+) {
   const prefix = `tv-public/${channelId}`
   const menu = (group: keyof typeof roomMenuOptions, placeholder: string) =>
     new ActionRowBuilder<StringSelectMenuBuilder>().addComponents(
@@ -39,13 +52,22 @@ export function createRoomChannelPanel(channelId: string, avatarUrl: string, gam
         .addOptions(roomMenuOptions[group]),
     )
 
+  const details = pair?.pairTopic
+    ? [
+        "## 💻 Pair programming · Nemu",
+        `**Tema** · ${escapeMarkdown(pair.pairTopic)}`,
+        pair.pairTechnology && `**Tecnologia** · ${escapeMarkdown(pair.pairTechnology)}`,
+        pair.pairGoal && `**Objetivo** · ${escapeMarkdown(pair.pairGoal)}`,
+        pair.pairUrl && `**Contexto** · <${pair.pairUrl}>`,
+      ].filter(Boolean).join("\n")
+    : "## 🎙️ Sala temporária · Nemu"
   const card = new ContainerBuilder()
     .setAccentColor(0xfca620)
     .addSectionComponents(
       new SectionBuilder()
         .addTextDisplayComponents(
           new TextDisplayBuilder().setContent(
-            "## 🎙️ Sala temporária · Nemu\nUse os menus para gerenciar a sala. Os controles abrem em privado.",
+            `${details}\nUse os menus para gerenciar a sala. Os controles abrem em privado.`,
           ),
         )
         .setThumbnailAccessory(

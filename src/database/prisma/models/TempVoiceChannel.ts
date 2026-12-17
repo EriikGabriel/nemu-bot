@@ -32,6 +32,11 @@ export type TempVoiceChannelMinAggregateOutputType = {
   privacy: string | null
   panelMessageId: string | null
   gameArtworkUrl: string | null
+  pairTopic: string | null
+  pairTechnology: string | null
+  pairGoal: string | null
+  pairUrl: string | null
+  pairStartedAt: Date | null
   templateType: $Enums.TempVoiceType | null
   createdAt: Date | null
   lastActiveAt: Date | null
@@ -45,6 +50,11 @@ export type TempVoiceChannelMaxAggregateOutputType = {
   privacy: string | null
   panelMessageId: string | null
   gameArtworkUrl: string | null
+  pairTopic: string | null
+  pairTechnology: string | null
+  pairGoal: string | null
+  pairUrl: string | null
+  pairStartedAt: Date | null
   templateType: $Enums.TempVoiceType | null
   createdAt: Date | null
   lastActiveAt: Date | null
@@ -58,6 +68,11 @@ export type TempVoiceChannelCountAggregateOutputType = {
   privacy: number
   panelMessageId: number
   gameArtworkUrl: number
+  pairTopic: number
+  pairTechnology: number
+  pairGoal: number
+  pairUrl: number
+  pairStartedAt: number
   templateType: number
   createdAt: number
   lastActiveAt: number
@@ -73,6 +88,11 @@ export type TempVoiceChannelMinAggregateInputType = {
   privacy?: true
   panelMessageId?: true
   gameArtworkUrl?: true
+  pairTopic?: true
+  pairTechnology?: true
+  pairGoal?: true
+  pairUrl?: true
+  pairStartedAt?: true
   templateType?: true
   createdAt?: true
   lastActiveAt?: true
@@ -86,6 +106,11 @@ export type TempVoiceChannelMaxAggregateInputType = {
   privacy?: true
   panelMessageId?: true
   gameArtworkUrl?: true
+  pairTopic?: true
+  pairTechnology?: true
+  pairGoal?: true
+  pairUrl?: true
+  pairStartedAt?: true
   templateType?: true
   createdAt?: true
   lastActiveAt?: true
@@ -99,6 +124,11 @@ export type TempVoiceChannelCountAggregateInputType = {
   privacy?: true
   panelMessageId?: true
   gameArtworkUrl?: true
+  pairTopic?: true
+  pairTechnology?: true
+  pairGoal?: true
+  pairUrl?: true
+  pairStartedAt?: true
   templateType?: true
   createdAt?: true
   lastActiveAt?: true
@@ -185,6 +215,11 @@ export type TempVoiceChannelGroupByOutputType = {
   privacy: string
   panelMessageId: string | null
   gameArtworkUrl: string | null
+  pairTopic: string | null
+  pairTechnology: string | null
+  pairGoal: string | null
+  pairUrl: string | null
+  pairStartedAt: Date | null
   templateType: $Enums.TempVoiceType
   createdAt: Date
   lastActiveAt: Date
@@ -219,6 +254,11 @@ export type TempVoiceChannelWhereInput = {
   privacy?: Prisma.StringFilter<"TempVoiceChannel"> | string
   panelMessageId?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
   gameArtworkUrl?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairTopic?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairTechnology?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairGoal?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairUrl?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairStartedAt?: Prisma.DateTimeNullableFilter<"TempVoiceChannel"> | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
@@ -234,6 +274,11 @@ export type TempVoiceChannelOrderByWithRelationInput = {
   privacy?: Prisma.SortOrder
   panelMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   gameArtworkUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairTopic?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairTechnology?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairGoal?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -252,6 +297,11 @@ export type TempVoiceChannelWhereUniqueInput = Prisma.AtLeast<{
   privacy?: Prisma.StringFilter<"TempVoiceChannel"> | string
   panelMessageId?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
   gameArtworkUrl?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairTopic?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairTechnology?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairGoal?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairUrl?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairStartedAt?: Prisma.DateTimeNullableFilter<"TempVoiceChannel"> | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
@@ -267,6 +317,11 @@ export type TempVoiceChannelOrderByWithAggregationInput = {
   privacy?: Prisma.SortOrder
   panelMessageId?: Prisma.SortOrderInput | Prisma.SortOrder
   gameArtworkUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairTopic?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairTechnology?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairGoal?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  pairStartedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -286,6 +341,11 @@ export type TempVoiceChannelScalarWhereWithAggregatesInput = {
   privacy?: Prisma.StringWithAggregatesFilter<"TempVoiceChannel"> | string
   panelMessageId?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
   gameArtworkUrl?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
+  pairTopic?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
+  pairTechnology?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
+  pairGoal?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
+  pairUrl?: Prisma.StringNullableWithAggregatesFilter<"TempVoiceChannel"> | string | null
+  pairStartedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"TempVoiceChannel"> | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeWithAggregatesFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceChannel"> | Date | string
@@ -298,6 +358,11 @@ export type TempVoiceChannelCreateInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -313,6 +378,11 @@ export type TempVoiceChannelUncheckedCreateInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -326,6 +396,11 @@ export type TempVoiceChannelUpdateInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -341,6 +416,11 @@ export type TempVoiceChannelUncheckedUpdateInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -355,6 +435,11 @@ export type TempVoiceChannelCreateManyInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -367,6 +452,11 @@ export type TempVoiceChannelUpdateManyMutationInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -380,6 +470,11 @@ export type TempVoiceChannelUncheckedUpdateManyInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -403,6 +498,11 @@ export type TempVoiceChannelCountOrderByAggregateInput = {
   privacy?: Prisma.SortOrder
   panelMessageId?: Prisma.SortOrder
   gameArtworkUrl?: Prisma.SortOrder
+  pairTopic?: Prisma.SortOrder
+  pairTechnology?: Prisma.SortOrder
+  pairGoal?: Prisma.SortOrder
+  pairUrl?: Prisma.SortOrder
+  pairStartedAt?: Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -416,6 +516,11 @@ export type TempVoiceChannelMaxOrderByAggregateInput = {
   privacy?: Prisma.SortOrder
   panelMessageId?: Prisma.SortOrder
   gameArtworkUrl?: Prisma.SortOrder
+  pairTopic?: Prisma.SortOrder
+  pairTechnology?: Prisma.SortOrder
+  pairGoal?: Prisma.SortOrder
+  pairUrl?: Prisma.SortOrder
+  pairStartedAt?: Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -429,6 +534,11 @@ export type TempVoiceChannelMinOrderByAggregateInput = {
   privacy?: Prisma.SortOrder
   panelMessageId?: Prisma.SortOrder
   gameArtworkUrl?: Prisma.SortOrder
+  pairTopic?: Prisma.SortOrder
+  pairTechnology?: Prisma.SortOrder
+  pairGoal?: Prisma.SortOrder
+  pairUrl?: Prisma.SortOrder
+  pairStartedAt?: Prisma.SortOrder
   templateType?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   lastActiveAt?: Prisma.SortOrder
@@ -481,6 +591,10 @@ export type TempVoiceChannelUncheckedUpdateManyWithoutSystemNestedInput = {
   deleteMany?: Prisma.TempVoiceChannelScalarWhereInput | Prisma.TempVoiceChannelScalarWhereInput[]
 }
 
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
 export type TempVoiceChannelCreateNestedOneWithoutAccessInput = {
   create?: Prisma.XOR<Prisma.TempVoiceChannelCreateWithoutAccessInput, Prisma.TempVoiceChannelUncheckedCreateWithoutAccessInput>
   connectOrCreate?: Prisma.TempVoiceChannelCreateOrConnectWithoutAccessInput
@@ -502,6 +616,11 @@ export type TempVoiceChannelCreateWithoutSystemInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -515,6 +634,11 @@ export type TempVoiceChannelUncheckedCreateWithoutSystemInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -558,6 +682,11 @@ export type TempVoiceChannelScalarWhereInput = {
   privacy?: Prisma.StringFilter<"TempVoiceChannel"> | string
   panelMessageId?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
   gameArtworkUrl?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairTopic?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairTechnology?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairGoal?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairUrl?: Prisma.StringNullableFilter<"TempVoiceChannel"> | string | null
+  pairStartedAt?: Prisma.DateTimeNullableFilter<"TempVoiceChannel"> | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFilter<"TempVoiceChannel"> | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
   lastActiveAt?: Prisma.DateTimeFilter<"TempVoiceChannel"> | Date | string
@@ -570,6 +699,11 @@ export type TempVoiceChannelCreateWithoutAccessInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -584,6 +718,11 @@ export type TempVoiceChannelUncheckedCreateWithoutAccessInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -612,6 +751,11 @@ export type TempVoiceChannelUpdateWithoutAccessInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -626,6 +770,11 @@ export type TempVoiceChannelUncheckedUpdateWithoutAccessInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -638,6 +787,11 @@ export type TempVoiceChannelCreateManySystemInput = {
   privacy?: string
   panelMessageId?: string | null
   gameArtworkUrl?: string | null
+  pairTopic?: string | null
+  pairTechnology?: string | null
+  pairGoal?: string | null
+  pairUrl?: string | null
+  pairStartedAt?: Date | string | null
   templateType: $Enums.TempVoiceType
   createdAt?: Date | string
   lastActiveAt?: Date | string
@@ -650,6 +804,11 @@ export type TempVoiceChannelUpdateWithoutSystemInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -663,6 +822,11 @@ export type TempVoiceChannelUncheckedUpdateWithoutSystemInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -676,6 +840,11 @@ export type TempVoiceChannelUncheckedUpdateManyWithoutSystemInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   panelMessageId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   gameArtworkUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTopic?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairTechnology?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairGoal?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  pairStartedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   templateType?: Prisma.EnumTempVoiceTypeFieldUpdateOperationsInput | $Enums.TempVoiceType
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   lastActiveAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -720,6 +889,11 @@ export type TempVoiceChannelSelect<ExtArgs extends runtime.Types.Extensions.Inte
   privacy?: boolean
   panelMessageId?: boolean
   gameArtworkUrl?: boolean
+  pairTopic?: boolean
+  pairTechnology?: boolean
+  pairGoal?: boolean
+  pairUrl?: boolean
+  pairStartedAt?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
@@ -736,6 +910,11 @@ export type TempVoiceChannelSelectCreateManyAndReturn<ExtArgs extends runtime.Ty
   privacy?: boolean
   panelMessageId?: boolean
   gameArtworkUrl?: boolean
+  pairTopic?: boolean
+  pairTechnology?: boolean
+  pairGoal?: boolean
+  pairUrl?: boolean
+  pairStartedAt?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
@@ -750,6 +929,11 @@ export type TempVoiceChannelSelectUpdateManyAndReturn<ExtArgs extends runtime.Ty
   privacy?: boolean
   panelMessageId?: boolean
   gameArtworkUrl?: boolean
+  pairTopic?: boolean
+  pairTechnology?: boolean
+  pairGoal?: boolean
+  pairUrl?: boolean
+  pairStartedAt?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
@@ -764,12 +948,17 @@ export type TempVoiceChannelSelectScalar = {
   privacy?: boolean
   panelMessageId?: boolean
   gameArtworkUrl?: boolean
+  pairTopic?: boolean
+  pairTechnology?: boolean
+  pairGoal?: boolean
+  pairUrl?: boolean
+  pairStartedAt?: boolean
   templateType?: boolean
   createdAt?: boolean
   lastActiveAt?: boolean
 }
 
-export type TempVoiceChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "systemId" | "channelId" | "ownerId" | "privacy" | "panelMessageId" | "gameArtworkUrl" | "templateType" | "createdAt" | "lastActiveAt", ExtArgs["result"]["tempVoiceChannel"]>
+export type TempVoiceChannelOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "systemId" | "channelId" | "ownerId" | "privacy" | "panelMessageId" | "gameArtworkUrl" | "pairTopic" | "pairTechnology" | "pairGoal" | "pairUrl" | "pairStartedAt" | "templateType" | "createdAt" | "lastActiveAt", ExtArgs["result"]["tempVoiceChannel"]>
 export type TempVoiceChannelInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   access?: boolean | Prisma.TempVoiceChannel$accessArgs<ExtArgs>
   system?: boolean | Prisma.TempVoiceSystemDefaultArgs<ExtArgs>
@@ -796,6 +985,11 @@ export type $TempVoiceChannelPayload<ExtArgs extends runtime.Types.Extensions.In
     privacy: string
     panelMessageId: string | null
     gameArtworkUrl: string | null
+    pairTopic: string | null
+    pairTechnology: string | null
+    pairGoal: string | null
+    pairUrl: string | null
+    pairStartedAt: Date | null
     templateType: $Enums.TempVoiceType
     createdAt: Date
     lastActiveAt: Date
@@ -1231,6 +1425,11 @@ export interface TempVoiceChannelFieldRefs {
   readonly privacy: Prisma.FieldRef<"TempVoiceChannel", 'String'>
   readonly panelMessageId: Prisma.FieldRef<"TempVoiceChannel", 'String'>
   readonly gameArtworkUrl: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly pairTopic: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly pairTechnology: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly pairGoal: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly pairUrl: Prisma.FieldRef<"TempVoiceChannel", 'String'>
+  readonly pairStartedAt: Prisma.FieldRef<"TempVoiceChannel", 'DateTime'>
   readonly templateType: Prisma.FieldRef<"TempVoiceChannel", 'TempVoiceType'>
   readonly createdAt: Prisma.FieldRef<"TempVoiceChannel", 'DateTime'>
   readonly lastActiveAt: Prisma.FieldRef<"TempVoiceChannel", 'DateTime'>

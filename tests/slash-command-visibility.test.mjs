@@ -19,8 +19,11 @@ test("registra comandos públicos e restritos em grupos com permissões distinta
   const expected = {
     birthday: [false, ["channel", "icon", "list", "panel", "remove", "set", "test"]],
     cinema: [false, ["open", "panel", "search", "setup", "suggest", "suggestions"]],
+    dev: [false, ["binary", "challenge", "hello-world", "pair"]],
     festivity: [true, ["default", "panel", "set"]],
     room: [false, ["panel"]],
+    sidequest: [false, ["leaderboard"]],
+    "sidequest-admin": [true, ["calendar", "create", "delete", "edit", "inspect", "mission", "restore", "roles", "setup"]],
     tempvoice: [true, ["join", "system", "template"]],
   }
 
@@ -29,6 +32,27 @@ test("registra comandos públicos e restritos em grupos com permissões distinta
     const [restricted, options] = expected[command.name]
     assert.equal(command.default_member_permissions, restricted ? "0" : undefined, command.name)
     assert.deepEqual(command.options.map(({ name }) => name).sort(), options, command.name)
+  }
+
+  const challenge = commands.find(({ name }) => name === "dev").options.find(({ name }) => name === "challenge")
+  assert.equal(challenge.type, ApplicationCommandOptionType.Subcommand)
+  assert.deepEqual(challenge.options.map(({ name }) => name), ["canal", "cargo"])
+
+  const sidequestAdmin = commands.find(({ name }) => name === "sidequest-admin")
+  assert.ok(sidequestAdmin.options.every(({ description }) => description.endsWith(" — Apenas administradores")))
+  const sidequestOptions = {
+    calendar: ["year", "page"],
+    create: ["date", "slot", "title", "objective", "type", "minutes", "points", "genre", "games", "event", "thanks"],
+    delete: ["date", "slot"],
+    edit: ["date", "slot", "title", "objective", "type", "minutes", "points", "genre", "games", "event", "thanks", "new-date"],
+    inspect: [],
+    mission: ["date", "slot"],
+    restore: ["date", "slot"],
+    roles: ["monthly", "yearly-first", "yearly-second", "yearly-third", "remove"],
+    setup: ["channel"],
+  }
+  for (const { name, options } of sidequestAdmin.options) {
+    assert.deepEqual((options ?? []).map((option) => option.name), sidequestOptions[name], name)
   }
 
   const tempvoice = commands.find(({ name }) => name === "tempvoice")

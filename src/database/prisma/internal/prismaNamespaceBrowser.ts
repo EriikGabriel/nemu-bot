@@ -60,6 +60,17 @@ export const ModelName = {
   TempVoiceChannel: 'TempVoiceChannel',
   TempVoiceProfile: 'TempVoiceProfile',
   TempVoiceAccess: 'TempVoiceAccess',
+  CodegolfGame: 'CodegolfGame',
+  CodegolfRound: 'CodegolfRound',
+  CodegolfSubmission: 'CodegolfSubmission',
+  CodegolfVote: 'CodegolfVote',
+  DevChallengeAnswer: 'DevChallengeAnswer',
+  SidequestSettings: 'SidequestSettings',
+  SidequestBoard: 'SidequestBoard',
+  SidequestMissionOverride: 'SidequestMissionOverride',
+  SidequestAward: 'SidequestAward',
+  SidequestRoleGrant: 'SidequestRoleGrant',
+  SidequestProgress: 'SidequestProgress',
   Festivity: 'Festivity',
   FestivitySettings: 'FestivitySettings',
   CinemaSettings: 'CinemaSettings',
@@ -171,6 +182,11 @@ export const TempVoiceChannelScalarFieldEnum = {
   privacy: 'privacy',
   panelMessageId: 'panelMessageId',
   gameArtworkUrl: 'gameArtworkUrl',
+  pairTopic: 'pairTopic',
+  pairTechnology: 'pairTechnology',
+  pairGoal: 'pairGoal',
+  pairUrl: 'pairUrl',
+  pairStartedAt: 'pairStartedAt',
   templateType: 'templateType',
   createdAt: 'createdAt',
   lastActiveAt: 'lastActiveAt'
@@ -198,6 +214,135 @@ export const TempVoiceAccessScalarFieldEnum = {
 } as const
 
 export type TempVoiceAccessScalarFieldEnum = (typeof TempVoiceAccessScalarFieldEnum)[keyof typeof TempVoiceAccessScalarFieldEnum]
+
+
+export const CodegolfGameScalarFieldEnum = {
+  guildId: 'guildId',
+  channelId: 'channelId',
+  winnerRoleId: 'winnerRoleId',
+  winnerUserId: 'winnerUserId',
+  awardedRoleId: 'awardedRoleId',
+  awardedUserId: 'awardedUserId'
+} as const
+
+export type CodegolfGameScalarFieldEnum = (typeof CodegolfGameScalarFieldEnum)[keyof typeof CodegolfGameScalarFieldEnum]
+
+
+export const CodegolfRoundScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  period: 'period',
+  cursor: 'cursor',
+  challenge: 'challenge',
+  votingAt: 'votingAt',
+  closesAt: 'closesAt',
+  messageId: 'messageId',
+  messageChannelId: 'messageChannelId',
+  messagePhase: 'messagePhase'
+} as const
+
+export type CodegolfRoundScalarFieldEnum = (typeof CodegolfRoundScalarFieldEnum)[keyof typeof CodegolfRoundScalarFieldEnum]
+
+
+export const CodegolfSubmissionScalarFieldEnum = {
+  id: 'id',
+  roundId: 'roundId',
+  userId: 'userId',
+  language: 'language',
+  source: 'source',
+  bytes: 'bytes'
+} as const
+
+export type CodegolfSubmissionScalarFieldEnum = (typeof CodegolfSubmissionScalarFieldEnum)[keyof typeof CodegolfSubmissionScalarFieldEnum]
+
+
+export const CodegolfVoteScalarFieldEnum = {
+  roundId: 'roundId',
+  userId: 'userId',
+  submissionId: 'submissionId'
+} as const
+
+export type CodegolfVoteScalarFieldEnum = (typeof CodegolfVoteScalarFieldEnum)[keyof typeof CodegolfVoteScalarFieldEnum]
+
+
+export const DevChallengeAnswerScalarFieldEnum = {
+  roundId: 'roundId',
+  userId: 'userId',
+  stage: 'stage',
+  points: 'points',
+  createdAt: 'createdAt'
+} as const
+
+export type DevChallengeAnswerScalarFieldEnum = (typeof DevChallengeAnswerScalarFieldEnum)[keyof typeof DevChallengeAnswerScalarFieldEnum]
+
+
+export const SidequestSettingsScalarFieldEnum = {
+  guildId: 'guildId',
+  channelId: 'channelId',
+  monthlyRoleId: 'monthlyRoleId',
+  annualFirstRoleId: 'annualFirstRoleId',
+  annualSecondRoleId: 'annualSecondRoleId',
+  annualThirdRoleId: 'annualThirdRoleId'
+} as const
+
+export type SidequestSettingsScalarFieldEnum = (typeof SidequestSettingsScalarFieldEnum)[keyof typeof SidequestSettingsScalarFieldEnum]
+
+
+export const SidequestBoardScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  week: 'week',
+  closesAt: 'closesAt',
+  missions: 'missions',
+  messageId: 'messageId',
+  messageChannel: 'messageChannel',
+  revision: 'revision',
+  publishedRevision: 'publishedRevision'
+} as const
+
+export type SidequestBoardScalarFieldEnum = (typeof SidequestBoardScalarFieldEnum)[keyof typeof SidequestBoardScalarFieldEnum]
+
+
+export const SidequestMissionOverrideScalarFieldEnum = {
+  guildId: 'guildId',
+  week: 'week',
+  slot: 'slot',
+  mission: 'mission'
+} as const
+
+export type SidequestMissionOverrideScalarFieldEnum = (typeof SidequestMissionOverrideScalarFieldEnum)[keyof typeof SidequestMissionOverrideScalarFieldEnum]
+
+
+export const SidequestAwardScalarFieldEnum = {
+  guildId: 'guildId',
+  period: 'period',
+  winners: 'winners'
+} as const
+
+export type SidequestAwardScalarFieldEnum = (typeof SidequestAwardScalarFieldEnum)[keyof typeof SidequestAwardScalarFieldEnum]
+
+
+export const SidequestRoleGrantScalarFieldEnum = {
+  guildId: 'guildId',
+  place: 'place',
+  roleId: 'roleId',
+  userId: 'userId'
+} as const
+
+export type SidequestRoleGrantScalarFieldEnum = (typeof SidequestRoleGrantScalarFieldEnum)[keyof typeof SidequestRoleGrantScalarFieldEnum]
+
+
+export const SidequestProgressScalarFieldEnum = {
+  boardId: 'boardId',
+  userId: 'userId',
+  slot: 'slot',
+  acceptedAt: 'acceptedAt',
+  completedAt: 'completedAt',
+  points: 'points',
+  tally: 'tally'
+} as const
+
+export type SidequestProgressScalarFieldEnum = (typeof SidequestProgressScalarFieldEnum)[keyof typeof SidequestProgressScalarFieldEnum]
 
 
 export const FestivityScalarFieldEnum = {
@@ -326,6 +471,21 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: 'JsonNull'
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: 'DbNull',
+  JsonNull: 'JsonNull'
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -340,4 +500,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: 'DbNull',
+  JsonNull: 'JsonNull',
+  AnyNull: 'AnyNull'
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

@@ -393,6 +393,17 @@ export const ModelName = {
   TempVoiceChannel: 'TempVoiceChannel',
   TempVoiceProfile: 'TempVoiceProfile',
   TempVoiceAccess: 'TempVoiceAccess',
+  CodegolfGame: 'CodegolfGame',
+  CodegolfRound: 'CodegolfRound',
+  CodegolfSubmission: 'CodegolfSubmission',
+  CodegolfVote: 'CodegolfVote',
+  DevChallengeAnswer: 'DevChallengeAnswer',
+  SidequestSettings: 'SidequestSettings',
+  SidequestBoard: 'SidequestBoard',
+  SidequestMissionOverride: 'SidequestMissionOverride',
+  SidequestAward: 'SidequestAward',
+  SidequestRoleGrant: 'SidequestRoleGrant',
+  SidequestProgress: 'SidequestProgress',
   Festivity: 'Festivity',
   FestivitySettings: 'FestivitySettings',
   CinemaSettings: 'CinemaSettings',
@@ -416,7 +427,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "birthday" | "guildConfig" | "birthdayRoleGrant" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceProfile" | "tempVoiceAccess" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
+    modelProps: "birthday" | "guildConfig" | "birthdayRoleGrant" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceProfile" | "tempVoiceAccess" | "codegolfGame" | "codegolfRound" | "codegolfSubmission" | "codegolfVote" | "devChallengeAnswer" | "sidequestSettings" | "sidequestBoard" | "sidequestMissionOverride" | "sidequestAward" | "sidequestRoleGrant" | "sidequestProgress" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1083,6 +1094,820 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TempVoiceAccessCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TempVoiceAccessCountAggregateOutputType> | number
+        }
+      }
+    }
+    CodegolfGame: {
+      payload: Prisma.$CodegolfGamePayload<ExtArgs>
+      fields: Prisma.CodegolfGameFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CodegolfGameFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CodegolfGameFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>
+        }
+        findFirst: {
+          args: Prisma.CodegolfGameFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CodegolfGameFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>
+        }
+        findMany: {
+          args: Prisma.CodegolfGameFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>[]
+        }
+        create: {
+          args: Prisma.CodegolfGameCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>
+        }
+        createMany: {
+          args: Prisma.CodegolfGameCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CodegolfGameCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>[]
+        }
+        delete: {
+          args: Prisma.CodegolfGameDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>
+        }
+        update: {
+          args: Prisma.CodegolfGameUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>
+        }
+        deleteMany: {
+          args: Prisma.CodegolfGameDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CodegolfGameUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CodegolfGameUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>[]
+        }
+        upsert: {
+          args: Prisma.CodegolfGameUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfGamePayload>
+        }
+        aggregate: {
+          args: Prisma.CodegolfGameAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCodegolfGame>
+        }
+        groupBy: {
+          args: Prisma.CodegolfGameGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfGameGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CodegolfGameCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfGameCountAggregateOutputType> | number
+        }
+      }
+    }
+    CodegolfRound: {
+      payload: Prisma.$CodegolfRoundPayload<ExtArgs>
+      fields: Prisma.CodegolfRoundFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CodegolfRoundFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CodegolfRoundFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>
+        }
+        findFirst: {
+          args: Prisma.CodegolfRoundFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CodegolfRoundFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>
+        }
+        findMany: {
+          args: Prisma.CodegolfRoundFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>[]
+        }
+        create: {
+          args: Prisma.CodegolfRoundCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>
+        }
+        createMany: {
+          args: Prisma.CodegolfRoundCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CodegolfRoundCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>[]
+        }
+        delete: {
+          args: Prisma.CodegolfRoundDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>
+        }
+        update: {
+          args: Prisma.CodegolfRoundUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>
+        }
+        deleteMany: {
+          args: Prisma.CodegolfRoundDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CodegolfRoundUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CodegolfRoundUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>[]
+        }
+        upsert: {
+          args: Prisma.CodegolfRoundUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfRoundPayload>
+        }
+        aggregate: {
+          args: Prisma.CodegolfRoundAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCodegolfRound>
+        }
+        groupBy: {
+          args: Prisma.CodegolfRoundGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfRoundGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CodegolfRoundCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfRoundCountAggregateOutputType> | number
+        }
+      }
+    }
+    CodegolfSubmission: {
+      payload: Prisma.$CodegolfSubmissionPayload<ExtArgs>
+      fields: Prisma.CodegolfSubmissionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CodegolfSubmissionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CodegolfSubmissionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>
+        }
+        findFirst: {
+          args: Prisma.CodegolfSubmissionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CodegolfSubmissionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>
+        }
+        findMany: {
+          args: Prisma.CodegolfSubmissionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>[]
+        }
+        create: {
+          args: Prisma.CodegolfSubmissionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>
+        }
+        createMany: {
+          args: Prisma.CodegolfSubmissionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CodegolfSubmissionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>[]
+        }
+        delete: {
+          args: Prisma.CodegolfSubmissionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>
+        }
+        update: {
+          args: Prisma.CodegolfSubmissionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>
+        }
+        deleteMany: {
+          args: Prisma.CodegolfSubmissionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CodegolfSubmissionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CodegolfSubmissionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>[]
+        }
+        upsert: {
+          args: Prisma.CodegolfSubmissionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfSubmissionPayload>
+        }
+        aggregate: {
+          args: Prisma.CodegolfSubmissionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCodegolfSubmission>
+        }
+        groupBy: {
+          args: Prisma.CodegolfSubmissionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfSubmissionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CodegolfSubmissionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfSubmissionCountAggregateOutputType> | number
+        }
+      }
+    }
+    CodegolfVote: {
+      payload: Prisma.$CodegolfVotePayload<ExtArgs>
+      fields: Prisma.CodegolfVoteFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.CodegolfVoteFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.CodegolfVoteFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>
+        }
+        findFirst: {
+          args: Prisma.CodegolfVoteFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.CodegolfVoteFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>
+        }
+        findMany: {
+          args: Prisma.CodegolfVoteFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>[]
+        }
+        create: {
+          args: Prisma.CodegolfVoteCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>
+        }
+        createMany: {
+          args: Prisma.CodegolfVoteCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.CodegolfVoteCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>[]
+        }
+        delete: {
+          args: Prisma.CodegolfVoteDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>
+        }
+        update: {
+          args: Prisma.CodegolfVoteUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>
+        }
+        deleteMany: {
+          args: Prisma.CodegolfVoteDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.CodegolfVoteUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.CodegolfVoteUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>[]
+        }
+        upsert: {
+          args: Prisma.CodegolfVoteUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$CodegolfVotePayload>
+        }
+        aggregate: {
+          args: Prisma.CodegolfVoteAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateCodegolfVote>
+        }
+        groupBy: {
+          args: Prisma.CodegolfVoteGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfVoteGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.CodegolfVoteCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.CodegolfVoteCountAggregateOutputType> | number
+        }
+      }
+    }
+    DevChallengeAnswer: {
+      payload: Prisma.$DevChallengeAnswerPayload<ExtArgs>
+      fields: Prisma.DevChallengeAnswerFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.DevChallengeAnswerFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.DevChallengeAnswerFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>
+        }
+        findFirst: {
+          args: Prisma.DevChallengeAnswerFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.DevChallengeAnswerFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>
+        }
+        findMany: {
+          args: Prisma.DevChallengeAnswerFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>[]
+        }
+        create: {
+          args: Prisma.DevChallengeAnswerCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>
+        }
+        createMany: {
+          args: Prisma.DevChallengeAnswerCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.DevChallengeAnswerCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>[]
+        }
+        delete: {
+          args: Prisma.DevChallengeAnswerDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>
+        }
+        update: {
+          args: Prisma.DevChallengeAnswerUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>
+        }
+        deleteMany: {
+          args: Prisma.DevChallengeAnswerDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.DevChallengeAnswerUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.DevChallengeAnswerUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>[]
+        }
+        upsert: {
+          args: Prisma.DevChallengeAnswerUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$DevChallengeAnswerPayload>
+        }
+        aggregate: {
+          args: Prisma.DevChallengeAnswerAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateDevChallengeAnswer>
+        }
+        groupBy: {
+          args: Prisma.DevChallengeAnswerGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DevChallengeAnswerGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.DevChallengeAnswerCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.DevChallengeAnswerCountAggregateOutputType> | number
+        }
+      }
+    }
+    SidequestSettings: {
+      payload: Prisma.$SidequestSettingsPayload<ExtArgs>
+      fields: Prisma.SidequestSettingsFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SidequestSettingsFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SidequestSettingsFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>
+        }
+        findFirst: {
+          args: Prisma.SidequestSettingsFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SidequestSettingsFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>
+        }
+        findMany: {
+          args: Prisma.SidequestSettingsFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>[]
+        }
+        create: {
+          args: Prisma.SidequestSettingsCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>
+        }
+        createMany: {
+          args: Prisma.SidequestSettingsCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SidequestSettingsCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>[]
+        }
+        delete: {
+          args: Prisma.SidequestSettingsDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>
+        }
+        update: {
+          args: Prisma.SidequestSettingsUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>
+        }
+        deleteMany: {
+          args: Prisma.SidequestSettingsDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SidequestSettingsUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SidequestSettingsUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>[]
+        }
+        upsert: {
+          args: Prisma.SidequestSettingsUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestSettingsPayload>
+        }
+        aggregate: {
+          args: Prisma.SidequestSettingsAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSidequestSettings>
+        }
+        groupBy: {
+          args: Prisma.SidequestSettingsGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestSettingsGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SidequestSettingsCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestSettingsCountAggregateOutputType> | number
+        }
+      }
+    }
+    SidequestBoard: {
+      payload: Prisma.$SidequestBoardPayload<ExtArgs>
+      fields: Prisma.SidequestBoardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SidequestBoardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SidequestBoardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>
+        }
+        findFirst: {
+          args: Prisma.SidequestBoardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SidequestBoardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>
+        }
+        findMany: {
+          args: Prisma.SidequestBoardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>[]
+        }
+        create: {
+          args: Prisma.SidequestBoardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>
+        }
+        createMany: {
+          args: Prisma.SidequestBoardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SidequestBoardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>[]
+        }
+        delete: {
+          args: Prisma.SidequestBoardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>
+        }
+        update: {
+          args: Prisma.SidequestBoardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>
+        }
+        deleteMany: {
+          args: Prisma.SidequestBoardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SidequestBoardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SidequestBoardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>[]
+        }
+        upsert: {
+          args: Prisma.SidequestBoardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestBoardPayload>
+        }
+        aggregate: {
+          args: Prisma.SidequestBoardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSidequestBoard>
+        }
+        groupBy: {
+          args: Prisma.SidequestBoardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestBoardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SidequestBoardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestBoardCountAggregateOutputType> | number
+        }
+      }
+    }
+    SidequestMissionOverride: {
+      payload: Prisma.$SidequestMissionOverridePayload<ExtArgs>
+      fields: Prisma.SidequestMissionOverrideFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SidequestMissionOverrideFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SidequestMissionOverrideFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>
+        }
+        findFirst: {
+          args: Prisma.SidequestMissionOverrideFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SidequestMissionOverrideFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>
+        }
+        findMany: {
+          args: Prisma.SidequestMissionOverrideFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>[]
+        }
+        create: {
+          args: Prisma.SidequestMissionOverrideCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>
+        }
+        createMany: {
+          args: Prisma.SidequestMissionOverrideCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SidequestMissionOverrideCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>[]
+        }
+        delete: {
+          args: Prisma.SidequestMissionOverrideDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>
+        }
+        update: {
+          args: Prisma.SidequestMissionOverrideUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>
+        }
+        deleteMany: {
+          args: Prisma.SidequestMissionOverrideDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SidequestMissionOverrideUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SidequestMissionOverrideUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>[]
+        }
+        upsert: {
+          args: Prisma.SidequestMissionOverrideUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestMissionOverridePayload>
+        }
+        aggregate: {
+          args: Prisma.SidequestMissionOverrideAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSidequestMissionOverride>
+        }
+        groupBy: {
+          args: Prisma.SidequestMissionOverrideGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestMissionOverrideGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SidequestMissionOverrideCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestMissionOverrideCountAggregateOutputType> | number
+        }
+      }
+    }
+    SidequestAward: {
+      payload: Prisma.$SidequestAwardPayload<ExtArgs>
+      fields: Prisma.SidequestAwardFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SidequestAwardFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SidequestAwardFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>
+        }
+        findFirst: {
+          args: Prisma.SidequestAwardFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SidequestAwardFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>
+        }
+        findMany: {
+          args: Prisma.SidequestAwardFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>[]
+        }
+        create: {
+          args: Prisma.SidequestAwardCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>
+        }
+        createMany: {
+          args: Prisma.SidequestAwardCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SidequestAwardCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>[]
+        }
+        delete: {
+          args: Prisma.SidequestAwardDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>
+        }
+        update: {
+          args: Prisma.SidequestAwardUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>
+        }
+        deleteMany: {
+          args: Prisma.SidequestAwardDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SidequestAwardUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SidequestAwardUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>[]
+        }
+        upsert: {
+          args: Prisma.SidequestAwardUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestAwardPayload>
+        }
+        aggregate: {
+          args: Prisma.SidequestAwardAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSidequestAward>
+        }
+        groupBy: {
+          args: Prisma.SidequestAwardGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestAwardGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SidequestAwardCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestAwardCountAggregateOutputType> | number
+        }
+      }
+    }
+    SidequestRoleGrant: {
+      payload: Prisma.$SidequestRoleGrantPayload<ExtArgs>
+      fields: Prisma.SidequestRoleGrantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SidequestRoleGrantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SidequestRoleGrantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>
+        }
+        findFirst: {
+          args: Prisma.SidequestRoleGrantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SidequestRoleGrantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>
+        }
+        findMany: {
+          args: Prisma.SidequestRoleGrantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>[]
+        }
+        create: {
+          args: Prisma.SidequestRoleGrantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>
+        }
+        createMany: {
+          args: Prisma.SidequestRoleGrantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SidequestRoleGrantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>[]
+        }
+        delete: {
+          args: Prisma.SidequestRoleGrantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>
+        }
+        update: {
+          args: Prisma.SidequestRoleGrantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>
+        }
+        deleteMany: {
+          args: Prisma.SidequestRoleGrantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SidequestRoleGrantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SidequestRoleGrantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>[]
+        }
+        upsert: {
+          args: Prisma.SidequestRoleGrantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestRoleGrantPayload>
+        }
+        aggregate: {
+          args: Prisma.SidequestRoleGrantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSidequestRoleGrant>
+        }
+        groupBy: {
+          args: Prisma.SidequestRoleGrantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestRoleGrantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SidequestRoleGrantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestRoleGrantCountAggregateOutputType> | number
+        }
+      }
+    }
+    SidequestProgress: {
+      payload: Prisma.$SidequestProgressPayload<ExtArgs>
+      fields: Prisma.SidequestProgressFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.SidequestProgressFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.SidequestProgressFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>
+        }
+        findFirst: {
+          args: Prisma.SidequestProgressFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.SidequestProgressFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>
+        }
+        findMany: {
+          args: Prisma.SidequestProgressFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>[]
+        }
+        create: {
+          args: Prisma.SidequestProgressCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>
+        }
+        createMany: {
+          args: Prisma.SidequestProgressCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.SidequestProgressCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>[]
+        }
+        delete: {
+          args: Prisma.SidequestProgressDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>
+        }
+        update: {
+          args: Prisma.SidequestProgressUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>
+        }
+        deleteMany: {
+          args: Prisma.SidequestProgressDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.SidequestProgressUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.SidequestProgressUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>[]
+        }
+        upsert: {
+          args: Prisma.SidequestProgressUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$SidequestProgressPayload>
+        }
+        aggregate: {
+          args: Prisma.SidequestProgressAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateSidequestProgress>
+        }
+        groupBy: {
+          args: Prisma.SidequestProgressGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestProgressGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.SidequestProgressCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.SidequestProgressCountAggregateOutputType> | number
         }
       }
     }
@@ -1802,6 +2627,11 @@ export const TempVoiceChannelScalarFieldEnum = {
   privacy: 'privacy',
   panelMessageId: 'panelMessageId',
   gameArtworkUrl: 'gameArtworkUrl',
+  pairTopic: 'pairTopic',
+  pairTechnology: 'pairTechnology',
+  pairGoal: 'pairGoal',
+  pairUrl: 'pairUrl',
+  pairStartedAt: 'pairStartedAt',
   templateType: 'templateType',
   createdAt: 'createdAt',
   lastActiveAt: 'lastActiveAt'
@@ -1829,6 +2659,135 @@ export const TempVoiceAccessScalarFieldEnum = {
 } as const
 
 export type TempVoiceAccessScalarFieldEnum = (typeof TempVoiceAccessScalarFieldEnum)[keyof typeof TempVoiceAccessScalarFieldEnum]
+
+
+export const CodegolfGameScalarFieldEnum = {
+  guildId: 'guildId',
+  channelId: 'channelId',
+  winnerRoleId: 'winnerRoleId',
+  winnerUserId: 'winnerUserId',
+  awardedRoleId: 'awardedRoleId',
+  awardedUserId: 'awardedUserId'
+} as const
+
+export type CodegolfGameScalarFieldEnum = (typeof CodegolfGameScalarFieldEnum)[keyof typeof CodegolfGameScalarFieldEnum]
+
+
+export const CodegolfRoundScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  period: 'period',
+  cursor: 'cursor',
+  challenge: 'challenge',
+  votingAt: 'votingAt',
+  closesAt: 'closesAt',
+  messageId: 'messageId',
+  messageChannelId: 'messageChannelId',
+  messagePhase: 'messagePhase'
+} as const
+
+export type CodegolfRoundScalarFieldEnum = (typeof CodegolfRoundScalarFieldEnum)[keyof typeof CodegolfRoundScalarFieldEnum]
+
+
+export const CodegolfSubmissionScalarFieldEnum = {
+  id: 'id',
+  roundId: 'roundId',
+  userId: 'userId',
+  language: 'language',
+  source: 'source',
+  bytes: 'bytes'
+} as const
+
+export type CodegolfSubmissionScalarFieldEnum = (typeof CodegolfSubmissionScalarFieldEnum)[keyof typeof CodegolfSubmissionScalarFieldEnum]
+
+
+export const CodegolfVoteScalarFieldEnum = {
+  roundId: 'roundId',
+  userId: 'userId',
+  submissionId: 'submissionId'
+} as const
+
+export type CodegolfVoteScalarFieldEnum = (typeof CodegolfVoteScalarFieldEnum)[keyof typeof CodegolfVoteScalarFieldEnum]
+
+
+export const DevChallengeAnswerScalarFieldEnum = {
+  roundId: 'roundId',
+  userId: 'userId',
+  stage: 'stage',
+  points: 'points',
+  createdAt: 'createdAt'
+} as const
+
+export type DevChallengeAnswerScalarFieldEnum = (typeof DevChallengeAnswerScalarFieldEnum)[keyof typeof DevChallengeAnswerScalarFieldEnum]
+
+
+export const SidequestSettingsScalarFieldEnum = {
+  guildId: 'guildId',
+  channelId: 'channelId',
+  monthlyRoleId: 'monthlyRoleId',
+  annualFirstRoleId: 'annualFirstRoleId',
+  annualSecondRoleId: 'annualSecondRoleId',
+  annualThirdRoleId: 'annualThirdRoleId'
+} as const
+
+export type SidequestSettingsScalarFieldEnum = (typeof SidequestSettingsScalarFieldEnum)[keyof typeof SidequestSettingsScalarFieldEnum]
+
+
+export const SidequestBoardScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  week: 'week',
+  closesAt: 'closesAt',
+  missions: 'missions',
+  messageId: 'messageId',
+  messageChannel: 'messageChannel',
+  revision: 'revision',
+  publishedRevision: 'publishedRevision'
+} as const
+
+export type SidequestBoardScalarFieldEnum = (typeof SidequestBoardScalarFieldEnum)[keyof typeof SidequestBoardScalarFieldEnum]
+
+
+export const SidequestMissionOverrideScalarFieldEnum = {
+  guildId: 'guildId',
+  week: 'week',
+  slot: 'slot',
+  mission: 'mission'
+} as const
+
+export type SidequestMissionOverrideScalarFieldEnum = (typeof SidequestMissionOverrideScalarFieldEnum)[keyof typeof SidequestMissionOverrideScalarFieldEnum]
+
+
+export const SidequestAwardScalarFieldEnum = {
+  guildId: 'guildId',
+  period: 'period',
+  winners: 'winners'
+} as const
+
+export type SidequestAwardScalarFieldEnum = (typeof SidequestAwardScalarFieldEnum)[keyof typeof SidequestAwardScalarFieldEnum]
+
+
+export const SidequestRoleGrantScalarFieldEnum = {
+  guildId: 'guildId',
+  place: 'place',
+  roleId: 'roleId',
+  userId: 'userId'
+} as const
+
+export type SidequestRoleGrantScalarFieldEnum = (typeof SidequestRoleGrantScalarFieldEnum)[keyof typeof SidequestRoleGrantScalarFieldEnum]
+
+
+export const SidequestProgressScalarFieldEnum = {
+  boardId: 'boardId',
+  userId: 'userId',
+  slot: 'slot',
+  acceptedAt: 'acceptedAt',
+  completedAt: 'completedAt',
+  points: 'points',
+  tally: 'tally'
+} as const
+
+export type SidequestProgressScalarFieldEnum = (typeof SidequestProgressScalarFieldEnum)[keyof typeof SidequestProgressScalarFieldEnum]
 
 
 export const FestivityScalarFieldEnum = {
@@ -1957,6 +2916,21 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
+
+
 export const QueryMode = {
   default: 'default',
   insensitive: 'insensitive'
@@ -1971,6 +2945,15 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
 
@@ -2039,6 +3022,20 @@ export type EnumTempVoiceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$Pr
  * Reference to a field of type 'TempVoiceType[]'
  */
 export type ListEnumTempVoiceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TempVoiceType[]'>
+
+
+
+/**
+ * Reference to a field of type 'Json'
+ */
+export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+
+
+
+/**
+ * Reference to a field of type 'QueryMode'
+ */
+export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
     
 
 
@@ -2159,6 +3156,17 @@ export type GlobalOmitConfig = {
   tempVoiceChannel?: Prisma.TempVoiceChannelOmit
   tempVoiceProfile?: Prisma.TempVoiceProfileOmit
   tempVoiceAccess?: Prisma.TempVoiceAccessOmit
+  codegolfGame?: Prisma.CodegolfGameOmit
+  codegolfRound?: Prisma.CodegolfRoundOmit
+  codegolfSubmission?: Prisma.CodegolfSubmissionOmit
+  codegolfVote?: Prisma.CodegolfVoteOmit
+  devChallengeAnswer?: Prisma.DevChallengeAnswerOmit
+  sidequestSettings?: Prisma.SidequestSettingsOmit
+  sidequestBoard?: Prisma.SidequestBoardOmit
+  sidequestMissionOverride?: Prisma.SidequestMissionOverrideOmit
+  sidequestAward?: Prisma.SidequestAwardOmit
+  sidequestRoleGrant?: Prisma.SidequestRoleGrantOmit
+  sidequestProgress?: Prisma.SidequestProgressOmit
   festivity?: Prisma.FestivityOmit
   festivitySettings?: Prisma.FestivitySettingsOmit
   cinemaSettings?: Prisma.CinemaSettingsOmit

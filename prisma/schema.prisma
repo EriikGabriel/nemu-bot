@@ -94,6 +94,11 @@ model TempVoiceChannel {
   privacy      String @default("OPEN")
   panelMessageId String?
   gameArtworkUrl String?
+  pairTopic      String?
+  pairTechnology String?
+  pairGoal       String?
+  pairUrl        String?
+  pairStartedAt  DateTime?
   access       TempVoiceAccess[]
   templateType TempVoiceType
   createdAt    DateTime        @default(now())
@@ -125,6 +130,131 @@ model TempVoiceAccess {
   kind String
   channel TempVoiceChannel @relation(fields: [channelId], references: [channelId], onDelete: Cascade)
   @@id([channelId, userId])
+}
+
+model CodegolfGame {
+  guildId   String         @id
+  channelId String
+  winnerRoleId  String?
+  winnerUserId  String?
+  awardedRoleId String?
+  awardedUserId String?
+  round     CodegolfRound?
+}
+
+model CodegolfRound {
+  id               String               @id @default(uuid())
+  guildId          String               @unique
+  period           String               @map("month")
+  cursor           Int
+  challenge        Json
+  votingAt         DateTime
+  closesAt         DateTime
+  messageId        String?
+  messageChannelId String?
+  messagePhase     String?
+  game             CodegolfGame         @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  submissions      CodegolfSubmission[]
+  votes            CodegolfVote[]
+  answers          DevChallengeAnswer[]
+}
+
+model CodegolfSubmission {
+  id       String        @id @default(uuid())
+  roundId  String
+  userId   String
+  language String
+  source   String
+  bytes    Int
+  round    CodegolfRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@unique([roundId, userId])
+}
+
+model CodegolfVote {
+  roundId      String
+  userId       String
+  submissionId String
+  round        CodegolfRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@id([roundId, userId])
+}
+
+model DevChallengeAnswer {
+  roundId String
+  userId  String
+  stage   Int
+  points  Int
+  createdAt DateTime @default(now())
+  round   CodegolfRound @relation(fields: [roundId], references: [id], onDelete: Cascade)
+
+  @@id([roundId, userId, stage])
+}
+
+model SidequestSettings {
+  guildId   String           @id
+  channelId String
+  monthlyRoleId String?
+  annualFirstRoleId String?
+  annualSecondRoleId String?
+  annualThirdRoleId String?
+  boards    SidequestBoard[]
+}
+
+model SidequestBoard {
+  id             String              @id @default(uuid())
+  guildId        String
+  week           String
+  closesAt       DateTime
+  missions       Json
+  messageId      String?
+  messageChannel String?
+  revision       Int                 @default(0)
+  publishedRevision Int              @default(0)
+  settings       SidequestSettings   @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+  progress       SidequestProgress[]
+
+  @@unique([guildId, week])
+}
+
+model SidequestMissionOverride {
+  guildId String
+  week    String
+  slot    Int
+  mission Json?
+
+  @@id([guildId, week, slot])
+}
+
+model SidequestAward {
+  guildId String
+  period  String
+  winners String[]
+
+  @@id([guildId, period])
+}
+
+model SidequestRoleGrant {
+  guildId String
+  place   String
+  roleId  String
+  userId  String
+
+  @@id([guildId, place])
+}
+
+model SidequestProgress {
+  boardId     String
+  userId      String
+  slot        Int
+  acceptedAt  DateTime       @default(now())
+  completedAt DateTime?
+  points      Int            @default(0)
+  tally       Json
+  board       SidequestBoard @relation(fields: [boardId], references: [id], onDelete: Cascade)
+
+  @@id([boardId, userId, slot])
+  @@index([completedAt])
 }
 
 model Festivity {

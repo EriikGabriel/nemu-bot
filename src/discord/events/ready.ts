@@ -1,6 +1,9 @@
 import { startBirthdayAnnounceJob } from "@features/birthday/birthdayAnnounce.js";
 import { startCinemaJob } from "@features/cinema/cinema.js";
+import { startCodegolfJob } from "@features/dev/codegolf.js";
 import { startFestivityJob } from "@features/festivity/festivity.js";
+import { startSidequestJob } from "@features/sidequest/sidequest.js";
+import { startSidequestTracking } from "@features/sidequest/sidequestPresence.js";
 import { reconcile } from "@features/tempvoice/tempvoice.js";
 import { type Client, Events } from "discord.js";
 import { createEvent } from "#base";
@@ -13,6 +16,9 @@ export default createEvent({
 
 	async run(client: Client<true>) {
 		startBirthdayAnnounceJob(client);
+		startCodegolfJob(client);
+		startSidequestJob(client);
+		startSidequestTracking(client);
 		await startCinemaJob(client);
 		await startFestivityJob(client);
 		await reconcile(client);

@@ -100,7 +100,7 @@ export async function handleVoiceStateUpdate(
 			async () => {
 				if (member.voice.channelId !== joinedChannel.id) return;
 				const existing = await prisma.tempVoiceChannel.findFirst({
-					where: { systemId: entry.systemId, ownerId: member.id },
+					where: { systemId: entry.systemId, ownerId: member.id, pairTopic: null },
 				});
 
 				if (existing) {

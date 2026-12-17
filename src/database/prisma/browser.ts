@@ -63,6 +63,61 @@ export type TempVoiceProfile = Prisma.TempVoiceProfileModel
  */
 export type TempVoiceAccess = Prisma.TempVoiceAccessModel
 /**
+ * Model CodegolfGame
+ *
+ */
+export type CodegolfGame = Prisma.CodegolfGameModel
+/**
+ * Model CodegolfRound
+ *
+ */
+export type CodegolfRound = Prisma.CodegolfRoundModel
+/**
+ * Model CodegolfSubmission
+ *
+ */
+export type CodegolfSubmission = Prisma.CodegolfSubmissionModel
+/**
+ * Model CodegolfVote
+ *
+ */
+export type CodegolfVote = Prisma.CodegolfVoteModel
+/**
+ * Model DevChallengeAnswer
+ *
+ */
+export type DevChallengeAnswer = Prisma.DevChallengeAnswerModel
+/**
+ * Model SidequestSettings
+ *
+ */
+export type SidequestSettings = Prisma.SidequestSettingsModel
+/**
+ * Model SidequestBoard
+ *
+ */
+export type SidequestBoard = Prisma.SidequestBoardModel
+/**
+ * Model SidequestMissionOverride
+ *
+ */
+export type SidequestMissionOverride = Prisma.SidequestMissionOverrideModel
+/**
+ * Model SidequestAward
+ *
+ */
+export type SidequestAward = Prisma.SidequestAwardModel
+/**
+ * Model SidequestRoleGrant
+ *
+ */
+export type SidequestRoleGrant = Prisma.SidequestRoleGrantModel
+/**
+ * Model SidequestProgress
+ *
+ */
+export type SidequestProgress = Prisma.SidequestProgressModel
+/**
  * Model Festivity
  * 
  */
