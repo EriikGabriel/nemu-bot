@@ -1,4 +1,5 @@
 import { canManage } from "../../../services/commandAccess.js"
+import { isValidVoiceBitrate, minVoiceBitrate } from "../../../services/tempvoice.js"
 import { brBuilder } from "../../../../lib/text.js"
 import { createResponder } from "#base"
 import { parseOptionalNumber } from "#commands/tempvoice/template/helpers.js"
@@ -23,6 +24,14 @@ createResponder({
       }
     }
     const fields = interaction.fields
+    const inheritSetting = fields.fields.has("inherit_voice_settings")
+      ? fields.getTextInputValue("inherit_voice_settings").trim().normalize("NFD").replace(/\p{Diacritic}/gu, "").toUpperCase()
+      : undefined
+    if (inheritSetting !== undefined && inheritSetting !== "SIM" && inheritSetting !== "NAO") {
+      await interaction.reply({ content: "Informe SIM ou NÃO para herdar as configurações do canal de entrada.", flags: ["Ephemeral"] })
+      return
+    }
+    const inheritVoiceSettings = inheritSetting === undefined ? undefined : inheritSetting === "SIM"
 
     const privacy = fields.getTextInputValue("privacy").trim().toUpperCase()
     if (!["OPEN", "CLOSED", "HIDDEN"].includes(privacy)) {
@@ -64,13 +73,13 @@ createResponder({
       return
     }
 
-    if (bitrate !== undefined && (!Number.isInteger(bitrate) || bitrate < 8000 || bitrate > interaction.guild.maximumBitrate)) {
+    if (bitrate !== undefined && !isValidVoiceBitrate(bitrate, interaction.guild.maximumBitrate)) {
       const container = createContainer(
         "#e74c3c",
         createSection({
           content: brBuilder(
             "## ❌ Erro de Validação",
-            `O bitrate deve estar entre 8000 e ${interaction.guild.maximumBitrate} bits/s.`,
+            `O bitrate deve estar entre ${minVoiceBitrate} e ${interaction.guild.maximumBitrate} bits/s.`,
             "",
             "Tente novamente com um valor válido."
           ),
@@ -96,8 +105,9 @@ createResponder({
         update: {
           nameTemplate,
           privacy,
-          userLimit,
-          bitrate,
+          userLimit: userLimit ?? null,
+          bitrate: bitrate ?? null,
+          inheritVoiceSettings,
         },
         create: {
           systemId,
@@ -106,6 +116,7 @@ createResponder({
           privacy,
           userLimit,
           bitrate,
+          inheritVoiceSettings,
         },
         include: {
           system: true,
@@ -117,7 +128,8 @@ createResponder({
         template.system.name,
         nameTemplate,
         userLimit ?? null,
-        bitrate ?? null
+        bitrate ?? null,
+        template.inheritVoiceSettings,
       )
 
       await interaction.reply({

@@ -8,8 +8,8 @@ export function createNameTemplateInput(value?: string, isGames = false) {
   return createLabel(
     "Template do nome",
     isGames
-      ? "Opcional: Deixe vazio para usar o jogo atual. Use {user} para o nome."
-      : "Use {user} para o nome do usuário. Ex: 'Canal de {user}'",
+      ? "Deixe vazio para usar o jogo atual. Use {user}, {game} ou {number}."
+      : "Use {user} para o nome ou {number} para numerar a sala.",
     createTextInput({
       customId: "name_template",
       style: TextInputStyle.Short,
@@ -66,5 +66,11 @@ export function parseOptionalNumber(value: string): number | undefined {
 export function createPrivacyInput(value: string) {
   return createLabel("Privacidade (OPEN, CLOSED ou HIDDEN)", "Aberta, fechada ou oculta", createTextInput({
     customId: "privacy", style: TextInputStyle.Short, required: true, value,
+  }))
+}
+
+export function createInheritVoiceSettingsInput(enabled: boolean) {
+  return createLabel("Herdar áudio e limite (SIM ou NÃO)", "Campos vazios herdam do canal de entrada.", createTextInput({
+    customId: "inherit_voice_settings", style: TextInputStyle.Short, required: true, value: enabled ? "SIM" : "NÃO",
   }))
 }

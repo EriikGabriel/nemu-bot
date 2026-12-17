@@ -1,6 +1,7 @@
 import { canManage } from "../../../services/commandAccess.js"
 import {
   createBitrateInput,
+  createInheritVoiceSettingsInput,
   createPrivacyInput,
   createNameTemplateInput,
   createUserLimitInput,
@@ -77,7 +78,8 @@ group.subcommand({
           templateType === "GAMES"
         ),
         createUserLimitInput(existingTemplate?.userLimit?.toString()),
-        createBitrateInput(existingTemplate?.bitrate?.toString())
+        createBitrateInput(existingTemplate?.bitrate?.toString()),
+        createInheritVoiceSettingsInput(existingTemplate?.inheritVoiceSettings ?? false)
       ),
     })
 

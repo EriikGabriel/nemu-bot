@@ -50,6 +50,11 @@ export type Birthday = Prisma.BirthdayModel
  */
 export type GuildConfig = Prisma.GuildConfigModel
 /**
+ * Model BirthdayRoleGrant
+ *
+ */
+export type BirthdayRoleGrant = Prisma.BirthdayRoleGrantModel
+/**
  * Model TempVoiceSystem
  * 
  */
@@ -69,6 +74,11 @@ export type TempVoiceTemplate = Prisma.TempVoiceTemplateModel
  * 
  */
 export type TempVoiceChannel = Prisma.TempVoiceChannelModel
+/**
+ * Model TempVoiceProfile
+ *
+ */
+export type TempVoiceProfile = Prisma.TempVoiceProfileModel
 /**
  * Model TempVoiceAccess
  * 

@@ -34,7 +34,7 @@ Os comandos aparecem no Discord depois que o bot é iniciado e registrado no ser
 | Comando ou ação | Quem pode usar |
 | --- | --- |
 | `/birthday set` e `/birthday remove` | Qualquer membro para seu próprio cadastro. Administração e moderação também podem alterar o cadastro de outra pessoa. |
-| `/birthday list`, `channel` e `test` | Administração e moderação. A lista é privada. |
+| `/birthday panel`, `list`, `channel`, `icon` e `test` | Administração e moderação. A lista e o painel são privados. |
 | `/cinema suggest` e `suggestions` | Membros enviam e acompanham suas indicações. A organização do cinema pode revisar a fila. |
 | Votar no cartaz | Membros com acesso ao canal da votação. |
 | `/cinema setup` e todos os subcomandos de `/tempvoice` | Administração e moderação. |
@@ -46,12 +46,28 @@ Os comandos aparecem no Discord depois que o bot é iniciado e registrado no ser
 
 | Comando             | O que faz                                                                                                                                                                  | Exemplo                                      |
 | ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+| `/birthday panel`   | Configura canal, mensagem e cargo temporário. Inclui prévia privada e restauração da mensagem padrão. | `/birthday panel` |
 | `/birthday set`     | Registra ou atualiza seu aniversário. `day` e `month` são obrigatórios; `year` e `user` são opcionais. Se `user` não for informado, registra para quem executou o comando. | `/birthday set day:14 month:3 year:1998`     |
 | `/birthday list`    | Lista os aniversários registrados. Pode filtrar por mês (1 a 12).                                                                                                          | `/birthday list month:3` ou `/birthday list` |
 | `/birthday remove`  | Remove o aniversário de um usuário; por padrão, remove o seu.                                                                                                              | `/birthday remove user:@Pessoa`              |
 | `/birthday channel` | Define o canal de texto onde serão publicados os avisos de aniversário.                                                                                                    | `/birthday channel channel:#aniversarios`    |
+| `/birthday icon` | Define a imagem compartilhada pelos aniversários do servidor. | `/birthday icon image_url:<link do CDN do Discord>` |
 
 Para configurar avisos, defina o canal com `/birthday channel`. O agendamento inicia após o login do bot e envia os anúncios às **00:00 no fuso `America/Sao_Paulo`**, usando o canal configurado de cada servidor. Não é necessário definir `BIRTHDAY_CHANNEL_ID`. O bot precisa estar conectado nesse horário; anúncios perdidos enquanto estiver desligado não são recuperados automaticamente.
+
+No menu **Anúncios** de `/birthday panel`, escolha **Editar mensagem**. Use `{user}` para mencionar o aniversariante, `{name}` para o nome no servidor, `{server}` para o servidor e `{date}` para a data em DD/MM. Exemplo: `🎂 Feliz aniversário, {user}! A galera do {server} te deseja um dia especial.` A prévia é privada e o anúncio personalizado é publicado para cada aniversariante.
+
+Se a Nemu tiver aniversário cadastrado, ela publica um anúncio separado em primeira pessoa, mesmo quando outros membros fazem aniversário no mesmo dia. Só administradores do servidor podem personalizar esse texto em **Aniversário da Nemu**, no `/birthday panel`. O menu também oferece prévia privada e restauração da mensagem padrão.
+
+Sugestões para a mensagem da Nemu:
+
+- `🎂 Hoje é meu aniversário! Já coloquei meu chapéu de festa. Obrigada por fazerem parte da minha história no {server}! 🥳`
+- `🎮 Subi de nível! Meu aniversário é hoje, {date}. Quem traz o bolo e quem abre a call?`
+- `🧁 Bug ou feature? Hoje eu faço aniversário e estou aceitando petiscos, figurinhas e parabéns!`
+
+Em **Cargo temporário**, escolha um cargo decorativo abaixo dos cargos mais altos do Nemu e de quem configura. O bot precisa de **Gerenciar cargos**. O cargo dura até a meia-noite de São Paulo, e o Nemu recupera atribuições e remoções pendentes ao iniciar. Cargos que a pessoa já tinha são preservados.
+
+Para usar um ícone de aniversário, salve a imagem com `/birthday icon image_url:<link>`. Cadastre também a data da Nemu com `/birthday set day:<dia> month:<mês> user:@Nemu`. A mesma imagem vale para a Nemu e para aniversários de membros do servidor. Ela tem prioridade sobre o ícone do calendário e das prévias das 00:00 à próxima meia-noite, no horário de São Paulo. Depois, o bot restaura o visual previsto para a data. O nome do servidor segue o calendário e os testes, e a troca de ícone funciona mesmo sem canal de anúncios.
 
 Para testar sem esperar meia-noite:
 
@@ -138,24 +154,28 @@ Para rodar localmente, `pnpm start` carrega `.env` depois de compilar.
 
 ## Tasks and Features
 
-- [ ] Create a private voice channel per user permissions. Based on a current playing game. Temporary and secure;
-- [ ] Register events and automatic change icons in festive dates;
-- [ ] Register and wish birthdays members;
+- [x] Create a private voice channel per user permissions. Based on a current playing game. Temporary and secure;
+- [x] Register events and automatic change icons in festive dates;
+- [x] Register and wish birthdays members;
 - [ ] Programmer features;
 - [ ] Music bot features;
 - [ ] Dar petisco pra Nemu
-- [ ] Mudar icone do servidor qnd for aniversário de alguém/da propria nemu
-- [ ] A nemu convida para o aniversário dela
+- [x] Mudar ícone do servidor no aniversário de alguém ou da Nemu
+- [x] A nemu convida para o aniversário dela (🎂 Hoje é meu aniversário! Já coloquei meu chapéu de festa. Obrigada por fazerem parte da minha história no {server}! 🥳)
 
 ## Controle das salas temporárias
 
-A administração usa `/tempvoice system`, `/tempvoice template` e `/tempvoice join` e exige acesso de administração ou moderação. O dono de uma sala usa o painel na conversa do canal de voz ou `/room panel` (resposta privada). Os botões só aceitam alterações do dono atual ou de moderadores com Gerenciar canais, inclusive após abrir formulários.
+A administração usa `/tempvoice system`, `/tempvoice template` e `/tempvoice join` e exige acesso de administração ou moderação. Ao criar uma sala, o Nemu publica um cartão com os menus **Configurações** e **Acesso e membros** no próprio chat da sala. O botão **Ver resumo privado** e o comando `/room panel` mostram o resumo em uma resposta efêmera. Só o dono atual ou moderadores com **Gerenciar canais** podem alterar a sala, inclusive ao enviar formulários já abertos.
 
 Novos templates GAMES começam abertos; QUARTINHOS começam fechados. No formulário `/tempvoice template set`, use `OPEN` (todos veem e entram), `CLOSED` (todos veem, dono e convidados entram) ou `HIDDEN` (só dono, convidados e moderação veem e entram). Templates e salas existentes são migrados como abertos. O bot aplica permissões explícitas de canal; permissões da categoria não são copiadas integralmente. Administradores e moderadores mantêm acesso.
+
+Só o dono atual vê o resumo com privacidade, limite, bitrate, convidados e bloqueados no painel privado.
 
 | Controle               | Funcionamento                                                                                 |
 | ---------------------- | --------------------------------------------------------------------------------------------- |
 | Configurar             | Nome de até 100 caracteres e limite inteiro 0–99 (0 = sem limite).                            |
+| Ajustar bitrate        | Valor inteiro em bits/s entre 8000 e o máximo do servidor, aplicado à sala atual.             |
+| Alterar status         | Define um texto público de até 500 caracteres no canal de voz. Campo vazio limpa o status.   |
 | Privacidade            | Muda entre aberta, fechada e oculta sem expulsar participantes atuais.                        |
 | Convidar               | Autoriza um membro e entrega o link do canal privadamente para compartilhar; não envia DM.    |
 | Revogar convite        | Remove autorização; em sala restrita, desconecta o convidado presente.                        |
@@ -163,11 +183,17 @@ Novos templates GAMES começam abertos; QUARTINHOS começam fechados. No formul�
 | Remover da sala        | Desconecta sem bloquear; a pessoa pode voltar se tiver acesso.                                |
 | Transferir dono        | Escolhe uma pessoa presente. Controles abertos antes da transferência precisam ser reabertos. |
 
+No menu **Configurações**, o dono pode usar **Salvar perfil** para guardar nome, limite, bitrate e privacidade em um perfil pessoal por servidor. **Aplicar perfil** carrega essas preferências na sala atual. O bitrate é limitado ao máximo atual do servidor, e as listas de acesso da sala são preservadas.
+
+No template, use `{number}` para numerar as salas em sequência por sistema. Ative **Herdar áudio e limite** para copiar bitrate e limite do canal de entrada quando esses campos estiverem vazios no template. As permissões da sala continuam seguindo o modo de privacidade configurado.
+
 Quando o dono sai, o humano que está há mais tempo na sala assume. Após reinício, sem histórico de entrada, o menor ID desempata. Se só restarem bots, o dono registrado permanece. Quando a sala esvazia, a exclusão respeita o atraso do sistema e é cancelada se alguém voltar. Reinícios reconciliam registros, salas vazias e donos ausentes. Configurações e convidados duram só até a exclusão da sala.
 
-Para detectar `{game}`, habilite o intent de presenças no bot e no Developer Portal; sem presença disponível, o nome usa “Jogando”. O nome não muda automaticamente depois da criação. Não use a mesma sala para dados confidenciais: administradores da plataforma mantêm acesso.
+Para detectar `{game}`, habilite o intent de presenças no bot e no Developer Portal. Em salas GAMES, o cartão usa a imagem do jogo detectado na criação quando a presença fornece uma miniatura. Sem imagem, aparece o avatar do Nemu. Sem presença, `{game}` usa “Jogando”. O nome e a imagem do jogo ficam definidos na criação. Não use a mesma sala para dados confidenciais: administradores da plataforma mantêm acesso.
 
-O bot precisa de **Ver canais**, **Conectar**, **Mover membros**, **Gerenciar canais**, **Gerenciar cargos/permissões**, **Enviar mensagens** e **Ler histórico de mensagens** na categoria/salas. Não é necessário conceder Administrador. O Discord limita a 100 permission overwrites por sala, incluindo cargos e convidados/bloqueados.
+Templates GAMES com 🎮 no nome usam um emoji temático para jogos mapeados, como ⛏️ para Minecraft, 🚌 para Fortnite e ⚽ para Rocket League. Os demais jogos mantêm o 🎮.
+
+O bot precisa de **Ver canais**, **Conectar**, **Mover membros**, **Gerenciar canais**, **Gerenciar cargos/permissões**, **Enviar mensagens** e **Ler histórico de mensagens** na categoria/salas. Para o recurso de status, conceda também **Definir status do canal de voz**. O Discord limita a 100 permission overwrites por sala, incluindo cargos e convidados/bloqueados.
 
 Testes automatizados: `pnpm test:tempvoice` (inclui build). Valide tipos com `pnpm check`.
 
@@ -176,21 +202,24 @@ Antes do deploy desta versão: `pnpm install --frozen-lockfile`, `pnpm exec pris
 ### Validação manual no Discord
 
 1. Com dois membros e um moderador, crie um sistema e templates GAMES/QUARTINHOS; associe canais de entrada distintos.
-2. Entre no canal GAMES: deve criar uma sala aberta e mover o dono. Abra `/room panel`, mude nome e limite.
+2. Entre no canal GAMES e confira se o cartão aparece uma vez no chat da sala após o dono ser movido. Mude o nome, o limite e o bitrate pelo menu. Com outra conta, confirme que o cartão é visível e que o resumo da sala aparece apenas para o dono.
 3. Feche e depois oculte a sala: o segundo membro perde acesso; um convite entrega link privado e libera o acesso. Bloqueie, desbloqueie e revogue para conferir as restrições.
 4. Remova um participante sem bloquear e confira que pode voltar numa sala aberta. Transfira o dono e tente enviar um formulário antigo: deve ser rejeitado.
 5. Saia como dono com outra pessoa presente: ela assume. Esvazie e reentre antes do atraso: não deve excluir. Esvazie novamente e aguarde a exclusão.
-6. Reinicie com uma sala vazia pendente de exclusão e outra ocupada sem o dono: deve limpar a primeira e transferir a segunda. Confirme que comandos de outro servidor não acessam essas configurações.
+6. Reinicie com uma sala vazia pendente de exclusão e outra ocupada sem o dono. Confira a exclusão da primeira e a transferência da segunda. O painel da sala ocupada deve permanecer único e mensagens registradas na versão anterior devem perder o conteúdo antigo. Confirme que comandos de outro servidor não acessam essas configurações.
+7. Defina e limpe o status da sala. Salve um perfil e aplique-o em outra sala do mesmo servidor. Crie duas salas com um template numerado e confira se o limite e o bitrate seguem o canal de entrada quando a herança está ativa.
 
 ## Festividades: ícone automático do servidor
 
-Todos os slash commands e opções têm nomes em inglês; descrições e respostas são em português. O bot precisa de **Gerenciar servidor** para aplicar o nome e o ícone em `/festivity`. Os controles de voz agora usam `/room panel`.
+Todos os slash commands e opções têm nomes em inglês, com descrições e respostas em português. O bot precisa de **Gerenciar servidor** para aplicar o nome e o ícone em `/festivity`.
 
 | Comando              | Funcionamento                                                                      | Exemplo                                                            |
 | -------------------- | ---------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| `/festivity default` | Salva o nome ou ícone padrão que será restaurado fora dos períodos festivos.               | `/festivity default image_url:<link>`                              |
+| `/festivity default` | Define o nome ou ícone padrão ou remove esse ícone com `remove_icon:true`. | `/festivity default remove_icon:true` |
 | `/festivity set`     | Cadastra ou atualiza pelo nome uma festividade anual, com início e fim inclusivos. | `/festivity set name:Natal start:20/12 end:26/12 image_url:<link>` |
-| `/festivity panel` | Abre o calendário privado. Selecione uma festividade para ver a prévia, aplicar um teste ou confirmar a remoção. | `/festivity panel` |
+| `/festivity panel` | Abre o calendário privado para cadastrar, editar, testar e remover festividades. | `/festivity panel` |
+
+Use **Nova festividade** no menu **Calendário** de `/festivity panel` para abrir o formulário de cadastro. Para editar ou remover uma festividade, escolha a ação no mesmo menu e selecione a festividade pelo nome. O formulário de edição traz o nome, as datas e o nome do servidor preenchidos. Deixe o link de ícone vazio para conservar a imagem atual. A remoção requer confirmação.
 
 Em `image_url`, cole o link direto da imagem, começando com `https://cdn.discordapp.com/` ou `https://media.discordapp.net/`. Para obter o link, abra a imagem no Discord e use **Copiar link**. Use PNG, JPEG ou WebP de até 10 MB, preferencialmente quadrado. O bot reduz imagens maiores que 256 KB e converte WebP em PNG automaticamente. O link precisa estar válido no cadastro. Depois, o bot usa a cópia salva no Neon. Até 30 festividades por servidor; períodos sobrepostos são rejeitados. O mesmo nome atualiza um cadastro existente. Nomes distinguem maiúsculas e minúsculas.
 
@@ -198,15 +227,15 @@ Os períodos se repetem anualmente no fuso `America/Sao_Paulo`. Um período de 2
 
 Para mudar o nome durante a festividade, inclua `server_name:Meu Servidor 🎄` em `/festivity set`. Informe o nome completo, incluindo os emojis. Sem essa opção, a festividade usa o nome padrão. O bot salva o nome atual antes da primeira troca, e você pode atualizar o padrão com `/festivity default server_name:Meu Servidor`. A prévia e o teste no painel também incluem o nome.
 
-Configure o ícone padrão antes de começar. Se não houver padrão salvo, o primeiro cadastro copia o ícone atual do servidor como PNG; se não existir ícone, será necessário usar `/festivity default`. Uma alteração manual no ícone será substituída pelo calendário na próxima verificação. O teste troca o ícone real e é visível para todos, e a prévia mostra a imagem privadamente.
+O ícone padrão é opcional. Use **Remover ícone padrão** no calendário ou `/festivity default remove_icon:true` para limpar o padrão. Sem um ícone padrão, o servidor fica sem ícone fora de festividades, aniversários e testes. Uma alteração manual no ícone será substituída pelo calendário na próxima verificação. O teste troca o ícone real e é visível para todos, e a prévia mostra a imagem privadamente.
 
-Para testar: salve o padrão, cadastre Natal, abra `/festivity panel`, selecione Natal e confira a prévia. Clique em **Aplicar teste por 2 min**, ou em **Escolher duração** para informar de 1 a 30 minutos. Em até um minuto após expirar o prazo, deve voltar à festividade de hoje ou ao ícone padrão. Reiniciar durante o teste deve respeitar o prazo salvo. Execute `pnpm test:festivity` para validar regras de data, sobreposição, fuso e restauração sem modificar ícones reais.
+Para testar, cadastre Natal em `/festivity panel`. Selecione a festividade e confira a prévia. No menu **Ações da prévia**, escolha **Aplicar teste por 2 min** ou **Escolher duração** para informar de 1 a 30 minutos. Em até um minuto após expirar o prazo, o bot retorna ao ícone previsto para aquele dia. Reiniciar durante o teste deve respeitar o prazo salvo. Execute `pnpm test:festivity` para validar regras de data, sobreposição, fuso e restauração.
 
 ## Cinema: organização privada, indicações e votação pública
 
 O canal do cinema mostra a votação, o resultado e o filme em cartaz. Busca, seleção, prévias, revisão de indicações e confirmações são **mensagens privadas do Discord (ephemeral)**. A seleção só aparece para o público depois da confirmação de publicação.
 
-Comece com `/cinema setup channel:#cinema voice:Sala-de-cinema` e abra `/cinema panel`. O painel reúne busca, seleção, fila de indicações, preparação de votação, desempate e sincronização. O bot e a organização precisam das permissões indicadas abaixo; membros comuns podem indicar e votar.
+Comece com `/cinema setup channel:#cinema voice:Sala-de-cinema` e abra `/cinema panel`. O menu **Seleção e indicações** reúne busca, seleção e fila de indicações. O menu **Votação** mostra as ações disponíveis para o estado atual. O bot e a organização precisam das permissões indicadas abaixo. Membros comuns podem indicar e votar.
 
 ### Fluxo de quem organiza
 
@@ -215,6 +244,8 @@ Comece com `/cinema setup channel:#cinema voice:Sala-de-cinema` e abra `/cinema 
 3. Em **Analisar indicações**, veja cartaz, autor e comentário de cada sugestão. Aceitar coloca o filme na seleção privada; recusar registra a decisão. Nenhuma ação muda uma votação já aberta.
 4. Em **Preparar votação**, informe o prazo (por exemplo, `2h` ou `1 dia`), a data e o horário da sessão. Revise os filmes e horários e clique em **Publicar votação** para abrir no canal público.
 5. Após o prazo, o vencedor vira o cartaz fixado. Empate e ausência de votos aguardam sua escolha pelo menu **Escolher vencedor**. Encerrar ou cancelar antecipadamente pede confirmação privada.
+
+Para operar em lote, use **Adicionar filmes em lote** e informe um título ou ID do TMDB com `#` por linha. Selecione os resultados que deseja incluir. Em **Remover filmes em lote**, marque os filmes e confirme a remoção. Essas ações ajustam a seleção de futuras votações.
 
 A prévia de publicação expira em 10 minutos. Se a seleção ou os canais forem alterados nesse intervalo, é necessário preparar uma nova prévia para evitar publicar dados diferentes do que você conferiu. O prazo da votação começa ao confirmar, não ao abrir o formulário.
 

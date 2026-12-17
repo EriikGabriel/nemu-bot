@@ -22,9 +22,21 @@ model GuildConfig {
   guildId           String            @id
   birthdayChannelId String?
   birthdayRoleId    String?
+  birthdayMessage   String?
+  birthdayBotMessage String?
   createdAt         DateTime          @default(now())
   updatedAt         DateTime          @updatedAt
   tempVoiceSystems  TempVoiceSystem[]
+  birthdayRoleGrants BirthdayRoleGrant[]
+}
+
+model BirthdayRoleGrant {
+  guildId String
+  userId  String
+  roleId  String
+  guild   GuildConfig @relation(fields: [guildId], references: [guildId], onDelete: Cascade)
+
+  @@id([guildId, userId, roleId])
 }
 
 model TempVoiceSystem {
@@ -34,6 +46,7 @@ model TempVoiceSystem {
   categoryId  String
   enabled     Boolean                @default(true)
   deleteDelay Int                    @default(0)
+  roomSequence Int                   @default(0)
   createdAt   DateTime               @default(now())
   updatedAt   DateTime               @updatedAt
   channels    TempVoiceChannel[]
@@ -64,6 +77,7 @@ model TempVoiceTemplate {
   privacy      String @default("OPEN")
   userLimit    Int?
   bitrate      Int?
+  inheritVoiceSettings Boolean    @default(false)
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
   systemId     String
@@ -79,6 +93,7 @@ model TempVoiceChannel {
   ownerId      String
   privacy      String @default("OPEN")
   panelMessageId String?
+  gameArtworkUrl String?
   access       TempVoiceAccess[]
   templateType TempVoiceType
   createdAt    DateTime        @default(now())
@@ -91,6 +106,17 @@ model TempVoiceChannel {
 enum TempVoiceType {
   GAMES
   QUARTINHOS
+}
+
+model TempVoiceProfile {
+  guildId   String
+  userId    String
+  name      String
+  userLimit Int
+  bitrate   Int
+  privacy   String
+
+  @@id([guildId, userId])
 }
 
 model TempVoiceAccess {
@@ -124,6 +150,8 @@ model FestivitySettings {
   previewUntil DateTime?
   appliedKey String?
   appliedIcon String?
+  birthdayImage String?
+  birthdayKey String?
 }
 
 model CinemaSettings {

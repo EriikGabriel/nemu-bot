@@ -386,10 +386,12 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 export const ModelName = {
   Birthday: 'Birthday',
   GuildConfig: 'GuildConfig',
+  BirthdayRoleGrant: 'BirthdayRoleGrant',
   TempVoiceSystem: 'TempVoiceSystem',
   TempVoiceJoinChannel: 'TempVoiceJoinChannel',
   TempVoiceTemplate: 'TempVoiceTemplate',
   TempVoiceChannel: 'TempVoiceChannel',
+  TempVoiceProfile: 'TempVoiceProfile',
   TempVoiceAccess: 'TempVoiceAccess',
   Festivity: 'Festivity',
   FestivitySettings: 'FestivitySettings',
@@ -414,7 +416,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "birthday" | "guildConfig" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceAccess" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
+    modelProps: "birthday" | "guildConfig" | "birthdayRoleGrant" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceProfile" | "tempVoiceAccess" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -563,6 +565,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.GuildConfigCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.GuildConfigCountAggregateOutputType> | number
+        }
+      }
+    }
+    BirthdayRoleGrant: {
+      payload: Prisma.$BirthdayRoleGrantPayload<ExtArgs>
+      fields: Prisma.BirthdayRoleGrantFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.BirthdayRoleGrantFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.BirthdayRoleGrantFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>
+        }
+        findFirst: {
+          args: Prisma.BirthdayRoleGrantFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.BirthdayRoleGrantFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>
+        }
+        findMany: {
+          args: Prisma.BirthdayRoleGrantFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>[]
+        }
+        create: {
+          args: Prisma.BirthdayRoleGrantCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>
+        }
+        createMany: {
+          args: Prisma.BirthdayRoleGrantCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.BirthdayRoleGrantCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>[]
+        }
+        delete: {
+          args: Prisma.BirthdayRoleGrantDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>
+        }
+        update: {
+          args: Prisma.BirthdayRoleGrantUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>
+        }
+        deleteMany: {
+          args: Prisma.BirthdayRoleGrantDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.BirthdayRoleGrantUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.BirthdayRoleGrantUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>[]
+        }
+        upsert: {
+          args: Prisma.BirthdayRoleGrantUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$BirthdayRoleGrantPayload>
+        }
+        aggregate: {
+          args: Prisma.BirthdayRoleGrantAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateBirthdayRoleGrant>
+        }
+        groupBy: {
+          args: Prisma.BirthdayRoleGrantGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BirthdayRoleGrantGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.BirthdayRoleGrantCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.BirthdayRoleGrantCountAggregateOutputType> | number
         }
       }
     }
@@ -859,6 +935,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.TempVoiceChannelCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.TempVoiceChannelCountAggregateOutputType> | number
+        }
+      }
+    }
+    TempVoiceProfile: {
+      payload: Prisma.$TempVoiceProfilePayload<ExtArgs>
+      fields: Prisma.TempVoiceProfileFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TempVoiceProfileFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TempVoiceProfileFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>
+        }
+        findFirst: {
+          args: Prisma.TempVoiceProfileFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TempVoiceProfileFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>
+        }
+        findMany: {
+          args: Prisma.TempVoiceProfileFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>[]
+        }
+        create: {
+          args: Prisma.TempVoiceProfileCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>
+        }
+        createMany: {
+          args: Prisma.TempVoiceProfileCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TempVoiceProfileCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>[]
+        }
+        delete: {
+          args: Prisma.TempVoiceProfileDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>
+        }
+        update: {
+          args: Prisma.TempVoiceProfileUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>
+        }
+        deleteMany: {
+          args: Prisma.TempVoiceProfileDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TempVoiceProfileUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TempVoiceProfileUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>[]
+        }
+        upsert: {
+          args: Prisma.TempVoiceProfileUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TempVoiceProfilePayload>
+        }
+        aggregate: {
+          args: Prisma.TempVoiceProfileAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTempVoiceProfile>
+        }
+        groupBy: {
+          args: Prisma.TempVoiceProfileGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TempVoiceProfileGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TempVoiceProfileCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TempVoiceProfileCountAggregateOutputType> | number
         }
       }
     }
@@ -1583,11 +1733,22 @@ export const GuildConfigScalarFieldEnum = {
   guildId: 'guildId',
   birthdayChannelId: 'birthdayChannelId',
   birthdayRoleId: 'birthdayRoleId',
+  birthdayMessage: 'birthdayMessage',
+  birthdayBotMessage: 'birthdayBotMessage',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type GuildConfigScalarFieldEnum = (typeof GuildConfigScalarFieldEnum)[keyof typeof GuildConfigScalarFieldEnum]
+
+
+export const BirthdayRoleGrantScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  roleId: 'roleId'
+} as const
+
+export type BirthdayRoleGrantScalarFieldEnum = (typeof BirthdayRoleGrantScalarFieldEnum)[keyof typeof BirthdayRoleGrantScalarFieldEnum]
 
 
 export const TempVoiceSystemScalarFieldEnum = {
@@ -1597,6 +1758,7 @@ export const TempVoiceSystemScalarFieldEnum = {
   categoryId: 'categoryId',
   enabled: 'enabled',
   deleteDelay: 'deleteDelay',
+  roomSequence: 'roomSequence',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -1623,6 +1785,7 @@ export const TempVoiceTemplateScalarFieldEnum = {
   privacy: 'privacy',
   userLimit: 'userLimit',
   bitrate: 'bitrate',
+  inheritVoiceSettings: 'inheritVoiceSettings',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   systemId: 'systemId'
@@ -1638,12 +1801,25 @@ export const TempVoiceChannelScalarFieldEnum = {
   ownerId: 'ownerId',
   privacy: 'privacy',
   panelMessageId: 'panelMessageId',
+  gameArtworkUrl: 'gameArtworkUrl',
   templateType: 'templateType',
   createdAt: 'createdAt',
   lastActiveAt: 'lastActiveAt'
 } as const
 
 export type TempVoiceChannelScalarFieldEnum = (typeof TempVoiceChannelScalarFieldEnum)[keyof typeof TempVoiceChannelScalarFieldEnum]
+
+
+export const TempVoiceProfileScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  name: 'name',
+  userLimit: 'userLimit',
+  bitrate: 'bitrate',
+  privacy: 'privacy'
+} as const
+
+export type TempVoiceProfileScalarFieldEnum = (typeof TempVoiceProfileScalarFieldEnum)[keyof typeof TempVoiceProfileScalarFieldEnum]
 
 
 export const TempVoiceAccessScalarFieldEnum = {
@@ -1678,7 +1854,9 @@ export const FestivitySettingsScalarFieldEnum = {
   previewImage: 'previewImage',
   previewUntil: 'previewUntil',
   appliedKey: 'appliedKey',
-  appliedIcon: 'appliedIcon'
+  appliedIcon: 'appliedIcon',
+  birthdayImage: 'birthdayImage',
+  birthdayKey: 'birthdayKey'
 } as const
 
 export type FestivitySettingsScalarFieldEnum = (typeof FestivitySettingsScalarFieldEnum)[keyof typeof FestivitySettingsScalarFieldEnum]
@@ -1974,10 +2152,12 @@ export type PrismaClientOptions = ({
 export type GlobalOmitConfig = {
   birthday?: Prisma.BirthdayOmit
   guildConfig?: Prisma.GuildConfigOmit
+  birthdayRoleGrant?: Prisma.BirthdayRoleGrantOmit
   tempVoiceSystem?: Prisma.TempVoiceSystemOmit
   tempVoiceJoinChannel?: Prisma.TempVoiceJoinChannelOmit
   tempVoiceTemplate?: Prisma.TempVoiceTemplateOmit
   tempVoiceChannel?: Prisma.TempVoiceChannelOmit
+  tempVoiceProfile?: Prisma.TempVoiceProfileOmit
   tempVoiceAccess?: Prisma.TempVoiceAccessOmit
   festivity?: Prisma.FestivityOmit
   festivitySettings?: Prisma.FestivitySettingsOmit

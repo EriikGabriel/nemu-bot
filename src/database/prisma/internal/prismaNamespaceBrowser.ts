@@ -53,10 +53,12 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   Birthday: 'Birthday',
   GuildConfig: 'GuildConfig',
+  BirthdayRoleGrant: 'BirthdayRoleGrant',
   TempVoiceSystem: 'TempVoiceSystem',
   TempVoiceJoinChannel: 'TempVoiceJoinChannel',
   TempVoiceTemplate: 'TempVoiceTemplate',
   TempVoiceChannel: 'TempVoiceChannel',
+  TempVoiceProfile: 'TempVoiceProfile',
   TempVoiceAccess: 'TempVoiceAccess',
   Festivity: 'Festivity',
   FestivitySettings: 'FestivitySettings',
@@ -100,11 +102,22 @@ export const GuildConfigScalarFieldEnum = {
   guildId: 'guildId',
   birthdayChannelId: 'birthdayChannelId',
   birthdayRoleId: 'birthdayRoleId',
+  birthdayMessage: 'birthdayMessage',
+  birthdayBotMessage: 'birthdayBotMessage',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type GuildConfigScalarFieldEnum = (typeof GuildConfigScalarFieldEnum)[keyof typeof GuildConfigScalarFieldEnum]
+
+
+export const BirthdayRoleGrantScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  roleId: 'roleId'
+} as const
+
+export type BirthdayRoleGrantScalarFieldEnum = (typeof BirthdayRoleGrantScalarFieldEnum)[keyof typeof BirthdayRoleGrantScalarFieldEnum]
 
 
 export const TempVoiceSystemScalarFieldEnum = {
@@ -114,6 +127,7 @@ export const TempVoiceSystemScalarFieldEnum = {
   categoryId: 'categoryId',
   enabled: 'enabled',
   deleteDelay: 'deleteDelay',
+  roomSequence: 'roomSequence',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -140,6 +154,7 @@ export const TempVoiceTemplateScalarFieldEnum = {
   privacy: 'privacy',
   userLimit: 'userLimit',
   bitrate: 'bitrate',
+  inheritVoiceSettings: 'inheritVoiceSettings',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt',
   systemId: 'systemId'
@@ -155,12 +170,25 @@ export const TempVoiceChannelScalarFieldEnum = {
   ownerId: 'ownerId',
   privacy: 'privacy',
   panelMessageId: 'panelMessageId',
+  gameArtworkUrl: 'gameArtworkUrl',
   templateType: 'templateType',
   createdAt: 'createdAt',
   lastActiveAt: 'lastActiveAt'
 } as const
 
 export type TempVoiceChannelScalarFieldEnum = (typeof TempVoiceChannelScalarFieldEnum)[keyof typeof TempVoiceChannelScalarFieldEnum]
+
+
+export const TempVoiceProfileScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  name: 'name',
+  userLimit: 'userLimit',
+  bitrate: 'bitrate',
+  privacy: 'privacy'
+} as const
+
+export type TempVoiceProfileScalarFieldEnum = (typeof TempVoiceProfileScalarFieldEnum)[keyof typeof TempVoiceProfileScalarFieldEnum]
 
 
 export const TempVoiceAccessScalarFieldEnum = {
@@ -195,7 +223,9 @@ export const FestivitySettingsScalarFieldEnum = {
   previewImage: 'previewImage',
   previewUntil: 'previewUntil',
   appliedKey: 'appliedKey',
-  appliedIcon: 'appliedIcon'
+  appliedIcon: 'appliedIcon',
+  birthdayImage: 'birthdayImage',
+  birthdayKey: 'birthdayKey'
 } as const
 
 export type FestivitySettingsScalarFieldEnum = (typeof FestivitySettingsScalarFieldEnum)[keyof typeof FestivitySettingsScalarFieldEnum]

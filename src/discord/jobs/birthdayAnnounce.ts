@@ -1,6 +1,9 @@
 import { prisma } from "#database"
 import { Client } from "discord.js"
 import cron from "node-cron"
+import { birthdayMembers } from "../services/birthdayMembers.js"
+import { defaultBirthdayMessage, defaultBotBirthdayMessage, renderBirthdayMessage } from "../services/birthdayMessages.js"
+import { syncBirthdayRoles } from "../services/birthdayRoles.js"
 
 export const birthdayTimezone = "America/Sao_Paulo"
 
@@ -32,25 +35,33 @@ export async function announceBirthdays(
   if (!channel?.isTextBased() || !channel.isSendable()) {
     throw new Error("O canal de aniversários não existe ou não permite mensagens.")
   }
-  const birthdays = await prisma.birthday.findMany({ where: { day, month } })
-  const members: string[] = []
-  for (const birthday of birthdays) {
-    try {
-      await guild.members.fetch(birthday.userId)
-      members.push(birthday.userId)
-    } catch (error) {
-      // Unknown Member: o cadastro pode pertencer a outro servidor.
-      if ((error as { code?: number }).code !== 10007) throw error
-    }
-  }
-  if (!members.length) return 0
+  const members = await birthdayMembers(guild, day, month)
+  const botId = client.user?.id
+  const bot = members.find(member => member.id === botId)
+  const others = members.filter(member => member.id !== botId)
+  const prefix = test ? `[TESTE ${day}/${month}] ` : ""
 
+  if (bot) {
+    await channel.send({
+      content: prefix + renderBirthdayMessage(config.birthdayBotMessage ?? defaultBotBirthdayMessage, bot, guild.name, day, month),
+      allowedMentions: { parse: [], users: [] },
+    })
+  }
+  if (config.birthdayMessage && config.birthdayMessage !== defaultBirthdayMessage) {
+    for (const member of others) {
+      await channel.send({
+        content: prefix + renderBirthdayMessage(config.birthdayMessage, member, guild.name, day, month),
+        allowedMentions: { parse: [], users: test ? [] : [member.id] },
+      })
+    }
+    return members.length
+  }
   // Divide mensagens para respeitar o limite de caracteres do Discord.
-  for (let offset = 0; offset < members.length; offset += 40) {
-    const batch = members.slice(offset, offset + 40)
+  for (let offset = 0; offset < others.length; offset += 40) {
+    const batch = others.slice(offset, offset + 40).map(member => member.id)
     const mentions = batch.map((id) => `<@${id}>`).join(", ")
     await channel.send({
-      content: `${test ? `[TESTE ${day}/${month}] ` : ""}🎉 Feliz aniversário ${mentions}! Parabéns pelo seu dia! 🎂`,
+      content: prefix + defaultBirthdayMessage.replace("{user}", mentions),
       allowedMentions: { parse: [], users: test ? [] : batch },
     })
   }
@@ -80,5 +91,22 @@ export function startBirthdayAnnounceJob(client: Client) {
       console.error("Erro na rotina de aniversários:", error)
     }
   }, { timezone: birthdayTimezone, noOverlap: true })
+  const reconcileRoles = async () => {
+    try {
+      const { day, month } = birthdayDate()
+      const configs = await prisma.guildConfig.findMany({
+        where: { OR: [{ birthdayRoleId: { not: null } }, { birthdayRoleGrants: { some: {} } }] },
+        select: { guildId: true },
+      })
+      for (const { guildId } of configs) {
+        const guild = client.guilds.cache.get(guildId)
+        if (!guild) continue
+        try { await syncBirthdayRoles(guild, day, month) }
+        catch (error) { console.error("[Birthday] Falha ao sincronizar cargos", guildId, error) }
+      }
+    } catch (error) { console.error("[Birthday] Falha ao consultar cargos temporários", error) }
+  }
+  cron.schedule("* * * * *", reconcileRoles, { timezone: birthdayTimezone, noOverlap: true })
+  void reconcileRoles()
   console.log(`Anúncios de aniversário agendados para 00:00 (${birthdayTimezone})`)
 }

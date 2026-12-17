@@ -10,10 +10,12 @@
  */
 export type * from './models/Birthday.js'
 export type * from './models/GuildConfig.js'
+export type * from './models/BirthdayRoleGrant.js'
 export type * from './models/TempVoiceSystem.js'
 export type * from './models/TempVoiceJoinChannel.js'
 export type * from './models/TempVoiceTemplate.js'
 export type * from './models/TempVoiceChannel.js'
+export type * from './models/TempVoiceProfile.js'
 export type * from './models/TempVoiceAccess.js'
 export type * from './models/Festivity.js'
 export type * from './models/FestivitySettings.js'

@@ -43,6 +43,7 @@ export type TempVoiceTemplateMinAggregateOutputType = {
   privacy: string | null
   userLimit: number | null
   bitrate: number | null
+  inheritVoiceSettings: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
   systemId: string | null
@@ -55,6 +56,7 @@ export type TempVoiceTemplateMaxAggregateOutputType = {
   privacy: string | null
   userLimit: number | null
   bitrate: number | null
+  inheritVoiceSettings: boolean | null
   createdAt: Date | null
   updatedAt: Date | null
   systemId: string | null
@@ -67,6 +69,7 @@ export type TempVoiceTemplateCountAggregateOutputType = {
   privacy: number
   userLimit: number
   bitrate: number
+  inheritVoiceSettings: number
   createdAt: number
   updatedAt: number
   systemId: number
@@ -91,6 +94,7 @@ export type TempVoiceTemplateMinAggregateInputType = {
   privacy?: true
   userLimit?: true
   bitrate?: true
+  inheritVoiceSettings?: true
   createdAt?: true
   updatedAt?: true
   systemId?: true
@@ -103,6 +107,7 @@ export type TempVoiceTemplateMaxAggregateInputType = {
   privacy?: true
   userLimit?: true
   bitrate?: true
+  inheritVoiceSettings?: true
   createdAt?: true
   updatedAt?: true
   systemId?: true
@@ -115,6 +120,7 @@ export type TempVoiceTemplateCountAggregateInputType = {
   privacy?: true
   userLimit?: true
   bitrate?: true
+  inheritVoiceSettings?: true
   createdAt?: true
   updatedAt?: true
   systemId?: true
@@ -214,6 +220,7 @@ export type TempVoiceTemplateGroupByOutputType = {
   privacy: string
   userLimit: number | null
   bitrate: number | null
+  inheritVoiceSettings: boolean
   createdAt: Date
   updatedAt: Date
   systemId: string
@@ -249,6 +256,7 @@ export type TempVoiceTemplateWhereInput = {
   privacy?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
+  inheritVoiceSettings?: Prisma.BoolFilter<"TempVoiceTemplate"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
   systemId?: Prisma.StringFilter<"TempVoiceTemplate"> | string
@@ -262,6 +270,7 @@ export type TempVoiceTemplateOrderByWithRelationInput = {
   privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   bitrate?: Prisma.SortOrderInput | Prisma.SortOrder
+  inheritVoiceSettings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   systemId?: Prisma.SortOrder
@@ -279,6 +288,7 @@ export type TempVoiceTemplateWhereUniqueInput = Prisma.AtLeast<{
   privacy?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
+  inheritVoiceSettings?: Prisma.BoolFilter<"TempVoiceTemplate"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
   systemId?: Prisma.StringFilter<"TempVoiceTemplate"> | string
@@ -292,6 +302,7 @@ export type TempVoiceTemplateOrderByWithAggregationInput = {
   privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrderInput | Prisma.SortOrder
   bitrate?: Prisma.SortOrderInput | Prisma.SortOrder
+  inheritVoiceSettings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   systemId?: Prisma.SortOrder
@@ -312,6 +323,7 @@ export type TempVoiceTemplateScalarWhereWithAggregatesInput = {
   privacy?: Prisma.StringWithAggregatesFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableWithAggregatesFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableWithAggregatesFilter<"TempVoiceTemplate"> | number | null
+  inheritVoiceSettings?: Prisma.BoolWithAggregatesFilter<"TempVoiceTemplate"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceTemplate"> | Date | string
   systemId?: Prisma.StringWithAggregatesFilter<"TempVoiceTemplate"> | string
@@ -324,6 +336,7 @@ export type TempVoiceTemplateCreateInput = {
   privacy?: string
   userLimit?: number | null
   bitrate?: number | null
+  inheritVoiceSettings?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   system: Prisma.TempVoiceSystemCreateNestedOneWithoutTemplatesInput
@@ -336,6 +349,7 @@ export type TempVoiceTemplateUncheckedCreateInput = {
   privacy?: string
   userLimit?: number | null
   bitrate?: number | null
+  inheritVoiceSettings?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   systemId: string
@@ -348,6 +362,7 @@ export type TempVoiceTemplateUpdateInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   system?: Prisma.TempVoiceSystemUpdateOneRequiredWithoutTemplatesNestedInput
@@ -360,6 +375,7 @@ export type TempVoiceTemplateUncheckedUpdateInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   systemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -372,6 +388,7 @@ export type TempVoiceTemplateCreateManyInput = {
   privacy?: string
   userLimit?: number | null
   bitrate?: number | null
+  inheritVoiceSettings?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   systemId: string
@@ -384,6 +401,7 @@ export type TempVoiceTemplateUpdateManyMutationInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -395,6 +413,7 @@ export type TempVoiceTemplateUncheckedUpdateManyInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   systemId?: Prisma.StringFieldUpdateOperationsInput | string
@@ -422,6 +441,7 @@ export type TempVoiceTemplateCountOrderByAggregateInput = {
   privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrder
   bitrate?: Prisma.SortOrder
+  inheritVoiceSettings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   systemId?: Prisma.SortOrder
@@ -439,6 +459,7 @@ export type TempVoiceTemplateMaxOrderByAggregateInput = {
   privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrder
   bitrate?: Prisma.SortOrder
+  inheritVoiceSettings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   systemId?: Prisma.SortOrder
@@ -451,6 +472,7 @@ export type TempVoiceTemplateMinOrderByAggregateInput = {
   privacy?: Prisma.SortOrder
   userLimit?: Prisma.SortOrder
   bitrate?: Prisma.SortOrder
+  inheritVoiceSettings?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   systemId?: Prisma.SortOrder
@@ -510,6 +532,7 @@ export type TempVoiceTemplateCreateWithoutSystemInput = {
   privacy?: string
   userLimit?: number | null
   bitrate?: number | null
+  inheritVoiceSettings?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -521,6 +544,7 @@ export type TempVoiceTemplateUncheckedCreateWithoutSystemInput = {
   privacy?: string
   userLimit?: number | null
   bitrate?: number | null
+  inheritVoiceSettings?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -561,6 +585,7 @@ export type TempVoiceTemplateScalarWhereInput = {
   privacy?: Prisma.StringFilter<"TempVoiceTemplate"> | string
   userLimit?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
   bitrate?: Prisma.IntNullableFilter<"TempVoiceTemplate"> | number | null
+  inheritVoiceSettings?: Prisma.BoolFilter<"TempVoiceTemplate"> | boolean
   createdAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TempVoiceTemplate"> | Date | string
   systemId?: Prisma.StringFilter<"TempVoiceTemplate"> | string
@@ -573,6 +598,7 @@ export type TempVoiceTemplateCreateManySystemInput = {
   privacy?: string
   userLimit?: number | null
   bitrate?: number | null
+  inheritVoiceSettings?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -584,6 +610,7 @@ export type TempVoiceTemplateUpdateWithoutSystemInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -595,6 +622,7 @@ export type TempVoiceTemplateUncheckedUpdateWithoutSystemInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -606,6 +634,7 @@ export type TempVoiceTemplateUncheckedUpdateManyWithoutSystemInput = {
   privacy?: Prisma.StringFieldUpdateOperationsInput | string
   userLimit?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   bitrate?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  inheritVoiceSettings?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -619,6 +648,7 @@ export type TempVoiceTemplateSelect<ExtArgs extends runtime.Types.Extensions.Int
   privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
+  inheritVoiceSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   systemId?: boolean
@@ -632,6 +662,7 @@ export type TempVoiceTemplateSelectCreateManyAndReturn<ExtArgs extends runtime.T
   privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
+  inheritVoiceSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   systemId?: boolean
@@ -645,6 +676,7 @@ export type TempVoiceTemplateSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
+  inheritVoiceSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   systemId?: boolean
@@ -658,12 +690,13 @@ export type TempVoiceTemplateSelectScalar = {
   privacy?: boolean
   userLimit?: boolean
   bitrate?: boolean
+  inheritVoiceSettings?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   systemId?: boolean
 }
 
-export type TempVoiceTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "nameTemplate" | "privacy" | "userLimit" | "bitrate" | "createdAt" | "updatedAt" | "systemId", ExtArgs["result"]["tempVoiceTemplate"]>
+export type TempVoiceTemplateOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "type" | "nameTemplate" | "privacy" | "userLimit" | "bitrate" | "inheritVoiceSettings" | "createdAt" | "updatedAt" | "systemId", ExtArgs["result"]["tempVoiceTemplate"]>
 export type TempVoiceTemplateInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   system?: boolean | Prisma.TempVoiceSystemDefaultArgs<ExtArgs>
 }
@@ -686,6 +719,7 @@ export type $TempVoiceTemplatePayload<ExtArgs extends runtime.Types.Extensions.I
     privacy: string
     userLimit: number | null
     bitrate: number | null
+    inheritVoiceSettings: boolean
     createdAt: Date
     updatedAt: Date
     systemId: string
@@ -1119,6 +1153,7 @@ export interface TempVoiceTemplateFieldRefs {
   readonly privacy: Prisma.FieldRef<"TempVoiceTemplate", 'String'>
   readonly userLimit: Prisma.FieldRef<"TempVoiceTemplate", 'Int'>
   readonly bitrate: Prisma.FieldRef<"TempVoiceTemplate", 'Int'>
+  readonly inheritVoiceSettings: Prisma.FieldRef<"TempVoiceTemplate", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"TempVoiceTemplate", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TempVoiceTemplate", 'DateTime'>
   readonly systemId: Prisma.FieldRef<"TempVoiceTemplate", 'String'>

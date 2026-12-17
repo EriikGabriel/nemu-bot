@@ -1,10 +1,9 @@
 import { calendarPanel } from "../../services/festivityUI.js"
 import { canManage } from "../../services/commandAccess.js"
 import { createCommand } from "#base"
-import { prisma } from "#database"
 import { ApplicationCommandOptionType as Option, type ChatInputCommandInteraction, type Guild } from "discord.js"
-import { ensureDefaultIcon, ensureDefaultName, iconKey, readIcon, syncFestivity, withFestivityLock } from "../../services/festivity.js"
-import { formatAnnualDate, overlaps, parseAnnualDate } from "../../services/festivityCalendar.js"
+import { iconKey, readIcon, saveFestivity, saveFestivitySettings, syncFestivity, withFestivityLock } from "../../services/festivity.js"
+import { formatAnnualDate } from "../../services/festivityCalendar.js"
 
 const command = createCommand({ name: "festivity", description: "Gerenciar nome e ícone do servidor em datas festivas", dmPermission: false })
 async function execute(interaction: ChatInputCommandInteraction, run: (guild: Guild) => Promise<void>) {
@@ -37,33 +36,34 @@ command.subcommand({
   ],
   async run(interaction) {
     await execute(interaction, async guild => {
-      const name = interaction.options.getString("name",true).trim()
-      if (!name) throw new Error("Informe um nome para a festividade.")
-      const serverName = readServerName(interaction) ?? null
-      const range = { startDay: parseAnnualDate(interaction.options.getString("start",true)), endDay: parseAnnualDate(interaction.options.getString("end",true)) }
-      const existing = await prisma.festivity.findMany({ where: { guildId: guild.id }, select:{name:true,startDay:true,endDay:true} })
-      if (existing.some(item => item.name !== name && overlaps(range,item))) throw new Error("Este período coincide com outra festividade. Ajuste as datas antes de salvar.")
-      if (existing.length >= 30 && !existing.some(item => item.name === name)) throw new Error("O limite é de 30 festividades por servidor.")
-      const image = await readIcon(interaction.options.getString("image_url", true))
-      await ensureDefaultIcon(guild)
-      if (serverName) await ensureDefaultName(guild)
-      await prisma.festivity.upsert({ where: { guildId_name: { guildId: guild.id, name } }, create: { guildId: guild.id, name, ...range, image, serverName }, update: { ...range, image, serverName } })
+      const range = await saveFestivity(guild, {
+        name: interaction.options.getString("name", true),
+        start: interaction.options.getString("start", true),
+        end: interaction.options.getString("end", true),
+        serverName: readServerName(interaction),
+        imageUrl: interaction.options.getString("image_url", true),
+      })
       const result = await syncFestivity(guild)
       await interaction.editReply(`Festividade salva, de ${formatAnnualDate(range.startDay)} a ${formatAnnualDate(range.endDay)}, repetindo todo ano. ${result}`)
     })
   },
 })
 command.subcommand({
-  name: "default", description: "Salvar o nome ou ícone padrão para restaurar após festividades", options:[imageUrlOption, serverNameOption],
+  name: "default", description: "Configurar o nome e o ícone fora das festividades",
+  options: [
+    imageUrlOption, serverNameOption,
+    { name: "remove_icon", type: Option.Boolean, description: "Deixa o servidor sem ícone fora dos eventos" },
+  ],
   async run(interaction) {
     await execute(interaction, async guild => {
       const imageUrl = interaction.options.getString("image_url")
       const defaultName = readServerName(interaction)
-      if (!imageUrl && !defaultName) throw new Error("Informe o nome padrão, informe o link do ícone padrão ou envie os dois.")
-      const image = imageUrl ? await readIcon(imageUrl) : undefined
-      const data = { defaultName, defaultImage: image, defaultKey: image ? iconKey(image) : undefined }
-      await prisma.festivitySettings.upsert({ where: { guildId: guild.id }, create: { guildId: guild.id, ...data }, update: data })
-      await interaction.editReply(`Padrão salvo. ${await syncFestivity(guild)}`)
+      const removeIcon = interaction.options.getBoolean("remove_icon")
+      if (removeIcon && imageUrl) throw new Error("Escolha entre remover o ícone padrão ou informar um novo link.")
+      if (!imageUrl && !defaultName && !removeIcon) throw new Error("Informe o nome, envie um link de ícone ou selecione remove_icon.")
+      const image = imageUrl ? await readIcon(imageUrl) : removeIcon ? null : undefined
+      await saveFestivitySettings(guild.id, { defaultName, defaultImage: image, defaultKey: image ? iconKey(image) : image })
+      await interaction.editReply(`${removeIcon ? "Ícone padrão removido." : "Padrão salvo."} ${await syncFestivity(guild)}`)
     })
   },
 })

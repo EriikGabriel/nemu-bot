@@ -173,12 +173,17 @@ export function createTemplateSetContainer(
   systemName: string,
   nameTemplate: string,
   userLimit: number | null,
-  bitrate: number | null
+  bitrate: number | null,
+  inheritVoiceSettings = false,
 ) {
-  const limitText = userLimit
+  const limitText = userLimit === null && inheritVoiceSettings
+    ? "👥 Limite herdado do canal de entrada"
+    : userLimit
     ? `👥 Limite: ${userLimit} usuários`
     : "👥 Sem limite de usuários"
-  const bitrateText = bitrate
+  const bitrateText = bitrate === null && inheritVoiceSettings
+    ? "🎵 Bitrate herdado do canal de entrada"
+    : bitrate
     ? `🎵 Bitrate: ${bitrate / 1000}kbps`
     : "🎵 Bitrate padrão"
 

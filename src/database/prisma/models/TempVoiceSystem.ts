@@ -28,10 +28,12 @@ export type AggregateTempVoiceSystem = {
 
 export type TempVoiceSystemAvgAggregateOutputType = {
   deleteDelay: number | null
+  roomSequence: number | null
 }
 
 export type TempVoiceSystemSumAggregateOutputType = {
   deleteDelay: number | null
+  roomSequence: number | null
 }
 
 export type TempVoiceSystemMinAggregateOutputType = {
@@ -41,6 +43,7 @@ export type TempVoiceSystemMinAggregateOutputType = {
   categoryId: string | null
   enabled: boolean | null
   deleteDelay: number | null
+  roomSequence: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -52,6 +55,7 @@ export type TempVoiceSystemMaxAggregateOutputType = {
   categoryId: string | null
   enabled: boolean | null
   deleteDelay: number | null
+  roomSequence: number | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -63,6 +67,7 @@ export type TempVoiceSystemCountAggregateOutputType = {
   categoryId: number
   enabled: number
   deleteDelay: number
+  roomSequence: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -71,10 +76,12 @@ export type TempVoiceSystemCountAggregateOutputType = {
 
 export type TempVoiceSystemAvgAggregateInputType = {
   deleteDelay?: true
+  roomSequence?: true
 }
 
 export type TempVoiceSystemSumAggregateInputType = {
   deleteDelay?: true
+  roomSequence?: true
 }
 
 export type TempVoiceSystemMinAggregateInputType = {
@@ -84,6 +91,7 @@ export type TempVoiceSystemMinAggregateInputType = {
   categoryId?: true
   enabled?: true
   deleteDelay?: true
+  roomSequence?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -95,6 +103,7 @@ export type TempVoiceSystemMaxAggregateInputType = {
   categoryId?: true
   enabled?: true
   deleteDelay?: true
+  roomSequence?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -106,6 +115,7 @@ export type TempVoiceSystemCountAggregateInputType = {
   categoryId?: true
   enabled?: true
   deleteDelay?: true
+  roomSequence?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -204,6 +214,7 @@ export type TempVoiceSystemGroupByOutputType = {
   categoryId: string
   enabled: boolean
   deleteDelay: number
+  roomSequence: number
   createdAt: Date
   updatedAt: Date
   _count: TempVoiceSystemCountAggregateOutputType | null
@@ -238,6 +249,7 @@ export type TempVoiceSystemWhereInput = {
   categoryId?: Prisma.StringFilter<"TempVoiceSystem"> | string
   enabled?: Prisma.BoolFilter<"TempVoiceSystem"> | boolean
   deleteDelay?: Prisma.IntFilter<"TempVoiceSystem"> | number
+  roomSequence?: Prisma.IntFilter<"TempVoiceSystem"> | number
   createdAt?: Prisma.DateTimeFilter<"TempVoiceSystem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TempVoiceSystem"> | Date | string
   channels?: Prisma.TempVoiceChannelListRelationFilter
@@ -253,6 +265,7 @@ export type TempVoiceSystemOrderByWithRelationInput = {
   categoryId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   channels?: Prisma.TempVoiceChannelOrderByRelationAggregateInput
@@ -272,6 +285,7 @@ export type TempVoiceSystemWhereUniqueInput = Prisma.AtLeast<{
   categoryId?: Prisma.StringFilter<"TempVoiceSystem"> | string
   enabled?: Prisma.BoolFilter<"TempVoiceSystem"> | boolean
   deleteDelay?: Prisma.IntFilter<"TempVoiceSystem"> | number
+  roomSequence?: Prisma.IntFilter<"TempVoiceSystem"> | number
   createdAt?: Prisma.DateTimeFilter<"TempVoiceSystem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TempVoiceSystem"> | Date | string
   channels?: Prisma.TempVoiceChannelListRelationFilter
@@ -287,6 +301,7 @@ export type TempVoiceSystemOrderByWithAggregationInput = {
   categoryId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.TempVoiceSystemCountOrderByAggregateInput
@@ -306,6 +321,7 @@ export type TempVoiceSystemScalarWhereWithAggregatesInput = {
   categoryId?: Prisma.StringWithAggregatesFilter<"TempVoiceSystem"> | string
   enabled?: Prisma.BoolWithAggregatesFilter<"TempVoiceSystem"> | boolean
   deleteDelay?: Prisma.IntWithAggregatesFilter<"TempVoiceSystem"> | number
+  roomSequence?: Prisma.IntWithAggregatesFilter<"TempVoiceSystem"> | number
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceSystem"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"TempVoiceSystem"> | Date | string
 }
@@ -316,6 +332,7 @@ export type TempVoiceSystemCreateInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelCreateNestedManyWithoutSystemInput
@@ -331,6 +348,7 @@ export type TempVoiceSystemUncheckedCreateInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelUncheckedCreateNestedManyWithoutSystemInput
@@ -344,6 +362,7 @@ export type TempVoiceSystemUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUpdateManyWithoutSystemNestedInput
@@ -359,6 +378,7 @@ export type TempVoiceSystemUncheckedUpdateInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUncheckedUpdateManyWithoutSystemNestedInput
@@ -373,6 +393,7 @@ export type TempVoiceSystemCreateManyInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -383,6 +404,7 @@ export type TempVoiceSystemUpdateManyMutationInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -394,6 +416,7 @@ export type TempVoiceSystemUncheckedUpdateManyInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -420,12 +443,14 @@ export type TempVoiceSystemCountOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TempVoiceSystemAvgOrderByAggregateInput = {
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
 }
 
 export type TempVoiceSystemMaxOrderByAggregateInput = {
@@ -435,6 +460,7 @@ export type TempVoiceSystemMaxOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -446,12 +472,14 @@ export type TempVoiceSystemMinOrderByAggregateInput = {
   categoryId?: Prisma.SortOrder
   enabled?: Prisma.SortOrder
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
 export type TempVoiceSystemSumOrderByAggregateInput = {
   deleteDelay?: Prisma.SortOrder
+  roomSequence?: Prisma.SortOrder
 }
 
 export type TempVoiceSystemScalarRelationFilter = {
@@ -553,6 +581,7 @@ export type TempVoiceSystemCreateWithoutGuildInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelCreateNestedManyWithoutSystemInput
@@ -566,6 +595,7 @@ export type TempVoiceSystemUncheckedCreateWithoutGuildInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelUncheckedCreateNestedManyWithoutSystemInput
@@ -609,6 +639,7 @@ export type TempVoiceSystemScalarWhereInput = {
   categoryId?: Prisma.StringFilter<"TempVoiceSystem"> | string
   enabled?: Prisma.BoolFilter<"TempVoiceSystem"> | boolean
   deleteDelay?: Prisma.IntFilter<"TempVoiceSystem"> | number
+  roomSequence?: Prisma.IntFilter<"TempVoiceSystem"> | number
   createdAt?: Prisma.DateTimeFilter<"TempVoiceSystem"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"TempVoiceSystem"> | Date | string
 }
@@ -619,6 +650,7 @@ export type TempVoiceSystemCreateWithoutJoinsInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelCreateNestedManyWithoutSystemInput
@@ -633,6 +665,7 @@ export type TempVoiceSystemUncheckedCreateWithoutJoinsInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelUncheckedCreateNestedManyWithoutSystemInput
@@ -661,6 +694,7 @@ export type TempVoiceSystemUpdateWithoutJoinsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUpdateManyWithoutSystemNestedInput
@@ -675,6 +709,7 @@ export type TempVoiceSystemUncheckedUpdateWithoutJoinsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUncheckedUpdateManyWithoutSystemNestedInput
@@ -687,6 +722,7 @@ export type TempVoiceSystemCreateWithoutTemplatesInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelCreateNestedManyWithoutSystemInput
@@ -701,6 +737,7 @@ export type TempVoiceSystemUncheckedCreateWithoutTemplatesInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   channels?: Prisma.TempVoiceChannelUncheckedCreateNestedManyWithoutSystemInput
@@ -729,6 +766,7 @@ export type TempVoiceSystemUpdateWithoutTemplatesInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUpdateManyWithoutSystemNestedInput
@@ -743,6 +781,7 @@ export type TempVoiceSystemUncheckedUpdateWithoutTemplatesInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUncheckedUpdateManyWithoutSystemNestedInput
@@ -755,6 +794,7 @@ export type TempVoiceSystemCreateWithoutChannelsInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   joins?: Prisma.TempVoiceJoinChannelCreateNestedManyWithoutSystemInput
@@ -769,6 +809,7 @@ export type TempVoiceSystemUncheckedCreateWithoutChannelsInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
   joins?: Prisma.TempVoiceJoinChannelUncheckedCreateNestedManyWithoutSystemInput
@@ -797,6 +838,7 @@ export type TempVoiceSystemUpdateWithoutChannelsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   joins?: Prisma.TempVoiceJoinChannelUpdateManyWithoutSystemNestedInput
@@ -811,6 +853,7 @@ export type TempVoiceSystemUncheckedUpdateWithoutChannelsInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   joins?: Prisma.TempVoiceJoinChannelUncheckedUpdateManyWithoutSystemNestedInput
@@ -823,6 +866,7 @@ export type TempVoiceSystemCreateManyGuildInput = {
   categoryId: string
   enabled?: boolean
   deleteDelay?: number
+  roomSequence?: number
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -833,6 +877,7 @@ export type TempVoiceSystemUpdateWithoutGuildInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUpdateManyWithoutSystemNestedInput
@@ -846,6 +891,7 @@ export type TempVoiceSystemUncheckedUpdateWithoutGuildInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   channels?: Prisma.TempVoiceChannelUncheckedUpdateManyWithoutSystemNestedInput
@@ -859,6 +905,7 @@ export type TempVoiceSystemUncheckedUpdateManyWithoutGuildInput = {
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
   enabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
   deleteDelay?: Prisma.IntFieldUpdateOperationsInput | number
+  roomSequence?: Prisma.IntFieldUpdateOperationsInput | number
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -919,6 +966,7 @@ export type TempVoiceSystemSelect<ExtArgs extends runtime.Types.Extensions.Inter
   categoryId?: boolean
   enabled?: boolean
   deleteDelay?: boolean
+  roomSequence?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   channels?: boolean | Prisma.TempVoiceSystem$channelsArgs<ExtArgs>
@@ -935,6 +983,7 @@ export type TempVoiceSystemSelectCreateManyAndReturn<ExtArgs extends runtime.Typ
   categoryId?: boolean
   enabled?: boolean
   deleteDelay?: boolean
+  roomSequence?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   guild?: boolean | Prisma.GuildConfigDefaultArgs<ExtArgs>
@@ -947,6 +996,7 @@ export type TempVoiceSystemSelectUpdateManyAndReturn<ExtArgs extends runtime.Typ
   categoryId?: boolean
   enabled?: boolean
   deleteDelay?: boolean
+  roomSequence?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   guild?: boolean | Prisma.GuildConfigDefaultArgs<ExtArgs>
@@ -959,11 +1009,12 @@ export type TempVoiceSystemSelectScalar = {
   categoryId?: boolean
   enabled?: boolean
   deleteDelay?: boolean
+  roomSequence?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type TempVoiceSystemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "name" | "categoryId" | "enabled" | "deleteDelay" | "createdAt" | "updatedAt", ExtArgs["result"]["tempVoiceSystem"]>
+export type TempVoiceSystemOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "guildId" | "name" | "categoryId" | "enabled" | "deleteDelay" | "roomSequence" | "createdAt" | "updatedAt", ExtArgs["result"]["tempVoiceSystem"]>
 export type TempVoiceSystemInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   channels?: boolean | Prisma.TempVoiceSystem$channelsArgs<ExtArgs>
   joins?: boolean | Prisma.TempVoiceSystem$joinsArgs<ExtArgs>
@@ -993,6 +1044,7 @@ export type $TempVoiceSystemPayload<ExtArgs extends runtime.Types.Extensions.Int
     categoryId: string
     enabled: boolean
     deleteDelay: number
+    roomSequence: number
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["tempVoiceSystem"]>
@@ -1428,6 +1480,7 @@ export interface TempVoiceSystemFieldRefs {
   readonly categoryId: Prisma.FieldRef<"TempVoiceSystem", 'String'>
   readonly enabled: Prisma.FieldRef<"TempVoiceSystem", 'Boolean'>
   readonly deleteDelay: Prisma.FieldRef<"TempVoiceSystem", 'Int'>
+  readonly roomSequence: Prisma.FieldRef<"TempVoiceSystem", 'Int'>
   readonly createdAt: Prisma.FieldRef<"TempVoiceSystem", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"TempVoiceSystem", 'DateTime'>
 }

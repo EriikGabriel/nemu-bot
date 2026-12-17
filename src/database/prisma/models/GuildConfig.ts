@@ -28,6 +28,8 @@ export type GuildConfigMinAggregateOutputType = {
   guildId: string | null
   birthdayChannelId: string | null
   birthdayRoleId: string | null
+  birthdayMessage: string | null
+  birthdayBotMessage: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -36,6 +38,8 @@ export type GuildConfigMaxAggregateOutputType = {
   guildId: string | null
   birthdayChannelId: string | null
   birthdayRoleId: string | null
+  birthdayMessage: string | null
+  birthdayBotMessage: string | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -44,6 +48,8 @@ export type GuildConfigCountAggregateOutputType = {
   guildId: number
   birthdayChannelId: number
   birthdayRoleId: number
+  birthdayMessage: number
+  birthdayBotMessage: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -54,6 +60,8 @@ export type GuildConfigMinAggregateInputType = {
   guildId?: true
   birthdayChannelId?: true
   birthdayRoleId?: true
+  birthdayMessage?: true
+  birthdayBotMessage?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -62,6 +70,8 @@ export type GuildConfigMaxAggregateInputType = {
   guildId?: true
   birthdayChannelId?: true
   birthdayRoleId?: true
+  birthdayMessage?: true
+  birthdayBotMessage?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -70,6 +80,8 @@ export type GuildConfigCountAggregateInputType = {
   guildId?: true
   birthdayChannelId?: true
   birthdayRoleId?: true
+  birthdayMessage?: true
+  birthdayBotMessage?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -151,6 +163,8 @@ export type GuildConfigGroupByOutputType = {
   guildId: string
   birthdayChannelId: string | null
   birthdayRoleId: string | null
+  birthdayMessage: string | null
+  birthdayBotMessage: string | null
   createdAt: Date
   updatedAt: Date
   _count: GuildConfigCountAggregateOutputType | null
@@ -180,18 +194,24 @@ export type GuildConfigWhereInput = {
   guildId?: Prisma.StringFilter<"GuildConfig"> | string
   birthdayChannelId?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
   birthdayRoleId?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
+  birthdayMessage?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
+  birthdayBotMessage?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
   createdAt?: Prisma.DateTimeFilter<"GuildConfig"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GuildConfig"> | Date | string
   tempVoiceSystems?: Prisma.TempVoiceSystemListRelationFilter
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantListRelationFilter
 }
 
 export type GuildConfigOrderByWithRelationInput = {
   guildId?: Prisma.SortOrder
   birthdayChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
   birthdayRoleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayBotMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   tempVoiceSystems?: Prisma.TempVoiceSystemOrderByRelationAggregateInput
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantOrderByRelationAggregateInput
 }
 
 export type GuildConfigWhereUniqueInput = Prisma.AtLeast<{
@@ -201,15 +221,20 @@ export type GuildConfigWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.GuildConfigWhereInput | Prisma.GuildConfigWhereInput[]
   birthdayChannelId?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
   birthdayRoleId?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
+  birthdayMessage?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
+  birthdayBotMessage?: Prisma.StringNullableFilter<"GuildConfig"> | string | null
   createdAt?: Prisma.DateTimeFilter<"GuildConfig"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"GuildConfig"> | Date | string
   tempVoiceSystems?: Prisma.TempVoiceSystemListRelationFilter
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantListRelationFilter
 }, "guildId">
 
 export type GuildConfigOrderByWithAggregationInput = {
   guildId?: Prisma.SortOrder
   birthdayChannelId?: Prisma.SortOrderInput | Prisma.SortOrder
   birthdayRoleId?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayMessage?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayBotMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.GuildConfigCountOrderByAggregateInput
@@ -224,6 +249,8 @@ export type GuildConfigScalarWhereWithAggregatesInput = {
   guildId?: Prisma.StringWithAggregatesFilter<"GuildConfig"> | string
   birthdayChannelId?: Prisma.StringNullableWithAggregatesFilter<"GuildConfig"> | string | null
   birthdayRoleId?: Prisma.StringNullableWithAggregatesFilter<"GuildConfig"> | string | null
+  birthdayMessage?: Prisma.StringNullableWithAggregatesFilter<"GuildConfig"> | string | null
+  birthdayBotMessage?: Prisma.StringNullableWithAggregatesFilter<"GuildConfig"> | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"GuildConfig"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"GuildConfig"> | Date | string
 }
@@ -232,42 +259,56 @@ export type GuildConfigCreateInput = {
   guildId: string
   birthdayChannelId?: string | null
   birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tempVoiceSystems?: Prisma.TempVoiceSystemCreateNestedManyWithoutGuildInput
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantCreateNestedManyWithoutGuildInput
 }
 
 export type GuildConfigUncheckedCreateInput = {
   guildId: string
   birthdayChannelId?: string | null
   birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   tempVoiceSystems?: Prisma.TempVoiceSystemUncheckedCreateNestedManyWithoutGuildInput
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantUncheckedCreateNestedManyWithoutGuildInput
 }
 
 export type GuildConfigUpdateInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
   birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tempVoiceSystems?: Prisma.TempVoiceSystemUpdateManyWithoutGuildNestedInput
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantUpdateManyWithoutGuildNestedInput
 }
 
 export type GuildConfigUncheckedUpdateInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
   birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tempVoiceSystems?: Prisma.TempVoiceSystemUncheckedUpdateManyWithoutGuildNestedInput
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantUncheckedUpdateManyWithoutGuildNestedInput
 }
 
 export type GuildConfigCreateManyInput = {
   guildId: string
   birthdayChannelId?: string | null
   birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -276,6 +317,8 @@ export type GuildConfigUpdateManyMutationInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
   birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -284,6 +327,8 @@ export type GuildConfigUncheckedUpdateManyInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
   birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -292,6 +337,8 @@ export type GuildConfigCountOrderByAggregateInput = {
   guildId?: Prisma.SortOrder
   birthdayChannelId?: Prisma.SortOrder
   birthdayRoleId?: Prisma.SortOrder
+  birthdayMessage?: Prisma.SortOrder
+  birthdayBotMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -300,6 +347,8 @@ export type GuildConfigMaxOrderByAggregateInput = {
   guildId?: Prisma.SortOrder
   birthdayChannelId?: Prisma.SortOrder
   birthdayRoleId?: Prisma.SortOrder
+  birthdayMessage?: Prisma.SortOrder
+  birthdayBotMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -308,6 +357,8 @@ export type GuildConfigMinOrderByAggregateInput = {
   guildId?: Prisma.SortOrder
   birthdayChannelId?: Prisma.SortOrder
   birthdayRoleId?: Prisma.SortOrder
+  birthdayMessage?: Prisma.SortOrder
+  birthdayBotMessage?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -319,6 +370,20 @@ export type GuildConfigScalarRelationFilter = {
 
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type GuildConfigCreateNestedOneWithoutBirthdayRoleGrantsInput = {
+  create?: Prisma.XOR<Prisma.GuildConfigCreateWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUncheckedCreateWithoutBirthdayRoleGrantsInput>
+  connectOrCreate?: Prisma.GuildConfigCreateOrConnectWithoutBirthdayRoleGrantsInput
+  connect?: Prisma.GuildConfigWhereUniqueInput
+}
+
+export type GuildConfigUpdateOneRequiredWithoutBirthdayRoleGrantsNestedInput = {
+  create?: Prisma.XOR<Prisma.GuildConfigCreateWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUncheckedCreateWithoutBirthdayRoleGrantsInput>
+  connectOrCreate?: Prisma.GuildConfigCreateOrConnectWithoutBirthdayRoleGrantsInput
+  upsert?: Prisma.GuildConfigUpsertWithoutBirthdayRoleGrantsInput
+  connect?: Prisma.GuildConfigWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.GuildConfigUpdateToOneWithWhereWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUpdateWithoutBirthdayRoleGrantsInput>, Prisma.GuildConfigUncheckedUpdateWithoutBirthdayRoleGrantsInput>
 }
 
 export type GuildConfigCreateNestedOneWithoutTempVoiceSystemsInput = {
@@ -335,20 +400,86 @@ export type GuildConfigUpdateOneRequiredWithoutTempVoiceSystemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.GuildConfigUpdateToOneWithWhereWithoutTempVoiceSystemsInput, Prisma.GuildConfigUpdateWithoutTempVoiceSystemsInput>, Prisma.GuildConfigUncheckedUpdateWithoutTempVoiceSystemsInput>
 }
 
+export type GuildConfigCreateWithoutBirthdayRoleGrantsInput = {
+  guildId: string
+  birthdayChannelId?: string | null
+  birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tempVoiceSystems?: Prisma.TempVoiceSystemCreateNestedManyWithoutGuildInput
+}
+
+export type GuildConfigUncheckedCreateWithoutBirthdayRoleGrantsInput = {
+  guildId: string
+  birthdayChannelId?: string | null
+  birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  tempVoiceSystems?: Prisma.TempVoiceSystemUncheckedCreateNestedManyWithoutGuildInput
+}
+
+export type GuildConfigCreateOrConnectWithoutBirthdayRoleGrantsInput = {
+  where: Prisma.GuildConfigWhereUniqueInput
+  create: Prisma.XOR<Prisma.GuildConfigCreateWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUncheckedCreateWithoutBirthdayRoleGrantsInput>
+}
+
+export type GuildConfigUpsertWithoutBirthdayRoleGrantsInput = {
+  update: Prisma.XOR<Prisma.GuildConfigUpdateWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUncheckedUpdateWithoutBirthdayRoleGrantsInput>
+  create: Prisma.XOR<Prisma.GuildConfigCreateWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUncheckedCreateWithoutBirthdayRoleGrantsInput>
+  where?: Prisma.GuildConfigWhereInput
+}
+
+export type GuildConfigUpdateToOneWithWhereWithoutBirthdayRoleGrantsInput = {
+  where?: Prisma.GuildConfigWhereInput
+  data: Prisma.XOR<Prisma.GuildConfigUpdateWithoutBirthdayRoleGrantsInput, Prisma.GuildConfigUncheckedUpdateWithoutBirthdayRoleGrantsInput>
+}
+
+export type GuildConfigUpdateWithoutBirthdayRoleGrantsInput = {
+  guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tempVoiceSystems?: Prisma.TempVoiceSystemUpdateManyWithoutGuildNestedInput
+}
+
+export type GuildConfigUncheckedUpdateWithoutBirthdayRoleGrantsInput = {
+  guildId?: Prisma.StringFieldUpdateOperationsInput | string
+  birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  tempVoiceSystems?: Prisma.TempVoiceSystemUncheckedUpdateManyWithoutGuildNestedInput
+}
+
 export type GuildConfigCreateWithoutTempVoiceSystemsInput = {
   guildId: string
   birthdayChannelId?: string | null
   birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantCreateNestedManyWithoutGuildInput
 }
 
 export type GuildConfigUncheckedCreateWithoutTempVoiceSystemsInput = {
   guildId: string
   birthdayChannelId?: string | null
   birthdayRoleId?: string | null
+  birthdayMessage?: string | null
+  birthdayBotMessage?: string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantUncheckedCreateNestedManyWithoutGuildInput
 }
 
 export type GuildConfigCreateOrConnectWithoutTempVoiceSystemsInput = {
@@ -371,16 +502,22 @@ export type GuildConfigUpdateWithoutTempVoiceSystemsInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
   birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantUpdateManyWithoutGuildNestedInput
 }
 
 export type GuildConfigUncheckedUpdateWithoutTempVoiceSystemsInput = {
   guildId?: Prisma.StringFieldUpdateOperationsInput | string
   birthdayChannelId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   birthdayRoleId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayBotMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  birthdayRoleGrants?: Prisma.BirthdayRoleGrantUncheckedUpdateManyWithoutGuildNestedInput
 }
 
 
@@ -390,10 +527,12 @@ export type GuildConfigUncheckedUpdateWithoutTempVoiceSystemsInput = {
 
 export type GuildConfigCountOutputType = {
   tempVoiceSystems: number
+  birthdayRoleGrants: number
 }
 
 export type GuildConfigCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tempVoiceSystems?: boolean | GuildConfigCountOutputTypeCountTempVoiceSystemsArgs
+  birthdayRoleGrants?: boolean | GuildConfigCountOutputTypeCountBirthdayRoleGrantsArgs
 }
 
 /**
@@ -413,14 +552,24 @@ export type GuildConfigCountOutputTypeCountTempVoiceSystemsArgs<ExtArgs extends 
   where?: Prisma.TempVoiceSystemWhereInput
 }
 
+/**
+ * GuildConfigCountOutputType without action
+ */
+export type GuildConfigCountOutputTypeCountBirthdayRoleGrantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.BirthdayRoleGrantWhereInput
+}
+
 
 export type GuildConfigSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   guildId?: boolean
   birthdayChannelId?: boolean
   birthdayRoleId?: boolean
+  birthdayMessage?: boolean
+  birthdayBotMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   tempVoiceSystems?: boolean | Prisma.GuildConfig$tempVoiceSystemsArgs<ExtArgs>
+  birthdayRoleGrants?: boolean | Prisma.GuildConfig$birthdayRoleGrantsArgs<ExtArgs>
   _count?: boolean | Prisma.GuildConfigCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["guildConfig"]>
 
@@ -428,6 +577,8 @@ export type GuildConfigSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   guildId?: boolean
   birthdayChannelId?: boolean
   birthdayRoleId?: boolean
+  birthdayMessage?: boolean
+  birthdayBotMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["guildConfig"]>
@@ -436,6 +587,8 @@ export type GuildConfigSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   guildId?: boolean
   birthdayChannelId?: boolean
   birthdayRoleId?: boolean
+  birthdayMessage?: boolean
+  birthdayBotMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["guildConfig"]>
@@ -444,13 +597,16 @@ export type GuildConfigSelectScalar = {
   guildId?: boolean
   birthdayChannelId?: boolean
   birthdayRoleId?: boolean
+  birthdayMessage?: boolean
+  birthdayBotMessage?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type GuildConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"guildId" | "birthdayChannelId" | "birthdayRoleId" | "createdAt" | "updatedAt", ExtArgs["result"]["guildConfig"]>
+export type GuildConfigOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"guildId" | "birthdayChannelId" | "birthdayRoleId" | "birthdayMessage" | "birthdayBotMessage" | "createdAt" | "updatedAt", ExtArgs["result"]["guildConfig"]>
 export type GuildConfigInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   tempVoiceSystems?: boolean | Prisma.GuildConfig$tempVoiceSystemsArgs<ExtArgs>
+  birthdayRoleGrants?: boolean | Prisma.GuildConfig$birthdayRoleGrantsArgs<ExtArgs>
   _count?: boolean | Prisma.GuildConfigCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type GuildConfigIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -460,11 +616,14 @@ export type $GuildConfigPayload<ExtArgs extends runtime.Types.Extensions.Interna
   name: "GuildConfig"
   objects: {
     tempVoiceSystems: Prisma.$TempVoiceSystemPayload<ExtArgs>[]
+    birthdayRoleGrants: Prisma.$BirthdayRoleGrantPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     guildId: string
     birthdayChannelId: string | null
     birthdayRoleId: string | null
+    birthdayMessage: string | null
+    birthdayBotMessage: string | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["guildConfig"]>
@@ -862,6 +1021,7 @@ readonly fields: GuildConfigFieldRefs;
 export interface Prisma__GuildConfigClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   tempVoiceSystems<T extends Prisma.GuildConfig$tempVoiceSystemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GuildConfig$tempVoiceSystemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TempVoiceSystemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  birthdayRoleGrants<T extends Prisma.GuildConfig$birthdayRoleGrantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.GuildConfig$birthdayRoleGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BirthdayRoleGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -894,6 +1054,8 @@ export interface GuildConfigFieldRefs {
   readonly guildId: Prisma.FieldRef<"GuildConfig", 'String'>
   readonly birthdayChannelId: Prisma.FieldRef<"GuildConfig", 'String'>
   readonly birthdayRoleId: Prisma.FieldRef<"GuildConfig", 'String'>
+  readonly birthdayMessage: Prisma.FieldRef<"GuildConfig", 'String'>
+  readonly birthdayBotMessage: Prisma.FieldRef<"GuildConfig", 'String'>
   readonly createdAt: Prisma.FieldRef<"GuildConfig", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"GuildConfig", 'DateTime'>
 }
@@ -1305,6 +1467,30 @@ export type GuildConfig$tempVoiceSystemsArgs<ExtArgs extends runtime.Types.Exten
   take?: number
   skip?: number
   distinct?: Prisma.TempVoiceSystemScalarFieldEnum | Prisma.TempVoiceSystemScalarFieldEnum[]
+}
+
+/**
+ * GuildConfig.birthdayRoleGrants
+ */
+export type GuildConfig$birthdayRoleGrantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the BirthdayRoleGrant
+   */
+  select?: Prisma.BirthdayRoleGrantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the BirthdayRoleGrant
+   */
+  omit?: Prisma.BirthdayRoleGrantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.BirthdayRoleGrantInclude<ExtArgs> | null
+  where?: Prisma.BirthdayRoleGrantWhereInput
+  orderBy?: Prisma.BirthdayRoleGrantOrderByWithRelationInput | Prisma.BirthdayRoleGrantOrderByWithRelationInput[]
+  cursor?: Prisma.BirthdayRoleGrantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.BirthdayRoleGrantScalarFieldEnum | Prisma.BirthdayRoleGrantScalarFieldEnum[]
 }
 
 /**

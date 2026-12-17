@@ -69,10 +69,14 @@ group.subcommand({
     const templatesInfo = system.templates
       .map((template, index) => {
         const icon = template.type === "GAMES" ? "🎮" : "🏠"
-        const userLimit = template.userLimit
+        const userLimit = template.userLimit === null && template.inheritVoiceSettings
+          ? "Herdado do canal de entrada"
+          : template.userLimit
           ? `${template.userLimit} usuários`
           : "Sem limite"
-        const bitrate = template.bitrate
+        const bitrate = template.bitrate === null && template.inheritVoiceSettings
+          ? "Herdado do canal de entrada"
+          : template.bitrate
           ? `${template.bitrate / 1000}kbps`
           : "Padrão"
         const separator =

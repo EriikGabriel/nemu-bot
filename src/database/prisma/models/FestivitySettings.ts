@@ -34,6 +34,8 @@ export type FestivitySettingsMinAggregateOutputType = {
   previewUntil: Date | null
   appliedKey: string | null
   appliedIcon: string | null
+  birthdayImage: string | null
+  birthdayKey: string | null
 }
 
 export type FestivitySettingsMaxAggregateOutputType = {
@@ -46,6 +48,8 @@ export type FestivitySettingsMaxAggregateOutputType = {
   previewUntil: Date | null
   appliedKey: string | null
   appliedIcon: string | null
+  birthdayImage: string | null
+  birthdayKey: string | null
 }
 
 export type FestivitySettingsCountAggregateOutputType = {
@@ -58,6 +62,8 @@ export type FestivitySettingsCountAggregateOutputType = {
   previewUntil: number
   appliedKey: number
   appliedIcon: number
+  birthdayImage: number
+  birthdayKey: number
   _all: number
 }
 
@@ -72,6 +78,8 @@ export type FestivitySettingsMinAggregateInputType = {
   previewUntil?: true
   appliedKey?: true
   appliedIcon?: true
+  birthdayImage?: true
+  birthdayKey?: true
 }
 
 export type FestivitySettingsMaxAggregateInputType = {
@@ -84,6 +92,8 @@ export type FestivitySettingsMaxAggregateInputType = {
   previewUntil?: true
   appliedKey?: true
   appliedIcon?: true
+  birthdayImage?: true
+  birthdayKey?: true
 }
 
 export type FestivitySettingsCountAggregateInputType = {
@@ -96,6 +106,8 @@ export type FestivitySettingsCountAggregateInputType = {
   previewUntil?: true
   appliedKey?: true
   appliedIcon?: true
+  birthdayImage?: true
+  birthdayKey?: true
   _all?: true
 }
 
@@ -181,6 +193,8 @@ export type FestivitySettingsGroupByOutputType = {
   previewUntil: Date | null
   appliedKey: string | null
   appliedIcon: string | null
+  birthdayImage: string | null
+  birthdayKey: string | null
   _count: FestivitySettingsCountAggregateOutputType | null
   _min: FestivitySettingsMinAggregateOutputType | null
   _max: FestivitySettingsMaxAggregateOutputType | null
@@ -214,6 +228,8 @@ export type FestivitySettingsWhereInput = {
   previewUntil?: Prisma.DateTimeNullableFilter<"FestivitySettings"> | Date | string | null
   appliedKey?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   appliedIcon?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
+  birthdayImage?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
+  birthdayKey?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
 }
 
 export type FestivitySettingsOrderByWithRelationInput = {
@@ -226,6 +242,8 @@ export type FestivitySettingsOrderByWithRelationInput = {
   previewUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   appliedKey?: Prisma.SortOrderInput | Prisma.SortOrder
   appliedIcon?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayKey?: Prisma.SortOrderInput | Prisma.SortOrder
 }
 
 export type FestivitySettingsWhereUniqueInput = Prisma.AtLeast<{
@@ -241,6 +259,8 @@ export type FestivitySettingsWhereUniqueInput = Prisma.AtLeast<{
   previewUntil?: Prisma.DateTimeNullableFilter<"FestivitySettings"> | Date | string | null
   appliedKey?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
   appliedIcon?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
+  birthdayImage?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
+  birthdayKey?: Prisma.StringNullableFilter<"FestivitySettings"> | string | null
 }, "guildId">
 
 export type FestivitySettingsOrderByWithAggregationInput = {
@@ -253,6 +273,8 @@ export type FestivitySettingsOrderByWithAggregationInput = {
   previewUntil?: Prisma.SortOrderInput | Prisma.SortOrder
   appliedKey?: Prisma.SortOrderInput | Prisma.SortOrder
   appliedIcon?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayImage?: Prisma.SortOrderInput | Prisma.SortOrder
+  birthdayKey?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.FestivitySettingsCountOrderByAggregateInput
   _max?: Prisma.FestivitySettingsMaxOrderByAggregateInput
   _min?: Prisma.FestivitySettingsMinOrderByAggregateInput
@@ -271,6 +293,8 @@ export type FestivitySettingsScalarWhereWithAggregatesInput = {
   previewUntil?: Prisma.DateTimeNullableWithAggregatesFilter<"FestivitySettings"> | Date | string | null
   appliedKey?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
   appliedIcon?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
+  birthdayImage?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
+  birthdayKey?: Prisma.StringNullableWithAggregatesFilter<"FestivitySettings"> | string | null
 }
 
 export type FestivitySettingsCreateInput = {
@@ -283,6 +307,8 @@ export type FestivitySettingsCreateInput = {
   previewUntil?: Date | string | null
   appliedKey?: string | null
   appliedIcon?: string | null
+  birthdayImage?: string | null
+  birthdayKey?: string | null
 }
 
 export type FestivitySettingsUncheckedCreateInput = {
@@ -295,6 +321,8 @@ export type FestivitySettingsUncheckedCreateInput = {
   previewUntil?: Date | string | null
   appliedKey?: string | null
   appliedIcon?: string | null
+  birthdayImage?: string | null
+  birthdayKey?: string | null
 }
 
 export type FestivitySettingsUpdateInput = {
@@ -307,6 +335,8 @@ export type FestivitySettingsUpdateInput = {
   previewUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appliedKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appliedIcon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FestivitySettingsUncheckedUpdateInput = {
@@ -319,6 +349,8 @@ export type FestivitySettingsUncheckedUpdateInput = {
   previewUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appliedKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appliedIcon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FestivitySettingsCreateManyInput = {
@@ -331,6 +363,8 @@ export type FestivitySettingsCreateManyInput = {
   previewUntil?: Date | string | null
   appliedKey?: string | null
   appliedIcon?: string | null
+  birthdayImage?: string | null
+  birthdayKey?: string | null
 }
 
 export type FestivitySettingsUpdateManyMutationInput = {
@@ -343,6 +377,8 @@ export type FestivitySettingsUpdateManyMutationInput = {
   previewUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appliedKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appliedIcon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FestivitySettingsUncheckedUpdateManyInput = {
@@ -355,6 +391,8 @@ export type FestivitySettingsUncheckedUpdateManyInput = {
   previewUntil?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   appliedKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   appliedIcon?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayImage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  birthdayKey?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type FestivitySettingsCountOrderByAggregateInput = {
@@ -367,6 +405,8 @@ export type FestivitySettingsCountOrderByAggregateInput = {
   previewUntil?: Prisma.SortOrder
   appliedKey?: Prisma.SortOrder
   appliedIcon?: Prisma.SortOrder
+  birthdayImage?: Prisma.SortOrder
+  birthdayKey?: Prisma.SortOrder
 }
 
 export type FestivitySettingsMaxOrderByAggregateInput = {
@@ -379,6 +419,8 @@ export type FestivitySettingsMaxOrderByAggregateInput = {
   previewUntil?: Prisma.SortOrder
   appliedKey?: Prisma.SortOrder
   appliedIcon?: Prisma.SortOrder
+  birthdayImage?: Prisma.SortOrder
+  birthdayKey?: Prisma.SortOrder
 }
 
 export type FestivitySettingsMinOrderByAggregateInput = {
@@ -391,6 +433,8 @@ export type FestivitySettingsMinOrderByAggregateInput = {
   previewUntil?: Prisma.SortOrder
   appliedKey?: Prisma.SortOrder
   appliedIcon?: Prisma.SortOrder
+  birthdayImage?: Prisma.SortOrder
+  birthdayKey?: Prisma.SortOrder
 }
 
 export type NullableDateTimeFieldUpdateOperationsInput = {
@@ -409,6 +453,8 @@ export type FestivitySettingsSelect<ExtArgs extends runtime.Types.Extensions.Int
   previewUntil?: boolean
   appliedKey?: boolean
   appliedIcon?: boolean
+  birthdayImage?: boolean
+  birthdayKey?: boolean
 }, ExtArgs["result"]["festivitySettings"]>
 
 export type FestivitySettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -421,6 +467,8 @@ export type FestivitySettingsSelectCreateManyAndReturn<ExtArgs extends runtime.T
   previewUntil?: boolean
   appliedKey?: boolean
   appliedIcon?: boolean
+  birthdayImage?: boolean
+  birthdayKey?: boolean
 }, ExtArgs["result"]["festivitySettings"]>
 
 export type FestivitySettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -433,6 +481,8 @@ export type FestivitySettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   previewUntil?: boolean
   appliedKey?: boolean
   appliedIcon?: boolean
+  birthdayImage?: boolean
+  birthdayKey?: boolean
 }, ExtArgs["result"]["festivitySettings"]>
 
 export type FestivitySettingsSelectScalar = {
@@ -445,9 +495,11 @@ export type FestivitySettingsSelectScalar = {
   previewUntil?: boolean
   appliedKey?: boolean
   appliedIcon?: boolean
+  birthdayImage?: boolean
+  birthdayKey?: boolean
 }
 
-export type FestivitySettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"guildId" | "defaultName" | "previewName" | "defaultImage" | "defaultKey" | "previewImage" | "previewUntil" | "appliedKey" | "appliedIcon", ExtArgs["result"]["festivitySettings"]>
+export type FestivitySettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"guildId" | "defaultName" | "previewName" | "defaultImage" | "defaultKey" | "previewImage" | "previewUntil" | "appliedKey" | "appliedIcon" | "birthdayImage" | "birthdayKey", ExtArgs["result"]["festivitySettings"]>
 
 export type $FestivitySettingsPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "FestivitySettings"
@@ -462,6 +514,8 @@ export type $FestivitySettingsPayload<ExtArgs extends runtime.Types.Extensions.I
     previewUntil: Date | null
     appliedKey: string | null
     appliedIcon: string | null
+    birthdayImage: string | null
+    birthdayKey: string | null
   }, ExtArgs["result"]["festivitySettings"]>
   composites: {}
 }
@@ -894,6 +948,8 @@ export interface FestivitySettingsFieldRefs {
   readonly previewUntil: Prisma.FieldRef<"FestivitySettings", 'DateTime'>
   readonly appliedKey: Prisma.FieldRef<"FestivitySettings", 'String'>
   readonly appliedIcon: Prisma.FieldRef<"FestivitySettings", 'String'>
+  readonly birthdayImage: Prisma.FieldRef<"FestivitySettings", 'String'>
+  readonly birthdayKey: Prisma.FieldRef<"FestivitySettings", 'String'>
 }
     
 
