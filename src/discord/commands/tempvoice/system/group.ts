@@ -10,5 +10,6 @@ export const guildChannelTypes = [
 
 export default command.group({
 	name: "system",
-	description: "Gerenciar os sistemas de canais de voz temporários.",
+	description:
+		"Gerenciar os sistemas de canais de voz temporários — Apenas administradores",
 });

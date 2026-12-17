@@ -11,7 +11,7 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "list",
-	description: "Lista os templates configurados de um sistema",
+	description: "Lista os templates configurados de um sistema — Apenas administradores",
 	options: [
 		{
 			name: "system",

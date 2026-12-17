@@ -11,7 +11,8 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "list",
-	description: "Listar todos os canais de entrada para canais temporários",
+	description:
+		"Listar todos os canais de entrada para canais temporários — Apenas administradores",
 	options: [
 		{
 			name: "system",

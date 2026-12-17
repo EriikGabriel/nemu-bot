@@ -11,7 +11,7 @@ import group from "./group.js";
 group.subcommand({
 	name: "add",
 	description:
-		"Adicionar um canal de voz como canal de entrada para canais temporários",
+		"Adicionar um canal de voz como canal de entrada para canais temporários — Apenas administradores",
 	options: [
 		{
 			name: "system",

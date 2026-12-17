@@ -14,7 +14,8 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "set",
-	description: "Define ou atualiza um template de canal temporário",
+	description:
+		"Define ou atualiza um template de canal temporário — Apenas administradores",
 	options: [
 		{
 			name: "system",

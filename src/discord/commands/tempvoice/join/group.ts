@@ -10,5 +10,6 @@ export const guildChannelTypes = [
 
 export default command.group({
 	name: "join",
-	description: "Gerenciar os canais de entrada para canais temporários.",
+	description:
+		"Gerenciar os canais de entrada para canais temporários — Apenas administradores",
 });

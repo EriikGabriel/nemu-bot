@@ -17,7 +17,6 @@ import {
 import { createCommand } from "#base";
 import { prisma } from "#database";
 
-// O grupo é visível aos membros para que possam indicar filmes; cada ação administrativa revalida permissões.
 const command = createCommand({
 	name: "cinema",
 	description: "Participar e organizar as noites de cinema",
@@ -38,7 +37,7 @@ async function execute(
 		await interaction.reply({
 			content:
 				access === "config"
-					? "Somente administradores e moderadores podem configurar os canais do cinema."
+					? "Somente administradores e moderadores podem usar este comando."
 					: "Seu cargo não permite organizar o cinema. Para indicar um filme, use /cinema suggest.",
 			flags: ["Ephemeral"],
 		});
@@ -79,18 +78,24 @@ async function showSearch(
 
 command.subcommand({
 	name: "panel",
-	description: "Abrir o painel privado de organização do cinema",
+	description:
+		"Abrir o painel privado de organização do cinema — Apenas administradores",
 	async run(interaction) {
-		await execute(interaction, async (guild) => {
-			await interaction.editReply(
-				await cinemaPanel(guild.id, interaction.user.id),
-			);
-		});
+		await execute(
+			interaction,
+			async (guild) => {
+				await interaction.editReply(
+					await cinemaPanel(guild.id, interaction.user.id),
+				);
+			},
+			"config",
+		);
 	},
 });
 command.subcommand({
 	name: "setup",
-	description: "Definir o canal público e a sala de voz do cinema",
+	description:
+		"Definir o canal público e a sala de voz do cinema — Apenas administradores",
 	options: [
 		{
 			name: "channel",
@@ -147,7 +152,8 @@ command.subcommand({
 });
 command.subcommand({
 	name: "search",
-	description: "Buscar um filme para conferir e adicionar à seleção privada",
+	description:
+		"Buscar um filme para conferir e adicionar à seleção privada — Apenas administradores",
 	options: [
 		{
 			name: "query",
@@ -200,7 +206,8 @@ command.subcommand({
 });
 command.subcommand({
 	name: "open",
-	description: "Preparar os horários e revisar a votação antes de publicar",
+	description:
+		"Preparar os horários e revisar a votação antes de publicar — Apenas administradores",
 	async run(interaction) {
 		if (!interaction.guild || !organizer(interaction)) {
 			await interaction.reply({

@@ -8,7 +8,8 @@ import { command } from "./command.js";
 
 command.subcommand({
 	name: "test",
-	description: "Envia um anúncio de teste no canal de aniversários configurado",
+	description:
+		"Envia um anúncio de teste no canal de aniversários configurado — Apenas administradores",
 	options: [
 		{
 			name: "day",

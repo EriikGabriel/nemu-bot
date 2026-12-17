@@ -6,7 +6,7 @@ import { command } from "./command.js";
 
 command.subcommand({
 	name: "channel",
-	description: "Define o canal para anúncios de aniversário",
+	description: "Define o canal para anúncios de aniversário — Apenas administradores",
 	options: [
 		{
 			name: "channel",

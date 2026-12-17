@@ -5,7 +5,7 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "state",
-	description: "Ativar ou desativar um sistema de salas",
+	description: "Ativar ou desativar um sistema de salas — Apenas administradores",
 	options: [
 		{
 			name: "system",

@@ -6,7 +6,8 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "delete",
-	description: "Excluir um sistema sem salas temporárias ativas",
+	description:
+		"Excluir um sistema sem salas temporárias ativas — Apenas administradores",
 	options: [
 		{
 			name: "name",

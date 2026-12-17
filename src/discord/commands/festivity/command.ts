@@ -18,18 +18,23 @@ import { createCommand } from "#base";
 
 const command = createCommand({
 	name: "festivity",
-	description: "Gerenciar nome e ícone do servidor em datas festivas",
+	description:
+		"Gerenciar nome e ícone do servidor em datas festivas — Apenas administradores",
+	defaultMemberPermissions: 0n,
 	dmPermission: false,
 });
 
 async function execute(
 	interaction: ChatInputCommandInteraction,
 	run: (guild: Guild) => Promise<void>,
+	access: "festivity" | "config" = "festivity",
 ) {
-	if (!interaction.guild || !canManage(interaction, "festivity")) {
+	if (!interaction.guild || !canManage(interaction, access)) {
 		await interaction.reply({
 			content:
-				"Somente administradores, moderadores e responsáveis pelas festividades podem usar este comando.",
+				access === "config"
+					? "Somente administradores e moderadores podem usar este comando."
+					: "Somente administradores, moderadores e responsáveis pelas festividades podem usar este comando.",
 			flags: ["Ephemeral"],
 		});
 		return;
@@ -82,7 +87,7 @@ function readServerName(interaction: ChatInputCommandInteraction) {
 command.subcommand({
 	name: "set",
 	description:
-		"Cadastrar ou atualizar uma festividade anual com ícone e nome opcional",
+		"Cadastrar ou atualizar uma festividade anual com ícone e nome opcional — Apenas administradores",
 	options: [
 		nameOption,
 		{
@@ -118,7 +123,8 @@ command.subcommand({
 });
 command.subcommand({
 	name: "default",
-	description: "Configurar o nome e o ícone fora das festividades",
+	description:
+		"Configurar o nome e o ícone fora das festividades — Apenas administradores",
 	options: [
 		imageUrlOption,
 		serverNameOption,
@@ -159,12 +165,17 @@ command.subcommand({
 });
 command.subcommand({
 	name: "panel",
-	description: "Ver o calendário, conferir ícones e testar festividades",
+	description:
+		"Ver o calendário, conferir ícones e testar festividades — Apenas administradores",
 	async run(interaction) {
-		await execute(interaction, async (guild) => {
-			await interaction.editReply(
-				await calendarPanel(guild.id, interaction.user.id),
-			);
-		});
+		await execute(
+			interaction,
+			async (guild) => {
+				await interaction.editReply(
+					await calendarPanel(guild.id, interaction.user.id),
+				);
+			},
+			"config",
+		);
 	},
 });

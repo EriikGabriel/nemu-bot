@@ -9,7 +9,8 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "remove",
-	description: "Remover um canal de entrada para canais temporários",
+	description:
+		"Remover um canal de entrada para canais temporários — Apenas administradores",
 	options: [
 		{
 			name: "channel",

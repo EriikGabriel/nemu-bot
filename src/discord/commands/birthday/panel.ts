@@ -5,7 +5,8 @@ import { command } from "./command.js";
 
 command.subcommand({
 	name: "panel",
-	description: "Configura a mensagem, o canal e o cargo de aniversário",
+	description:
+		"Configura a mensagem, o canal e o cargo de aniversário — Apenas administradores",
 	async run(interaction) {
 		if (!interaction.guild || !canManage(interaction, "config")) {
 			await interaction.reply({

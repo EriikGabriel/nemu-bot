@@ -10,7 +10,8 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "list",
-	description: "Listar todos os sistemas de canais temporários",
+	description:
+		"Listar todos os sistemas de canais temporários — Apenas administradores",
 
 	async run(interaction) {
 		if (!interaction.guild || !canManage(interaction, "config")) {

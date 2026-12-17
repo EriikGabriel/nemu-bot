@@ -11,7 +11,8 @@ import { command } from "./command.js";
 
 command.subcommand({
 	name: "icon",
-	description: "Define o ícone do servidor para dias de aniversário",
+	description:
+		"Define o ícone do servidor para dias de aniversário — Apenas administradores",
 	options: [
 		{
 			name: "image_url",

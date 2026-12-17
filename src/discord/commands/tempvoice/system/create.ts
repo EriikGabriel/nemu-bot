@@ -9,7 +9,7 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "create",
-	description: "Criar um novo sistema de canais temporários",
+	description: "Criar um novo sistema de canais temporários — Apenas administradores",
 
 	async run(interaction) {
 		if (!interaction.guild || !canManage(interaction, "config")) {

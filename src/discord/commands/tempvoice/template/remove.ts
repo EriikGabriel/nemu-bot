@@ -10,7 +10,7 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "remove",
-	description: "Remove um template de canal temporário",
+	description: "Remove um template de canal temporário — Apenas administradores",
 	options: [
 		{
 			name: "system",

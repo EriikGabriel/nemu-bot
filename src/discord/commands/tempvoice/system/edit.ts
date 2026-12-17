@@ -12,7 +12,7 @@ import group from "./group.js";
 
 group.subcommand({
 	name: "edit",
-	description: "Editar um sistema de canais temporários",
+	description: "Editar um sistema de canais temporários — Apenas administradores",
 	options: [
 		{
 			name: "name",

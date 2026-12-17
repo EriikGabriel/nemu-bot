@@ -12,7 +12,7 @@ import {
 
 command.subcommand({
 	name: "list",
-	description: "Lista os aniversários registrados",
+	description: "Lista os aniversários registrados — Apenas administradores",
 	options: [
 		{
 			name: "month",
