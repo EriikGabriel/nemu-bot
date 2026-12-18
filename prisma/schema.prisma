@@ -257,6 +257,37 @@ model SidequestProgress {
   @@index([completedAt])
 }
 
+model NemuPointsBalance {
+  guildId String
+  userId  String
+  balance BigInt @default(0)
+  earned  BigInt @default(0)
+
+  @@id([guildId, userId])
+  @@index([guildId, balance(sort: Desc), userId])
+  @@index([guildId, earned(sort: Desc), userId])
+}
+
+model NemuShopOrder {
+  id          String   @id
+  guildId     String
+  userId      String
+  kind        String
+  price       Int
+  detail      String?
+  movie       Json?
+  awardPeriod String?
+  pollId      String?
+  createdAt   DateTime @default(now())
+  fulfilledAt DateTime?
+  fulfilledBy String?
+
+  @@unique([guildId, awardPeriod])
+  @@index([guildId, userId, createdAt])
+  @@index([guildId, fulfilledAt, createdAt])
+  @@index([pollId])
+}
+
 model Festivity {
   id String @id @default(uuid())
   guildId String

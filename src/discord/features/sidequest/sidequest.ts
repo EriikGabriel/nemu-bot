@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto"
 import { Prisma, type SidequestBoard, type SidequestSettings } from "@database/prisma/client.js"
 import { createKeyedQueue } from "@lib/keyedQueue.js"
-import { localMidnight, saoPaulo, weekWindow } from "@lib/saoPauloCalendar.js"
+import { formatBrazilianDate, localMidnight, saoPaulo, weekWindow } from "@lib/saoPauloCalendar.js"
 import { type Client, type Guild, RESTJSONErrorCodes } from "discord.js"
 import cron from "node-cron"
 import { prisma } from "#database"
@@ -89,8 +89,8 @@ export function acceptSidequest(guildId: string, boardId: string, userId: string
     if ((board.revision ?? 0) !== revision) throw new SidequestError("O quadro foi atualizado. Abra /sidequest para ver as missões atuais.")
     const mission = missionsSchema.parse(board.missions)[slot]
     if (!mission) throw new SidequestError("Escolha uma das missões da semana.")
-    if (!missionIsOpen(mission.availableOn, now)) {
-      throw new SidequestError(`Essa missão abre em ${mission.availableOn}, no horário de São Paulo.`)
+    if (mission.availableOn && !missionIsOpen(mission.availableOn, now)) {
+      throw new SidequestError(`Essa missão abre em ${formatBrazilianDate(mission.availableOn)}, no horário de São Paulo.`)
     }
     await prisma.sidequestProgress.upsert({
       where: { boardId_userId_slot: { boardId, userId, slot } },

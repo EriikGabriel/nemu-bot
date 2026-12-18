@@ -5,6 +5,11 @@ const calendar = new Intl.DateTimeFormat("en", {
 })
 const offset = new Intl.DateTimeFormat("en", { timeZone: saoPaulo, timeZoneName: "longOffset" })
 
+export function formatBrazilianDate(isoDate: string) {
+  const [year, month, day] = isoDate.split("-")
+  return `${day}/${month}/${year}`
+}
+
 export function localDay(now: Date) {
   const parts = calendar.formatToParts(now)
   const part = (type: string) => Number(parts.find((value) => value.type === type)?.value)

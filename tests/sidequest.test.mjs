@@ -29,7 +29,7 @@ test("54 semanas têm objetivos distintos e o calendário substitui só a tercei
     const missions = draftWeek(date)
     assert.deepEqual(missions.map(({ points }) => points), [10, 20, 30])
     missions.forEach((mission, slot) => {
-      const signature = JSON.stringify([slot, mission.mode, mission.slugs, mission.genreId, mission.minutes])
+      const signature = JSON.stringify([slot, mission.mode, mission.slugs, mission.genreId, mission.minutes, mission.requiresFemaleProtagonist])
       assert.ok(!unique.has(signature), signature)
       unique.add(signature)
       if (mission.event) {
@@ -39,7 +39,10 @@ test("54 semanas têm objetivos distintos e o calendário substitui só a tercei
     })
   }
   assert.equal(unique.size, 162)
-  assert.equal(new Set(draftWeek(new Date("2027-03-08")).at(-1).credits).size, 2)
+  const womensDay = draftWeek(new Date("2027-03-08")).at(-1)
+  assert.equal(womensDay.requiresFemaleProtagonist, true)
+  assert.equal(womensDay.slugs, undefined)
+  assert.equal(womensDay.genreId, undefined)
   assert.equal(draftWeek(new Date("2027-03-22")).at(-1).event, "Páscoa")
   assert.deepEqual([...events].sort(), ["Ano-Novo", "Dia das Mulheres", "Dia do Gamer", "Natal", "Páscoa"])
 })
@@ -86,6 +89,24 @@ test("o tempo contabiliza somente observações próximas, após o aceite e no g
   tally = advanceTally(tally, mission, acceptedAt, observed(8, secondGame), observed(9, secondGame))
   tally = advanceTally(tally, mission, acceptedAt, observed(9, secondGame), observed(10, secondGame))
   assert.ok(isComplete(tally, mission))
+})
+
+test("o Dia das Mulheres aceita jogos de qualquer gênero com a etiqueta de protagonista mulher", () => {
+  const mission = draftWeek(new Date("2027-03-08")).at(-1)
+  const protagonist = { ...firstGame, femaleProtagonist: true }
+  const anotherGenre = { ...wrongGenre, femaleProtagonist: true }
+  const supportingCharacter = { ...secondGame, femaleProtagonist: false }
+  const tick = (tally, at, game) => advanceTally(tally, mission, 0, observed(at - 1, game), observed(at, game))
+  assert.equal(tick(emptyTally, 1, firstGame).time, 0)
+  assert.equal(tick(emptyTally, 1, supportingCharacter).time, 0)
+  assert.equal(tick(tick(emptyTally, 1, protagonist), 2, anotherGenre).time, 2 * minute)
+
+  const card = boardCard({ id: "board", closesAt: new Date("2027-03-15T03:00:00Z"), missions: [null, null, mission] })
+  const { content } = card.components[0].toJSON().components[0]
+  assert.match(content, /\*\*20 min\*\*/)
+  assert.match(content, /Protagonista mulher/)
+  assert.match(content, /igdb\.com\/categories\/female-protagonist/)
+  assert.match(content, /15\/03\/2027/)
 })
 
 test("duas sessões exigem o mesmo jogo e uma pausa visível de 15 minutos", () => {
@@ -147,7 +168,8 @@ test("busca do IGDB usa autenticação, aceita aliases e rejeita títulos ambíg
     if (oldSecret === undefined) delete process.env.IGDB_CLIENT_SECRET
     else process.env.IGDB_CLIENT_SECRET = oldSecret
   })
-  const game = { id: 321, name: "Jogo ™", slug: "jogo", genres: [31], alternative_names: [{ name: "Outro título" }] }
+  const game = { id: 321, name: "Jogo ™", slug: "jogo", genres: [31], alternative_names: [{ name: "Outro título" }], keywords: [{ slug: "female-protagonist" }] }
+  const edition = { id: 323, name: "Edição", slug: "edicao", version_parent: { id: game.id, keywords: game.keywords } }
   const fetch = t.mock.method(globalThis, "fetch", async (url, request) => {
     if (url.startsWith("https://id.twitch.tv/")) {
       assert.equal(request.body.get("grant_type"), "client_credentials")
@@ -155,12 +177,14 @@ test("busca do IGDB usa autenticação, aceita aliases e rejeita títulos ambíg
     }
     assert.equal(url, "https://api.igdb.com/v4/games")
     assert.equal(request.headers.Authorization, "Bearer mock-token")
-    return Response.json([game])
+    assert.match(request.body, /keywords\.slug/)
+    return Response.json([request.body.includes('"Edição"') ? edition : game])
   })
   assert.equal((await catalogGame("jogo")).id, game.id)
   const results = await Promise.all([resolvePlayingGame("Outro título"), resolvePlayingGame("Outro título")])
-  assert.ok(results.every((result) => result?.id === game.id))
+  assert.ok(results.every((result) => result?.id === game.id && result.femaleProtagonist))
   assert.equal(fetch.mock.callCount(), 3)
+  assert.equal((await resolvePlayingGame("Edição")).femaleProtagonist, true)
   const other = { ...game, id: 322, name: "Jogo" }
   assert.equal(matchGame("Jogo", [game, other]), null)
   assert.equal(matchGame("Jogo", [game, { ...other, version_parent: game.id }]).id, game.id)

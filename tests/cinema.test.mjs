@@ -39,6 +39,11 @@ test("um voto por membro, troca, encerramento e autorização por servidor", asy
   prisma.cinemaPoll.findUnique = async () => poll
   prisma.cinemaPoll.findUniqueOrThrow = async () => ({ ...poll, votes: [...votes.values()] })
   prisma.cinemaPoll.update = async ({ data }) => Object.assign(poll, data)
+  const ticketUpdates = []
+  prisma.nemuShopOrder.updateMany = async ({ where, data }) => {
+    assert.equal(where.pollId, "poll")
+    ticketUpdates.push(data)
+  }
   prisma.cinemaVote.upsert = async ({ create }) => votes.set(create.userId, { optionId: create.optionId })
   await castCinemaVote("guild", "poll", "user", "a")
   await castCinemaVote("guild", "poll", "user", "b")
@@ -67,6 +72,8 @@ test("um voto por membro, troca, encerramento e autorização por servidor", asy
   poll.status = "OPEN"
   poll.winnerId = null
   await finishCinemaPoll("guild", "poll", undefined, true)
+  assert.ok(ticketUpdates[0].fulfilledAt instanceof Date)
+  assert.deepEqual(ticketUpdates.at(-1), { pollId: null })
   assert.deepEqual(resets, ["guild", "guild", "guild"])
 })
 test("TMDB exige token, pede pt-BR e produz cartaz/trailer sem baixar imagens", async () => {

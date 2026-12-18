@@ -15,6 +15,7 @@ import type { Prisma } from "@database/prisma/client.js"
 import { createKeyedQueue } from "@lib/keyedQueue.js"
 import { votingResult } from "./cinemaRules.js"
 import { movieDetails } from "./tmdb.js"
+import { ticketForLineup } from "@features/nemu/shop.js"
 
 export const withCinemaLock = createKeyedQueue()
 
@@ -130,10 +131,12 @@ export async function removeCinemaMovies(guildId: string, ids: number[]) {
 export function cinemaSelectionKey(
   movies: CardMovie[],
   settings?: { channelId: string; voiceChannelId?: string | null },
+  ticketId?: string,
 ) {
   return createHash("sha256")
     .update(
       JSON.stringify({
+        ticketId,
         settings: settings
           ? { channelId: settings.channelId, voiceChannelId: settings.voiceChannelId ?? null }
           : null,
@@ -152,6 +155,20 @@ export function cinemaSelectionKey(
     )
     .digest("hex")
     .slice(0, 12)
+}
+
+export async function cinemaBallot(db: Pick<Prisma.TransactionClient, "cinemaMovie" | "nemuShopOrder">, guildId: string) {
+  const [selection, ticket] = await Promise.all([
+    db.cinemaMovie.findMany({ where: { guildId }, orderBy: { title: "asc" } }),
+    ticketForLineup(db, guildId),
+  ])
+  const movies = selection.map(({ id: _id, guildId: _guildId, ...movie }) => movie)
+  if (ticket && !movies.some(({ tmdbId }) => tmdbId === ticket.movie.tmdbId)) {
+    if (movies.length >= 10) throw new Error("Reserve uma das 10 vagas para o Ingresso Dourado. Remova um filme da seleção pelo painel.")
+    movies.push(ticket.movie)
+  }
+  if (movies.length < 2) throw new Error("Selecione pelo menos dois filmes com /cinema search.")
+  return { movies, ticket }
 }
 
 export async function openCinemaPoll(
@@ -180,20 +197,21 @@ export async function openCinemaPoll(
       },
     })
     if (active) throw new Error("Há uma votação aberta ou aguardando escolha. Use /cinema panel.")
-    const movies = await tx.cinemaMovie.findMany({ where: { guildId: guild.id }, orderBy: { title: "asc" } })
-    if (expectedSelection && cinemaSelectionKey(movies, settings) !== expectedSelection)
+    const { movies, ticket } = await cinemaBallot(tx, guild.id)
+    if (expectedSelection && cinemaSelectionKey(movies, settings, ticket?.id) !== expectedSelection)
       throw new Error("A seleção mudou desde a prévia. Prepare a votação novamente para conferir os filmes.")
-    if (movies.length < 2) throw new Error("Selecione pelo menos dois filmes com /cinema search.")
-    return tx.cinemaPoll.create({
+    const poll = await tx.cinemaPoll.create({
       data: {
         guildId: guild.id,
         channelId: settings.channelId,
         voiceChannelId: settings.voiceChannelId,
         endsAt,
         sessionAt,
-        options: { create: movies.map(({ id: _id, guildId: _guildId, ...movie }) => movie) },
+        options: { create: movies },
       },
     })
+    if (ticket) await tx.nemuShopOrder.update({ where: { id: ticket.id }, data: { pollId: poll.id } })
+    return poll
   })
 }
 
@@ -226,11 +244,13 @@ export async function finishCinemaPoll(guildId: string, pollId: string, choice?:
     if (poll.guildId !== guildId) throw new Error("Votação de outro servidor.")
     if (!["OPEN", "TIE", "NO_VOTES"].includes(poll.status)) return poll
 
-    if (cancel)
+    if (cancel) {
+      await tx.nemuShopOrder.updateMany({ where: { pollId, kind: "ticket" }, data: { pollId: null } })
       return tx.cinemaPoll.update({
         where: { id: pollId },
         data: { status: "CANCELLED", needsPublish: true },
       })
+    }
 
     const result = votingResult(
       poll.options.map((o) => o.id),
@@ -249,6 +269,10 @@ export async function finishCinemaPoll(guildId: string, pollId: string, choice?:
     const updated = await tx.cinemaPoll.update({
       where: { id: pollId },
       data: { status: winnerId ? "CLOSED" : result.status, winnerId, needsPublish: true },
+    })
+    if (winnerId) await tx.nemuShopOrder.updateMany({
+      where: { pollId, kind: "ticket", fulfilledAt: null },
+      data: { fulfilledAt: new Date() },
     })
     if (winnerId) await tx.cinemaMovie.deleteMany({ where: { guildId } })
     return updated

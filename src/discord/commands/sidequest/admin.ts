@@ -4,7 +4,8 @@ import { igdbConfigured } from "@features/sidequest/igdb.js"
 import { draftWeek, genres, resolveMission, type Draft } from "@features/sidequest/missions.js"
 import { configureSidequestAwards, currentSidequest, manageSidequestMission, SidequestError, syncSidequest } from "@features/sidequest/sidequest.js"
 import { calendarCard, inspectCard, missionDetailsCard } from "@features/sidequest/sidequestUI.js"
-import { weekWindow } from "@lib/saoPauloCalendar.js"
+import { matchesMission } from "@features/sidequest/tracking.js"
+import { formatBrazilianDate, weekWindow } from "@lib/saoPauloCalendar.js"
 import { validateDecorativeRole } from "@shared/decorativeRole.js"
 import {
   ApplicationCommandOptionType as Option, ChannelType, type ChatInputCommandInteraction,
@@ -109,7 +110,7 @@ async function adminRun(interaction: ChatInputCommandInteraction | ModalSubmitIn
 }
 
 const missionOptions = [
-  { name: "date", description: "Data da missão ou qualquer dia da semana correspondente (AAAA-MM-DD)", type: Option.String, required: true, minLength: 10, maxLength: 10 },
+  { name: "date", description: "Data da missão ou dia da semana correspondente (DD/MM/AAAA)", type: Option.String, required: true, minLength: 10, maxLength: 10 },
   { name: "slot", description: "Vaga no quadro semanal", type: Option.Integer, required: true, minValue: 1, maxValue: 3 },
 ] as const
 
@@ -120,9 +121,9 @@ const missionTypes = [
 ] as const
 
 const missionAdvancedOptions = [
-  { name: "points", description: "Pontos por concluir a missão", type: Option.Integer, minValue: 1, maxValue: 100 },
+  { name: "points", description: "Nemu Points por concluir a missão", type: Option.Integer, minValue: 1, maxValue: 100 },
   { name: "genre", description: "Gênero aceito", type: Option.Integer, choices: [
-    ...genres.map(({ id, name }) => ({ name, value: id })), { name: "Any genre", value: 0 },
+    ...genres.map(({ id, label }) => ({ name: label, value: id })), { name: "Qualquer gênero", value: 0 },
   ] },
   { name: "games", description: "Slugs do IGDB separados por vírgula (até 4). Use - para limpar", type: Option.String, maxLength: 200 },
   { name: "event", description: "Nome da data especial. Use - para limpar", type: Option.String, maxLength: 50 },
@@ -135,7 +136,7 @@ const missionTextFields = {
   thanks: { label: "Agradecimento", maxLength: 200, style: TextInputStyle.Paragraph },
 } as const
 
-function missionModal(customId: string, creating: boolean) {
+function missionModal(customId: string, creating: boolean, date: string, slot: number) {
   function textField(id: keyof typeof missionTextFields) {
     const { label, maxLength, style } = missionTextFields[id]
     return new LabelBuilder().setLabel(label).setTextInputComponent(
@@ -146,15 +147,15 @@ function missionModal(customId: string, creating: boolean) {
 
   return new ModalBuilder()
     .setCustomId(customId)
-    .setTitle(creating ? "Criar missão" : "Editar missão")
+    .setTitle(`${creating ? "Criar" : "Editar"} missão · ${formatBrazilianDate(date)} · Vaga ${slot + 1}`)
     .addLabelComponents(
-      textField("title"),
-      textField("objective"),
+      textField("title").setDescription(creating ? "Nome que aparece no mural." : "Preencha só o que deseja alterar."),
+      textField("objective").setDescription("Pedido da Nemu para os participantes."),
       new LabelBuilder().setLabel("Tipo de missão").setStringSelectMenuComponent(
         new StringSelectMenuBuilder().setCustomId("type").setRequired(creating).addOptions(...missionTypes),
       ),
       textField("minutes").setDescription("De 1 a 180, no total, por jogo ou por sessão."),
-      textField("thanks"),
+      textField("thanks").setDescription("Mensagem enviada ao concluir a missão."),
     )
 }
 
@@ -204,9 +205,9 @@ function editFields(options: ChatInputCommandInteraction["options"], fields: Mod
       try {
         const resolved = await resolveMission(draft)
         if ("games" in resolved && resolved.games) {
-          const eligible = new Set(resolved.games.filter((game) => !draft.genreId || game.genres.includes(draft.genreId)).map(({ id }) => id))
+          const eligible = new Set(resolved.games.filter((game) => matchesMission(game, resolved)).map(({ id }) => id))
           if (eligible.size < (draft.mode === "games" ? 2 : 1)) {
-            throw new SidequestError("Inclua jogos distintos suficientes que correspondam ao gênero escolhido e ao tipo da missão.")
+            throw new SidequestError("Inclua jogos distintos suficientes que atendam aos critérios da missão.")
           }
         }
       } catch (error) {
@@ -272,7 +273,7 @@ for (const action of ["create", "edit"] as const) {
     description: `${creating ? "Agende uma missão personalizada em uma vaga" : "Edite ou reagende uma missão do calendário"}${adminSuffix}`,
     options: [
       ...missionOptions, ...missionAdvancedOptions,
-      ...(!creating ? [{ name: "new-date", description: "Nova data de início, inclusive em outra semana (AAAA-MM-DD)", type: Option.String as const, minLength: 10, maxLength: 10 }] : []),
+      ...(!creating ? [{ name: "new-date", description: "Nova data de início (DD/MM/AAAA)", type: Option.String as const, minLength: 10, maxLength: 10 }] : []),
     ],
     async run(interaction) {
       if (!interaction.guild || !interaction.memberPermissions?.has(PermissionFlagsBits.Administrator)) {
@@ -280,12 +281,13 @@ for (const action of ["create", "edit"] as const) {
         return
       }
       const { options } = interaction
-      const date = options.getString("date", true)
       const slot = options.getInteger("slot", true) - 1
-      const newDate = creating ? date : options.getString("new-date") ?? undefined
+      let date: string
+      let newDate: string | undefined
       try {
-        missionDate(date)
-        if (newDate && !creating) missionDate(newDate)
+        date = missionDate(options.getString("date", true)).date
+        const requestedDate = creating ? null : options.getString("new-date")
+        newDate = creating ? date : requestedDate === null ? undefined : missionDate(requestedDate).date
       } catch (error) {
         if (!(error instanceof SidequestError)) throw error
         await interaction.reply({ content: error.message, flags: MessageFlags.Ephemeral })
@@ -293,7 +295,7 @@ for (const action of ["create", "edit"] as const) {
       }
 
       const customId = `sidequest/mission/${interaction.id}`
-      await interaction.showModal(missionModal(customId, creating))
+      await interaction.showModal(missionModal(customId, creating, date, slot))
       const submission = await interaction.awaitModalSubmit({
         time: 5 * 60_000,
         filter: (submitted) => submitted.customId === customId
@@ -316,7 +318,7 @@ for (const action of ["create", "edit"] as const) {
           await input.validateGames(mission)
           return mission
         }, newDate)
-        await submission.editReply(`Missão salva na semana de **${result.week}**, vaga **${slot + 1}**.${result.reset ? " O progresso em aberto afetado foi reiniciado. Os pontos conquistados foram mantidos." : ""}`)
+        await submission.editReply(`Missão salva na semana de **${formatBrazilianDate(result.week)}**, vaga **${slot + 1}**.${result.reset ? " O progresso em aberto afetado foi reiniciado. Os Nemu Points conquistados foram mantidos." : ""}`)
       })
     },
   })
@@ -331,7 +333,7 @@ for (const action of ["delete", "restore"] as const) {
       const { options } = interaction
       const result = await manageSidequestMission(guild, options.getString("date", true), options.getInteger("slot", true) - 1,
         () => action === "delete" ? null : undefined)
-      await interaction.editReply(`Missão ${action === "delete" ? "excluída" : "restaurada"} no calendário da semana de **${result.week}**.${result.reset ? " O progresso em aberto afetado foi reiniciado. Os pontos conquistados foram mantidos." : ""}`)
+      await interaction.editReply(`Missão ${action === "delete" ? "excluída" : "restaurada"} no calendário da semana de **${formatBrazilianDate(result.week)}**.${result.reset ? " O progresso em aberto afetado foi reiniciado. Os Nemu Points conquistados foram mantidos." : ""}`)
     }),
   })
 }

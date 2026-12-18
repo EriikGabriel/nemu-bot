@@ -21,6 +21,7 @@ test("registra comandos públicos e restritos em grupos com permissões distinta
     cinema: [false, ["open", "panel", "search", "setup", "suggest", "suggestions"]],
     dev: [false, ["binary", "challenge", "hello-world", "pair"]],
     festivity: [true, ["default", "panel", "set"]],
+    nemu: [false, ["points", "shop"]],
     room: [false, ["panel"]],
     sidequest: [false, ["leaderboard"]],
     "sidequest-admin": [true, ["calendar", "create", "delete", "edit", "inspect", "mission", "restore", "roles", "setup"]],
@@ -37,6 +38,12 @@ test("registra comandos públicos e restritos em grupos com permissões distinta
   const challenge = commands.find(({ name }) => name === "dev").options.find(({ name }) => name === "challenge")
   assert.equal(challenge.type, ApplicationCommandOptionType.Subcommand)
   assert.deepEqual(challenge.options.map(({ name }) => name), ["canal", "cargo"])
+
+  const points = commands.find(({ name }) => name === "nemu").options[0]
+  assert.equal(points.type, ApplicationCommandOptionType.SubcommandGroup)
+  assert.deepEqual(points.options.map(({ name }) => name), ["view", "set"])
+  const shop = commands.find(({ name }) => name === "nemu").options.find(({ name }) => name === "shop")
+  assert.deepEqual(shop.options.map(({ name }) => name), ["view", "orders", "deliver"])
 
   const sidequestAdmin = commands.find(({ name }) => name === "sidequest-admin")
   assert.ok(sidequestAdmin.options.every(({ description }) => description.endsWith(" — Apenas administradores")))

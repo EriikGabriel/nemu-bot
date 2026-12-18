@@ -28,17 +28,23 @@ async function observeGame(name: PlayingName, missions: Mission[]): Promise<Obse
   const normalized = normalizeGameName(name)
   const exact = missions.flatMap(({ games }) => games ?? [])
     .filter(({ title }) => normalized === normalizeGameName(title))
-  if (exact.length && new Set(exact.map(({ id }) => id)).size === 1) return exact[0]
+  const knownGame = exact.length && new Set(exact.map(({ id }) => id)).size === 1 ? exact[0] : undefined
+  if (knownGame && (knownGame.femaleProtagonist !== undefined || !missions.some(({ requiresFemaleProtagonist }) => requiresFemaleProtagonist))) {
+    return knownGame
+  }
   try {
     const game = await resolvePlayingGame(name)
-    return game ? { id: canonicalGameId(game), genres: game.genres } : undefined
+    if (!game) return knownGame
+    const id = canonicalGameId(game)
+    if (knownGame && knownGame.id !== id) return knownGame
+    return { id, genres: game.genres, femaleProtagonist: game.femaleProtagonist }
   } catch (error) {
     const now = Date.now()
     if (now - lastCatalogWarning >= 60_000) {
       lastCatalogWarning = now
       console.warn("[Sidequest] Não foi possível consultar o catálogo do IGDB.", error)
     }
-    return undefined
+    return knownGame
   }
 }
 

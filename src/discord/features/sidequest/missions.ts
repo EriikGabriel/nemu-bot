@@ -47,11 +47,13 @@ export const missionSchema = z.object({
   mode: z.enum(["time", "games", "sessions"]),
   genreId: z.number().int().optional(),
   genreLabel: z.string().optional(),
+  requiresFemaleProtagonist: z.boolean().optional(),
   games: z.array(z.object({
     id: z.number().int(),
     title: z.string(),
     url: z.url(),
     genres: z.array(z.number().int()).default([]),
+    femaleProtagonist: z.boolean().optional(),
   })).optional(),
   event: z.string().optional(),
   credits: z.array(z.url()).optional(),
@@ -85,10 +87,9 @@ function seasonalMission(monday: Date): Draft | undefined {
         genreId: 31, genreLabel: "aventura", minutes: 18,
       } },
       { date: Date.UTC(year, 2, 8), mission: {
-        event: "Dia das Mulheres", title: "Quem criou esses mundos?", mode: "time",
-        request: "Quero celebrar o trabalho de Maddy Thorson em Celeste e de Karla Zimonja em Gone Home. Visita um desses mundos por mim?",
-        slugs: ["celeste", "gone-home"], minutes: 20,
-        credits: ["https://www.celestegame.com/", "https://www.mobygames.com/game/61647/gone-home/credits/windows/"],
+        event: "Dia das Mulheres", title: "Elas no centro da história", mode: "time",
+        request: "Neste Dia das Mulheres, quero conhecer histórias protagonizadas por mulheres. Escolhe uma pra jogar?",
+        requiresFemaleProtagonist: true, minutes: 20,
       } },
       { date: easter(year), mission: {
         event: "Páscoa", title: "Pegadas até o esconderijo", mode: "sessions",
@@ -112,7 +113,6 @@ function seasonalMission(monday: Date): Draft | undefined {
       return {
         ...mission, points: 30,
         thanks: "Obrigada por dividir essa data comigo. Vou guardar a lembrança aqui no Quartinho.",
-        credits: "credits" in mission ? [...mission.credits] : undefined,
       }
     }
   }
@@ -155,7 +155,7 @@ export async function resolveMission({ slugs, ...mission }: Draft) {
     const game = await catalogGame(slug)
     if (!game) throw new Error(`O jogo ${slug} ainda não foi confirmado no IGDB.`)
     return {
-      id: canonicalGameId(game), title: game.name, genres: game.genres,
+      id: canonicalGameId(game), title: game.name, genres: game.genres, femaleProtagonist: game.femaleProtagonist,
       url: game.url ?? `https://www.igdb.com/games/${game.slug}`,
     }
   }))

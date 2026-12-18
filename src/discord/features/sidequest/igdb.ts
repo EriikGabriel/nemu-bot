@@ -2,19 +2,28 @@ import { setTimeout } from "node:timers/promises"
 import { createKeyedQueue } from "@lib/keyedQueue.js"
 import { z } from "zod"
 
+const keywords = z.array(z.object({ slug: z.string() })).default([])
+export const femaleProtagonistCategory = "https://www.igdb.com/categories/female-protagonist"
+
 const responseSchema = z.array(z.object({
   id: z.number().int(),
   slug: z.string(),
   name: z.string(),
   url: z.url().optional(),
   genres: z.array(z.number().int()).default([]),
-  version_parent: z.number().int().optional(),
+  version_parent: z.union([z.number().int(), z.object({ id: z.number().int(), keywords })]).optional(),
+  keywords,
   alternative_names: z.array(z.object({ name: z.string() })).default([]),
-}))
+}).transform(({ version_parent, keywords, ...game }) => ({
+  ...game,
+  version_parent: typeof version_parent === "object" ? version_parent.id : version_parent,
+  femaleProtagonist: [...keywords, ...(typeof version_parent === "object" ? version_parent.keywords : [])]
+    .some(({ slug }) => slug === "female-protagonist"),
+})))
 const tokenSchema = z.object({ access_token: z.string().min(1), expires_in: z.number().positive() })
 export type Game = z.infer<typeof responseSchema>[number]
 
-const fields = "id,name,slug,url,genres,version_parent,alternative_names.name"
+const fields = "id,name,slug,url,genres,keywords.slug,version_parent.id,version_parent.keywords.slug,alternative_names.name"
 const queue = createKeyedQueue()
 const lookups = createKeyedQueue()
 const cache = new Map<string, { game: Game | null; expiresAt: number }>()
@@ -91,7 +100,11 @@ export function matchGame(name: string, candidates: Game[]) {
   )
   if (new Set(matches.map(canonicalGameId)).size !== 1) return null
   const selected = matches.find(({ version_parent }) => !version_parent) ?? matches[0]
-  return { ...selected, genres: [...new Set(matches.flatMap(({ genres }) => genres))] }
+  return {
+    ...selected,
+    genres: [...new Set(matches.flatMap(({ genres }) => genres))],
+    femaleProtagonist: matches.some(({ femaleProtagonist }) => femaleProtagonist),
+  }
 }
 
 export function catalogGame(slug: string) {

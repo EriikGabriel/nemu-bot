@@ -21,7 +21,7 @@ export const emptyTally: Tally = {
   creditedThrough: 0,
 }
 
-export type ObservedGame = { id: number; genres: number[] }
+export type ObservedGame = { id: number; genres: number[]; femaleProtagonist?: boolean }
 export type Observation = {
   at: number
   game: ObservedGame | null | undefined // null: no game is visible; undefined: no reliable observation
@@ -30,6 +30,7 @@ export type Observation = {
 function eligible(game: ObservedGame, mission: Mission, tally: Tally) {
   return (!mission.games || mission.games.some(({ id }) => id === game.id))
     && (!mission.genreId || game.genres.includes(mission.genreId))
+    && (!mission.requiresFemaleProtagonist || game.femaleProtagonist === true)
     && (mission.mode !== "sessions" || !tally.sessions || tally.sessionGame === game.id)
 }
 

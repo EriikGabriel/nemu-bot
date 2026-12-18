@@ -118,6 +118,16 @@ export type SidequestRoleGrant = Prisma.SidequestRoleGrantModel
  */
 export type SidequestProgress = Prisma.SidequestProgressModel
 /**
+ * Model NemuPointsBalance
+ *
+ */
+export type NemuPointsBalance = Prisma.NemuPointsBalanceModel
+/**
+ * Model NemuShopOrder
+ *
+ */
+export type NemuShopOrder = Prisma.NemuShopOrderModel
+/**
  * Model Festivity
  * 
  */

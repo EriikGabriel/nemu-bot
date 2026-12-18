@@ -38,7 +38,7 @@ async function closedWinners(guildId: string, period: Period, now: Date) {
   const key = `${period}:${start.toISOString().slice(0, 10)}`
   const where = { guildId_period: { guildId, period: key } }
   const existing = await prisma.sidequestAward.findUnique({ where })
-  if (existing) return existing.winners
+  if (existing) return existing
   const rows = await prisma.sidequestProgress.groupBy({
     by: ["userId"],
     where: { board: { guildId }, completedAt: { gte: start, lt: end }, points: { gt: 0 } },
@@ -50,7 +50,13 @@ async function closedWinners(guildId: string, period: Period, now: Date) {
     userId, points: _sum.points ?? 0, missions: _count.slot, last: _max.completedAt,
   }))).slice(0, period === "month" ? 1 : 3).map(({ userId }) => userId)
   const award = await prisma.sidequestAward.upsert({ where, create: { guildId, period: key, winners }, update: {} })
-  return award.winners
+  return award
+}
+
+export async function latestClosedSidequestChampionship(guildId: string, now = new Date()) {
+  if (now.getTime() - rankingWindow("year", now).start.getTime() < 5 * 60_000) return null
+  if (!(await prisma.sidequestSettings.findUnique({ where: { guildId }, select: { guildId: true } }))) return null
+  return closedWinners(guildId, "year", now)
 }
 
 async function memberForAward(guild: Guild, userId: string) {
@@ -95,9 +101,9 @@ async function grantRole(guild: Guild, place: AwardPlace, role: Role, userId: st
 export async function syncSidequestAwards(guild: Guild, settings: SidequestSettings, now = new Date()) {
   // Allow the observations queued just before midnight to finish before freezing the final standings.
   if (now.getTime() - rankingWindow("month", now).start.getTime() < 5 * 60_000) return
-  const monthly = settings.monthlyRoleId ? await closedWinners(guild.id, "month", now) : []
+  const monthly = settings.monthlyRoleId ? (await closedWinners(guild.id, "month", now)).winners : []
   const annual = settings.annualFirstRoleId || settings.annualSecondRoleId || settings.annualThirdRoleId
-    ? await closedWinners(guild.id, "year", now) : []
+    ? (await closedWinners(guild.id, "year", now)).winners : []
 
   const targets = [
     ["mensal", monthly[0]], ["anual1", annual[0]], ["anual2", annual[1]], ["anual3", annual[2]],

@@ -7,13 +7,14 @@ export class SidequestError extends Error {}
 const day = 86_400_000
 export const weeksPerPage = 4
 
-export function missionDate(date: string) {
+export function missionDate(input: string) {
+  const date = input.replace(/^(\d{2})([ /])(\d{2})\2(\d{4})$/, "$4-$3-$1")
   const parsed = new Date(`${date}T00:00:00Z`)
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(parsed.getTime())
     || parsed.toISOString().slice(0, 10) !== date || parsed.getUTCFullYear() < 2000 || parsed.getUTCFullYear() > 2099) {
-    throw new SidequestError("Use uma data válida de 2000 a 2099 no formato AAAA-MM-DD.")
+    throw new SidequestError("Use uma data válida entre 2000 e 2099 no formato DD/MM/AAAA, como 08/03/2027.")
   }
-  return weekWindow(localMidnight(parsed))
+  return { ...weekWindow(localMidnight(parsed)), date }
 }
 
 export async function missionOverrides(guildId: string, weeks: string[]) {
@@ -51,7 +52,7 @@ export async function sidequestCalendar(guildId: string, range: number | string,
 
 export function missionRules(mission: Draft | null) {
   return mission && JSON.stringify([
-    mission.mode, mission.genreId, mission.minutes, mission.points, mission.availableOn,
+    mission.mode, mission.genreId, mission.minutes, mission.points, mission.availableOn, mission.requiresFemaleProtagonist,
     mission.slugs && [...mission.slugs].sort(),
   ])
 }

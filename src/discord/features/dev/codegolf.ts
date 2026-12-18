@@ -34,7 +34,7 @@ export function devRankings(entries: { userId: string; stage: number; points: nu
 function resultsCard(quiz: DevChallenge, rankings: ReturnType<typeof devRankings>) {
   const total = quiz.stages.reduce((sum, stage) => sum + stagePoints(stage), 0)
   const visible = rankings.slice(0, 15).map(({ position, userId, points, stages }) =>
-    `**${position}.º** <@${userId}> · **${points}/${total}** · ${stages.join(" / ")}`,
+    `**${position}.º** <@${userId}> · **${points}/${total} Nemu Points** · ${stages.join(" / ")}`,
   )
   const solutions = quiz.stages.map((stage, index) => {
     const { answer } = stage

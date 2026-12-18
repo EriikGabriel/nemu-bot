@@ -1,42 +1,58 @@
 import { type SidequestBoard } from "@database/prisma/client.js"
+import { formatBrazilianDate, saoPaulo } from "@lib/saoPauloCalendar.js"
 import { button, buttons } from "@shared/buttons.js"
 import { panelCard } from "@shared/panels.js"
 import { ButtonStyle, escapeMarkdown, time, TimestampStyles } from "discord.js"
 import { type sidequestCalendar } from "./catalog.js"
+import { femaleProtagonistCategory } from "./igdb.js"
 import { missionsSchema, type Draft, type Mission } from "./missions.js"
 import { tallySchema } from "./tracking.js"
 
 const color = 0x8c76e8
-const styles = [ButtonStyle.Success, ButtonStyle.Primary, ButtonStyle.Secondary]
-const dateFormat = new Intl.DateTimeFormat("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" })
+const dateFormat = new Intl.DateTimeFormat("pt-BR", {
+  timeZone: saoPaulo, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+})
+const protagonistLabel = "Protagonista mulher"
+const protagonistCatalog = `[Ver jogos com protagonista mulher no IGDB](<${femaleProtagonistCategory}>)`
 
 type Progress = { slot: number; completedAt: Date | null; tally: unknown; points?: number }
 type Rank = { position: number; userId: string; points: number; missions: number }
 
 function objective(mission: Mission) {
-  const { mode, minutes, genreLabel, games } = mission
+  const { mode, minutes, genreLabel, games, requiresFemaleProtagonist } = mission
   const titles = games?.map(({ title, url }) => {
     const label = escapeMarkdown(title.length > 75 ? `${title.slice(0, 72)}…` : title)
     return games.length <= 2 ? `[${label}](<${url}>)` : `**${label}**`
   }).join(" ou ")
-  const eligible = [titles, genreLabel && `jogos de **${escapeMarkdown(genreLabel)}**`].filter(Boolean).join(" dentro de ") || "**qualquer jogo reconhecido**"
-  if (mode === "games") return `Jogue dois títulos diferentes entre ${eligible}, ${minutes} min em cada.`
-  if (mode === "sessions") return `Escolha um título entre ${eligible} e jogue duas sessões de ${minutes} min no mesmo jogo, com pelo menos 15 min de pausa visível.`
-  return `Acumule ${minutes} min em ${eligible}.`
+  const eligible = [
+    titles,
+    genreLabel && `Gênero **${escapeMarkdown(genreLabel)}**`,
+    requiresFemaleProtagonist && `**${protagonistLabel}**`,
+  ].filter(Boolean).join(" · ")
+  const goal = mode === "games"
+    ? `**${minutes} min** em cada um de **2 jogos diferentes**.`
+    : mode === "sessions"
+      ? `**2 sessões de ${minutes} min** no mesmo jogo, com pelo menos 15 min de pausa visível.`
+      : `**${minutes} min** de jogo no total.`
+  return [
+    `**Meta** · ${goal}`,
+    `**O que conta** · ${eligible || "Qualquer jogo reconhecido pelo IGDB"}`,
+    requiresFemaleProtagonist && `-# ${protagonistCatalog}`,
+  ].filter(Boolean).join("\n")
 }
 
 function progressText(mission: Mission, progress?: Progress) {
   if (!progress) return ""
-  if (progress.completedAt) return `✅ **Concluída** · +${progress.points ?? mission.points} pts\n> ${escapeMarkdown(mission.thanks)}`
+  if (progress.completedAt) return `✅ **Concluída** · +${progress.points ?? mission.points} Nemu Points\n> ${escapeMarkdown(mission.thanks)}`
   const tally = tallySchema.parse(progress.tally)
   const minutes = (ms: number) => Math.floor(ms / 60_000)
-  if (mission.mode === "time") return `**Em andamento** · ${minutes(tally.time)}/${mission.minutes} min`
+  if (mission.mode === "time") return `**Seu progresso** · ${minutes(tally.time)}/${mission.minutes} min`
   if (mission.mode === "sessions") {
     const current = tally.sessionCounted ? " · Aguardando nova sessão" : ` · ${minutes(tally.sessionTime)}/${mission.minutes} min na sessão atual`
-    return `**Em andamento** · ${tally.sessions}/2 sessões${current}`
+    return `**Seu progresso** · ${tally.sessions}/2 sessões${current}`
   }
   const games = Object.values(tally.games).sort((a, b) => b - a)
-  return `**Em andamento** · ${minutes(games[0] ?? 0)}/${mission.minutes} min no primeiro jogo · ${minutes(games[1] ?? 0)}/${mission.minutes} no segundo`
+  return `**Seu progresso** · ${minutes(games[0] ?? 0)}/${mission.minutes} min no primeiro jogo · ${minutes(games[1] ?? 0)}/${mission.minutes} min no segundo`
 }
 
 export function boardCard(board: SidequestBoard, progress?: Progress[]) {
@@ -46,8 +62,9 @@ export function boardCard(board: SidequestBoard, progress?: Progress[]) {
     if (!mission) return []
     const state = progress?.find((row) => row.slot === slot)
     return [
-      `### ${slot + 1}. ${escapeMarkdown(mission.title)} · ${mission.points} pts${mission.event ? ` · ${escapeMarkdown(mission.event)}` : ""}`,
-      mission.availableOn && `Disponível a partir de **${mission.availableOn.split("-").reverse().join("/")}**, no horário de São Paulo.`,
+      `### ${slot + 1}. ${escapeMarkdown(mission.title)}`,
+      `**+${mission.points} Nemu Points**${mission.event ? ` · ${escapeMarkdown(mission.event)}` : ""}`,
+      mission.availableOn && `**A partir de** ${formatBrazilianDate(mission.availableOn)} (São Paulo)`,
       `> ${escapeMarkdown(mission.request)}`,
       objective(mission),
       progressText(mission, state),
@@ -56,15 +73,15 @@ export function boardCard(board: SidequestBoard, progress?: Progress[]) {
   const accept = missions.flatMap((mission, slot) => {
     if (!mission) return []
     const state = progress?.find((row) => row.slot === slot)
-    return button(`sidequest/accept/${board.id}/${slot}/${board.revision ?? 0}`, state ? (state.completedAt ? `${slot + 1} · Concluída` : `${slot + 1} · Aceita`) : `Aceitar missão ${slot + 1}`, styles[slot])
+    return button(`sidequest/accept/${board.id}/${slot}/${board.revision ?? 0}`, state ? (state.completedAt ? `${slot + 1} · Concluída` : `${slot + 1} · Aceita`) : `Aceitar missão ${slot + 1}`, state ? ButtonStyle.Secondary : ButtonStyle.Primary)
       .setDisabled(Boolean(state))
   })
   return panelCard(color, progress ? "Meu progresso nas sidequests" : "Pedidos da Nemu", [
-    entries.length ? "Deixei alguns bilhetes no Quartinho. Tem tempo pra me ajudar?" : "O mural está sem pedidos nesta semana.",
-    `Fecha ${expiry} · ${dateFormat.format(board.closesAt)} (São Paulo)`,
+    `**Encerra** ${expiry} · ${dateFormat.format(board.closesAt)} (São Paulo)`,
+    entries.length ? "Aceite uma missão e mantenha o jogo visível na sua atividade do Discord para contar o tempo." : "O mural está sem pedidos nesta semana.",
     ...entries,
-    "-# Ao aceitar, a Nemu conta o jogo visível na sua atividade do Discord. A contagem pausa se a presença estiver oculta ou o jogo não for identificado. Missões concluídas somam pontos nos placares do servidor. Catálogo do IGDB.",
-  ].join("\n\n"), [
+    entries.length && "-# O tempo pausa se a atividade ficar oculta ou o jogo não for identificado. Ao concluir, você recebe Nemu Points no saldo e nos placares do servidor.",
+  ].filter(Boolean).join("\n\n"), [
     ...(accept.length ? [{ row: buttons(...accept) }] : []),
     { row: buttons(
       button("sidequest/current", progress ? "Atualizar progresso" : "Meu progresso"),
@@ -81,11 +98,11 @@ export function rankingCard(period: "month" | "year", rows: Rank[], now = new Da
     ...(period === "month" ? { month: "long" } : {}),
   }).format(now)
   const lines = rows.slice(0, 15).map(({ position, userId, points, missions }) =>
-    `**${position}º** <@${userId}> · **${points} pts** · ${missions} ${missions === 1 ? "missão" : "missões"}`,
+    `**${position}º** <@${userId}> · **${points} Nemu Points** · ${missions} ${missions === 1 ? "missão" : "missões"}`,
   )
   if (rows.length > 15) lines.push(`-# Exibindo 15 de ${rows.length} participantes.`)
   return panelCard(color, `Placar ${period === "month" ? "mensal" : "anual"} de sidequests`, [
-    `**${label}** · Pontos deste servidor`,
+    `**${label}** · Nemu Points ganhos em sidequests`,
     lines.length ? lines.join("\n") : "Ainda ninguém pontuou neste período.",
     "-# Para os cargos, empates em pontos são decididos por missões concluídas e depois por quem atingiu a pontuação final primeiro.",
   ].join("\n\n"))
@@ -93,12 +110,12 @@ export function rankingCard(period: "month" | "year", rows: Rank[], now = new Da
 
 export function inspectCard(board: SidequestBoard, channelId: string, counts: { slot: number; accepted: number; completed: number }[]) {
   return panelCard(color, "Sidequests · Semana ativa", [
-    `**Publicação** <#${channelId}> · **Semana** ${board.week} · **Fecha** ${dateFormat.format(board.closesAt)} (São Paulo)`,
+    `**Publicação** <#${channelId}> · **Semana** ${formatBrazilianDate(board.week)}\n**Encerra** ${dateFormat.format(board.closesAt)} (São Paulo)`,
     ...missionsSchema.parse(board.missions).map((mission, slot) => {
       if (!mission) return `### ${slot + 1}. Vaga sem missão`
       const count = counts.find((row) => row.slot === slot)
       return [
-        `### ${slot + 1}. ${escapeMarkdown(mission.title)} · ${mission.points} pts`,
+        `### ${slot + 1}. ${escapeMarkdown(mission.title)} · ${mission.points} Nemu Points`,
         mission.event && escapeMarkdown(mission.event),
         objective(mission),
         mission.games?.map(({ id, title }) => `${escapeMarkdown(title)} · ID IGDB \`${id}\``).join(" · "),
@@ -115,16 +132,16 @@ const modeLabel = { time: "Tempo acumulado", games: "Dois jogos diferentes", ses
 export function calendarCard(calendar: Awaited<ReturnType<typeof sidequestCalendar>>) {
   const { year, range, page, pages, weeks } = calendar
   return panelCard(color, `Calendário de sidequests · ${year ?? "54 semanas"}`, [
-    `Página **${page}/${pages}** · Use a data da semana e o número da vaga em /sidequest-admin mission, edit ou delete.`,
+    `Página **${page} de ${pages}** · Para abrir detalhes, use \`/sidequest-admin mission\` com a data e a vaga.`,
     ...weeks.map(({ week, missions }) => [
-      `### Semana de ${week}`,
+      `### Semana de ${formatBrazilianDate(week)}`,
       ...missions.map(({ original, mission, changed }, slot) => {
         if (!mission) return `${slot + 1}. **Vaga removida** · Padrão: ${escapeMarkdown(original.title)}`
         const tags = [mission.event && escapeMarkdown(mission.event), changed && "Personalizada"].filter(Boolean)
         const eligible = mission.slugs
           ? (mission.slugs.length === 1 ? mission.slugs[0].slice(0, 45) : `${mission.slugs.length} jogos elegíveis`)
-          : mission.genreLabel
-        return `${slot + 1}. **${escapeMarkdown(mission.title)}** · ${modeLabel[mission.mode]} · ${mission.points} pts${eligible ? ` · ${escapeMarkdown(eligible)}` : ""}${tags.length ? ` · ${tags.join(" · ")}` : ""}`
+          : mission.requiresFemaleProtagonist ? protagonistLabel : mission.genreLabel
+        return `${slot + 1}. **${escapeMarkdown(mission.title)}** · ${modeLabel[mission.mode]} · ${mission.points} Nemu Points${eligible ? ` · ${escapeMarkdown(eligible)}` : ""}${tags.length ? ` · ${tags.join(" · ")}` : ""}`
       }),
     ].join("\n")),
   ].join("\n\n"), [
@@ -140,15 +157,16 @@ export function missionDetailsCard(week: string, slot: number, original: Draft, 
     return [
       `**${escapeMarkdown(mission.title)}**`,
       `> ${escapeMarkdown(mission.request.replace("{jogo}", () => mission.slugs?.join(" ou ") ?? "o jogo escolhido"))}`,
-      `**Validação** · ${modeLabel[mission.mode]} · ${mission.minutes} min · ${mission.points} pts`,
-      `**Início** · ${mission.availableOn ?? week} (São Paulo)`,
+      `**Validação** · ${modeLabel[mission.mode]} · ${mission.minutes} min · ${mission.points} Nemu Points`,
+      `**Início** · ${formatBrazilianDate(mission.availableOn ?? week)} (São Paulo)`,
+      mission.requiresFemaleProtagonist && `**O que conta** · ${protagonistLabel} · ${protagonistCatalog}`,
       mission.genreLabel && `**Gênero** · ${escapeMarkdown(mission.genreLabel)} (IGDB ${mission.genreId})`,
       mission.slugs && `**Jogos IGDB** · ${mission.slugs.map((slug) => `[${escapeMarkdown(slug)}](<https://www.igdb.com/games/${slug}>)`).join(" · ")}`,
       mission.event && `**Evento** · ${escapeMarkdown(mission.event)}`,
       `**Agradecimento** · ${escapeMarkdown(mission.thanks)}`,
     ].filter(Boolean).join("\n")
   }
-  return panelCard(color, `Sidequests · ${week} · Vaga ${slot + 1}`, [
+  return panelCard(color, `Sidequests · ${formatBrazilianDate(week)} · Vaga ${slot + 1}`, [
     override === undefined ? "### Missão padrão" : "### Missão do calendário",
     override === null ? "Essa vaga foi removida." : details(override ?? original),
     override !== undefined && `### Padrão da rotação\n${details(original)}`,

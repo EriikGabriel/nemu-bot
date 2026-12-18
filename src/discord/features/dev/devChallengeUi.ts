@@ -14,7 +14,7 @@ const back = (roundId: string) => button(`codegolf/overview/${roundId}`, "Ver et
 export function challengeCard(round: ChallengeRound, quiz: DevChallenge, winnerRoleId?: string | null) {
   const due = Math.floor(round.closesAt.getTime() / 1000)
   const stages = quiz.stages.map((stage, index) =>
-    `**${stageLabels[index]}** · ${stage.title} · ${stagePoints(stage)} pts`,
+    `**${stageLabels[index]}** · ${stage.title} · ${stagePoints(stage)} Nemu Points`,
   ).join("\n")
 
   return panelCard(
@@ -37,16 +37,16 @@ export function challengeCard(round: ChallengeRound, quiz: DevChallenge, winnerR
 
 export function challengeHelp() {
   return panelCard(challengeColor, "Como jogar", [
-    "**Escolha uma etapa.** Abertura, Investigação e Especialista valem até **5, 10 e 15 pontos**. Jogue na ordem que quiser.",
-    "**Responda em privado.** Use o botão da alternativa ou preencha os campos pedidos em JSON. Cada campo correto soma pontos. Você tem um envio final por etapa.",
-    "**Confira o placar.** O resultado sai na segunda-feira à meia-noite em São Paulo. Em caso de empate, contam a nota em Especialista, depois a de Investigação e, por fim, quem atingiu a pontuação primeiro. Se o servidor tiver um cargo de campeão, o vencedor recebe o cargo até o fim da próxima rodada.",
+    "**Escolha uma etapa.** Abertura, Investigação e Especialista valem até **5, 10 e 15 Nemu Points**. Jogue na ordem que quiser.",
+    "**Responda em privado.** Use o botão da alternativa ou preencha os campos pedidos em JSON. Cada campo correto rende Nemu Points. Você tem um envio final por etapa.",
+    "**Confira o placar.** O resultado e o crédito de Nemu Points saem no fechamento, à meia-noite de segunda-feira em São Paulo. Em caso de empate, contam a nota em Especialista, depois a de Investigação e, por fim, quem atingiu a pontuação primeiro. Se o servidor tiver um cargo de campeão, o vencedor recebe o cargo até o fim da próxima rodada.",
   ].join("\n\n"))
 }
 
 export function stageCard(roundId: string, index: number, stage: DevStage, answered: boolean) {
   const { answer } = stage
   const body = [
-    `-# ${stageLabels[index]} · ${stagePoints(stage)} pts · ${answered ? "Resposta registrada" : "Um envio final"}`,
+    `-# ${stageLabels[index]} · ${stagePoints(stage)} Nemu Points · ${answered ? "Resposta registrada" : "Um envio final"}`,
     stage.prompt,
   ]
   const navigation = { row: buttons(back(roundId), help()) }
@@ -64,7 +64,7 @@ export function stageCard(roundId: string, index: number, stage: DevStage, answe
   if (!answered) {
     body.push(
       "**Campos do objeto JSON**\n" +
-      Object.entries(answer.checks).map(([key, item]) => `\`${key}\` · ${item.points} pts`).join("  •  "),
+      Object.entries(answer.checks).map(([key, item]) => `\`${key}\` · ${item.points} Nemu Points`).join("  •  "),
     )
   }
   return panelCard(challengeColor, stage.title, body.join("\n\n"), [
@@ -84,7 +84,7 @@ export function challengeReceipt(roundId: string, choice?: string) {
     "Resposta registrada",
     [
       choice ? `Você escolheu a alternativa **${choice}**.` : undefined,
-      "O placar e o gabarito serão publicados no fechamento da rodada.",
+      "O placar, o gabarito e o crédito de Nemu Points saem no fechamento da rodada.",
     ].filter(Boolean).join("\n"),
     [{ row: buttons(back(roundId), help()) }],
   )

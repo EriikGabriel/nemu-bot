@@ -11,6 +11,7 @@ const { prisma } = await import("../build/database/index.js")
 const { awardOrder, closedWindow, syncSidequestAwards } = await import("../build/discord/features/sidequest/awards.js")
 const { missionDate, sidequestCalendar } = await import("../build/discord/features/sidequest/catalog.js")
 const { draftWeek } = await import("../build/discord/features/sidequest/missions.js")
+const { calendarCard, inspectCard, missionDetailsCard } = await import("../build/discord/features/sidequest/sidequestUI.js")
 const { acceptSidequest, manageSidequestMission, missionIsOpen } = await import("../build/discord/features/sidequest/sidequest.js")
 const { weekWindow } = await import("../build/lib/saoPauloCalendar.js")
 const { ConstaticApp } = await import(new URL("./app.js", import.meta.resolve("@constatic/base")))
@@ -35,7 +36,7 @@ async function runMissionCommand(action, {
     assert.equal(flags, MessageFlags.Ephemeral)
     result[target] = content
   }
-  const values = { date: "2027-03-08", slot: 1, ...options }
+  const values = { date: "08/03/2027", slot: 1, ...options }
   await commands.onCommand({
     id: "interaction", guild, guildId: guild.id, user, memberPermissions: permissions(isAdmin),
     commandName: "sidequest-admin", commandType: ApplicationCommandType.ChatInput,
@@ -89,6 +90,7 @@ test("os subcomandos abrem o modal, aplicam os padrões e aceitam edição parci
   const created = await runMissionCommand("create", {
     fields: { title: "  Novo pedido ", objective: "Jogue um pouco", type: "time", minutes: "30" },
   })
+  assert.equal(created.modal.title, "Criar missão · 08/03/2027 · Vaga 1")
   assert.deepEqual(created.modal.components.map(({ component }) => [component.custom_id, component.required]), [
     ["title", true], ["objective", true], ["type", true], ["minutes", true], ["thanks", false],
   ])
@@ -107,8 +109,8 @@ test("os subcomandos abrem o modal, aplicam os padrões e aceitam edição parci
   assert.match(edited.submissionReply, /Missão salva/)
   assert.deepEqual(overrides.get("2027-03-08").mission, { ...mission, title: "Título atualizado" })
 
-  const moved = await runMissionCommand("edit", { options: { "new-date": "2027-03-16", points: 25 } })
-  assert.match(moved.submissionReply, /2027-03-15/)
+  const moved = await runMissionCommand("edit", { options: { "new-date": "16 03 2027", points: 25 } })
+  assert.match(moved.submissionReply, /15\/03\/2027/)
   assert.equal(overrides.get("2027-03-15").mission.availableOn, "2027-03-16")
   assert.equal(overrides.get("2027-03-15").mission.points, 25)
 })
@@ -118,8 +120,8 @@ test("o formulário rejeita dados inválidos e falta de permissão e permite exp
   const denied = await runMissionCommand("create", { isAdmin: false })
   assert.match(denied.slashReply, /Apenas administradores/)
   assert.equal(denied.modal, undefined)
-  const invalidDate = await runMissionCommand("edit", { options: { "new-date": "2027-02-29" } })
-  assert.match(invalidDate.slashReply, /data válida/)
+  const invalidDate = await runMissionCommand("edit", { options: { "new-date": "29/02/2027" } })
+  assert.match(invalidDate.slashReply, /DD\/MM\/AAAA/)
   assert.equal(invalidDate.modal, undefined)
   assert.match((await runMissionCommand("create")).submissionReply, /Título/)
   assert.match((await runMissionCommand("edit")).submissionReply, /pelo menos um campo/)
@@ -146,12 +148,20 @@ test("o calendário mostra toda a rotação e mescla alterações apenas do pró
   const weeks = pages.flatMap(({ weeks }) => weeks)
   assert.equal(weeks.length, 54)
   assert.equal(new Set(weeks.map(({ week }) => week)).size, 54)
-  assert.deepEqual(weeks[0].missions.map(({ mission }) => mission?.title), [custom.title, undefined, "Quem criou esses mundos?"])
+  assert.deepEqual(weeks[0].missions.map(({ mission }) => mission?.title), [custom.title, undefined, "Elas no centro da história"])
   assert.notEqual(weeks[0].missions[0].original.title, custom.title)
   assert.equal(missionDate("2027-03-14").period, date)
+  assert.equal(missionDate("14/03/2027").period, date)
+  assert.equal(missionDate("29 02 2028").date, "2028-02-29")
   assert.throws(() => missionDate("2027-02-29"), /data válida/)
   assert.equal(missionIsOpen("2027-03-11", new Date("2027-03-11T02:59:59Z")), false)
   assert.equal(missionIsOpen("2027-03-11", new Date("2027-03-11T03:00:00Z")), true)
+  const content = (card) => card.components[0].toJSON().components[0].content
+  assert.match(content(calendarCard(pages[0])), /Semana de 08\/03\/2027/)
+  assert.match(content(calendarCard(pages[0])), /Protagonista mulher/)
+  assert.match(content(missionDetailsCard(date, 0, weeks[0].missions[0].original, custom)), /11\/03\/2027/)
+  const board = { week: date, closesAt: new Date("2027-03-15T03:00:00Z"), missions: draftWeek(new Date(date)) }
+  assert.match(content(inspectCard(board, "channel", [])), /15\/03\/2027/)
 })
 
 test("editar a semana ativa preserva os pontos e invalida somente o progresso em aberto da vaga", async (t) => {

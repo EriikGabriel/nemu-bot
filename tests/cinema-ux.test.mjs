@@ -125,6 +125,7 @@ test("membro pode abrir sugestão, mas não aceitar indicação nem manipular co
 })
 test("preparar votação só gera prévia com resumo e impressão da seleção; não cria votação", async () => {
   const selection = [movie, { ...movie, tmdbId: 2, title: "Outro" }]
+  prisma.nemuShopOrder.findFirst = async () => null
   prisma.cinemaMovie.findMany = async () => selection
   prisma.cinemaSettings.findUnique = async () => ({ channelId: "channel" })
   prisma.cinemaPoll.create = async () => {

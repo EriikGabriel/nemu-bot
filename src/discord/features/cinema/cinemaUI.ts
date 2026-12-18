@@ -11,7 +11,7 @@ import { prisma } from "#database";
 import { formatDuration, parseDuration } from "@lib/duration.js";
 import { button, buttons } from "@shared/buttons.js";
 import { panelCard, panelMenu } from "@shared/panels.js";
-import { cinemaSelectionKey, latestCinemaPoll, movieCard } from "./cinema.js";
+import { cinemaBallot, cinemaSelectionKey, latestCinemaPoll, movieCard } from "./cinema.js";
 import { parseCinemaSession, votingResult } from "./cinemaRules.js";
 import { movieDetails, searchMovies } from "./tmdb.js";
 
@@ -504,26 +504,17 @@ export async function openConfirmation(
 			"A sessão precisa acontecer depois do fim da votação. Abra o formulário e ajuste os horários.",
 		);
 
-	const [settings, movies] = await Promise.all([
-		prisma.cinemaSettings.findUnique({ where: { guildId } }),
-		prisma.cinemaMovie.findMany({
-			where: { guildId },
-			orderBy: { title: "asc" },
-		}),
-	]);
+	const settings = await prisma.cinemaSettings.findUnique({ where: { guildId } });
 	if (!settings)
 		throw new Error(
 			"Configure os canais com /cinema setup antes de abrir a votação.",
 		);
-	if (movies.length < 2)
-		throw new Error(
-			"Adicione pelo menos dois filmes à seleção antes de abrir a votação.",
-		);
-	const id = `cinema/publish/${userId}/${duration}/${session.getTime()}/${cinemaSelectionKey(movies, settings)}/${Date.now() + 600000}`;
+	const { movies, ticket } = await cinemaBallot(prisma, guildId);
+	const id = `cinema/publish/${userId}/${duration}/${session.getTime()}/${cinemaSelectionKey(movies, settings, ticket?.id)}/${Date.now() + 600000}`;
 	const list = movies
 		.map(
 			(movie) =>
-				`• ${escapeMarkdown(movie.title.slice(0, 100))} (${movie.year || "sem ano"})`,
+			`• ${escapeMarkdown(movie.title.slice(0, 100))} (${movie.year || "sem ano"})${movie.tmdbId === ticket?.movie.tmdbId ? " · 🎟️ Ingresso Dourado" : ""}`,
 		)
 		.join("\n");
 	return cinemaCard(

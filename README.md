@@ -17,13 +17,21 @@ Para abrir uma sala de pair programming, entre em uma call do servidor e escolha
 
 **Desafio Dev semanal.** A administração ou moderação escolhe o canal com `/dev challenge canal:#programacao`. Use `/dev challenge` para jogar e **Como jogar** para ler as regras. A rotação tem 54 desafios e o placar fecha à meia-noite de segunda-feira, no horário de São Paulo. Configure o prêmio com `/dev challenge cargo:@Campeão Dev`. Use um cargo decorativo dedicado abaixo do cargo do Nemu, que precisa de **Gerenciar cargos**.
 
+**Nemu Points.** Use `/nemu points view` para ver seu saldo e o ranking do servidor. As sidequests creditam os pontos ao concluir a missão. O Desafio Dev credita no fechamento da rodada, junto com o gabarito. O saldo é por servidor e continua acumulado entre rodadas, meses e anos. Administradores podem definir o saldo de um membro com `/nemu points set usuário:@membro saldo:100`.
+
+**Lojinha da Nemu.** Abra `/nemu shop view` para encontrar o **Ingresso Dourado** (300), o **Pedido à Nemu** (600) e a **Caixa da Última Página**, reservada a quem vence o ranking anual de sidequests. O ingresso reserva uma vaga para seu filme na próxima votação. Há um ingresso ativo por servidor, e o filme volta à fila se a votação for cancelada. Compras debitam o saldo disponível e preservam o total conquistado no ranking.
+
+Use `/nemu shop orders` para acompanhar seus resgates. A administração consulta a fila manual com `/nemu shop orders entregas:True` e registra a conclusão com `/nemu shop deliver pedido:ID`. O prêmio da edição anual mais recente é revelado somente à pessoa campeã e entregue em privado.
+
 **Sidequests semanais.** A Nemu publica três missões às segundas, à meia-noite de São Paulo. A rotação cobre 54 semanas e inclui edições de Natal, Ano-Novo, Páscoa, Dia do Gamer e Dia das Mulheres. O tempo conta depois do aceite, enquanto um jogo elegível aparece na atividade do Discord. Fechar o jogo, ocultar a atividade ou ficar invisível pausa a contagem. O placar anual recomeça em 1º de janeiro, no horário de São Paulo.
 
 Para ativar o minigame, configure `IGDB_CLIENT_ID` e `IGDB_CLIENT_SECRET` de um aplicativo confidencial do [Twitch Developer Console](https://dev.twitch.tv/console/apps), habilite **Presence Intent** no Discord Developer Portal e use `/sidequest-admin setup channel:#sidequests`. Administradores podem ver regras, IDs do catálogo e totais de conclusão com `/sidequest-admin inspect`.
 
-Use `/sidequest-admin calendar` para navegar pelas próximas 54 semanas ou informe `year` para consultar um ano inteiro. `mission` abre os detalhes da vaga e da missão padrão. Use a data no formato `AAAA-MM-DD`.
+No Dia das Mulheres, vale qualquer jogo com protagonista mulher identificado pelo [catálogo do IGDB](https://www.igdb.com/categories/female-protagonist).
 
-`/sidequest-admin create date:2027-03-08 slot:1` abre um formulário com título, objetivo, tipo, minutos e agradecimento. `edit` abre o mesmo formulário e mantém os valores dos campos deixados em branco. Informe pontos, gênero, jogos do IGDB e nome de uma data especial pelas opções `points`, `genre`, `games` e `event` do comando. Use `new-date` em `edit` para reagendar, `delete` para remover a missão da vaga e `restore` para restaurar a missão padrão.
+Use `/sidequest-admin calendar` para navegar pelas próximas 54 semanas ou informe `year` para consultar um ano inteiro. `mission` abre os detalhes da vaga e da missão padrão. Use datas no formato `DD/MM/AAAA`, como `08/03/2027`.
+
+`/sidequest-admin create date:08/03/2027 slot:1` abre um formulário com título, objetivo, tipo, minutos e agradecimento. `edit` abre o mesmo formulário e mantém os valores dos campos deixados em branco. Informe pontos, gênero, jogos do IGDB e nome de uma data especial pelas opções `points`, `genre`, `games` e `event` do comando. Use `new-date` em `edit` para reagendar, `delete` para remover a missão da vaga e `restore` para restaurar a missão padrão.
 
 Uma missão personalizada abre na data marcada e termina no fechamento semanal. Mudar as regras de uma vaga ativa reinicia o progresso em aberto da vaga e preserva os pontos conquistados. Alterações de semanas encerradas ficam no calendário.
 

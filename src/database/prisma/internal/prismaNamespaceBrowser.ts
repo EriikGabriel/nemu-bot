@@ -71,6 +71,8 @@ export const ModelName = {
   SidequestAward: 'SidequestAward',
   SidequestRoleGrant: 'SidequestRoleGrant',
   SidequestProgress: 'SidequestProgress',
+  NemuPointsBalance: 'NemuPointsBalance',
+  NemuShopOrder: 'NemuShopOrder',
   Festivity: 'Festivity',
   FestivitySettings: 'FestivitySettings',
   CinemaSettings: 'CinemaSettings',
@@ -343,6 +345,34 @@ export const SidequestProgressScalarFieldEnum = {
 } as const
 
 export type SidequestProgressScalarFieldEnum = (typeof SidequestProgressScalarFieldEnum)[keyof typeof SidequestProgressScalarFieldEnum]
+
+
+export const NemuPointsBalanceScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  balance: 'balance',
+  earned: 'earned'
+} as const
+
+export type NemuPointsBalanceScalarFieldEnum = (typeof NemuPointsBalanceScalarFieldEnum)[keyof typeof NemuPointsBalanceScalarFieldEnum]
+
+
+export const NemuShopOrderScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  userId: 'userId',
+  kind: 'kind',
+  price: 'price',
+  detail: 'detail',
+  movie: 'movie',
+  awardPeriod: 'awardPeriod',
+  pollId: 'pollId',
+  createdAt: 'createdAt',
+  fulfilledAt: 'fulfilledAt',
+  fulfilledBy: 'fulfilledBy'
+} as const
+
+export type NemuShopOrderScalarFieldEnum = (typeof NemuShopOrderScalarFieldEnum)[keyof typeof NemuShopOrderScalarFieldEnum]
 
 
 export const FestivityScalarFieldEnum = {

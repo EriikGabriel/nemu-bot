@@ -404,6 +404,8 @@ export const ModelName = {
   SidequestAward: 'SidequestAward',
   SidequestRoleGrant: 'SidequestRoleGrant',
   SidequestProgress: 'SidequestProgress',
+  NemuPointsBalance: 'NemuPointsBalance',
+  NemuShopOrder: 'NemuShopOrder',
   Festivity: 'Festivity',
   FestivitySettings: 'FestivitySettings',
   CinemaSettings: 'CinemaSettings',
@@ -427,7 +429,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "birthday" | "guildConfig" | "birthdayRoleGrant" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceProfile" | "tempVoiceAccess" | "codegolfGame" | "codegolfRound" | "codegolfSubmission" | "codegolfVote" | "devChallengeAnswer" | "sidequestSettings" | "sidequestBoard" | "sidequestMissionOverride" | "sidequestAward" | "sidequestRoleGrant" | "sidequestProgress" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
+    modelProps: "birthday" | "guildConfig" | "birthdayRoleGrant" | "tempVoiceSystem" | "tempVoiceJoinChannel" | "tempVoiceTemplate" | "tempVoiceChannel" | "tempVoiceProfile" | "tempVoiceAccess" | "codegolfGame" | "codegolfRound" | "codegolfSubmission" | "codegolfVote" | "devChallengeAnswer" | "sidequestSettings" | "sidequestBoard" | "sidequestMissionOverride" | "sidequestAward" | "sidequestRoleGrant" | "sidequestProgress" | "nemuPointsBalance" | "nemuShopOrder" | "festivity" | "festivitySettings" | "cinemaSettings" | "cinemaMovie" | "cinemaPoll" | "cinemaOption" | "cinemaVote" | "cinemaSuggestion"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1911,6 +1913,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    NemuPointsBalance: {
+      payload: Prisma.$NemuPointsBalancePayload<ExtArgs>
+      fields: Prisma.NemuPointsBalanceFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NemuPointsBalanceFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NemuPointsBalanceFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>
+        }
+        findFirst: {
+          args: Prisma.NemuPointsBalanceFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NemuPointsBalanceFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>
+        }
+        findMany: {
+          args: Prisma.NemuPointsBalanceFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>[]
+        }
+        create: {
+          args: Prisma.NemuPointsBalanceCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>
+        }
+        createMany: {
+          args: Prisma.NemuPointsBalanceCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NemuPointsBalanceCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>[]
+        }
+        delete: {
+          args: Prisma.NemuPointsBalanceDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>
+        }
+        update: {
+          args: Prisma.NemuPointsBalanceUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>
+        }
+        deleteMany: {
+          args: Prisma.NemuPointsBalanceDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NemuPointsBalanceUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NemuPointsBalanceUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>[]
+        }
+        upsert: {
+          args: Prisma.NemuPointsBalanceUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuPointsBalancePayload>
+        }
+        aggregate: {
+          args: Prisma.NemuPointsBalanceAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNemuPointsBalance>
+        }
+        groupBy: {
+          args: Prisma.NemuPointsBalanceGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NemuPointsBalanceGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NemuPointsBalanceCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NemuPointsBalanceCountAggregateOutputType> | number
+        }
+      }
+    }
+    NemuShopOrder: {
+      payload: Prisma.$NemuShopOrderPayload<ExtArgs>
+      fields: Prisma.NemuShopOrderFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.NemuShopOrderFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.NemuShopOrderFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>
+        }
+        findFirst: {
+          args: Prisma.NemuShopOrderFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.NemuShopOrderFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>
+        }
+        findMany: {
+          args: Prisma.NemuShopOrderFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>[]
+        }
+        create: {
+          args: Prisma.NemuShopOrderCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>
+        }
+        createMany: {
+          args: Prisma.NemuShopOrderCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.NemuShopOrderCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>[]
+        }
+        delete: {
+          args: Prisma.NemuShopOrderDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>
+        }
+        update: {
+          args: Prisma.NemuShopOrderUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>
+        }
+        deleteMany: {
+          args: Prisma.NemuShopOrderDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.NemuShopOrderUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.NemuShopOrderUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>[]
+        }
+        upsert: {
+          args: Prisma.NemuShopOrderUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$NemuShopOrderPayload>
+        }
+        aggregate: {
+          args: Prisma.NemuShopOrderAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateNemuShopOrder>
+        }
+        groupBy: {
+          args: Prisma.NemuShopOrderGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NemuShopOrderGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.NemuShopOrderCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.NemuShopOrderCountAggregateOutputType> | number
+        }
+      }
+    }
     Festivity: {
       payload: Prisma.$FestivityPayload<ExtArgs>
       fields: Prisma.FestivityFieldRefs
@@ -2790,6 +2940,34 @@ export const SidequestProgressScalarFieldEnum = {
 export type SidequestProgressScalarFieldEnum = (typeof SidequestProgressScalarFieldEnum)[keyof typeof SidequestProgressScalarFieldEnum]
 
 
+export const NemuPointsBalanceScalarFieldEnum = {
+  guildId: 'guildId',
+  userId: 'userId',
+  balance: 'balance',
+  earned: 'earned'
+} as const
+
+export type NemuPointsBalanceScalarFieldEnum = (typeof NemuPointsBalanceScalarFieldEnum)[keyof typeof NemuPointsBalanceScalarFieldEnum]
+
+
+export const NemuShopOrderScalarFieldEnum = {
+  id: 'id',
+  guildId: 'guildId',
+  userId: 'userId',
+  kind: 'kind',
+  price: 'price',
+  detail: 'detail',
+  movie: 'movie',
+  awardPeriod: 'awardPeriod',
+  pollId: 'pollId',
+  createdAt: 'createdAt',
+  fulfilledAt: 'fulfilledAt',
+  fulfilledBy: 'fulfilledBy'
+} as const
+
+export type NemuShopOrderScalarFieldEnum = (typeof NemuShopOrderScalarFieldEnum)[keyof typeof NemuShopOrderScalarFieldEnum]
+
+
 export const FestivityScalarFieldEnum = {
   id: 'id',
   guildId: 'guildId',
@@ -3040,6 +3218,20 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'BigInt'
+ */
+export type BigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt'>
+
+
+
+/**
+ * Reference to a field of type 'BigInt[]'
+ */
+export type ListBigIntFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'BigInt[]'>
+
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3167,6 +3359,8 @@ export type GlobalOmitConfig = {
   sidequestAward?: Prisma.SidequestAwardOmit
   sidequestRoleGrant?: Prisma.SidequestRoleGrantOmit
   sidequestProgress?: Prisma.SidequestProgressOmit
+  nemuPointsBalance?: Prisma.NemuPointsBalanceOmit
+  nemuShopOrder?: Prisma.NemuShopOrderOmit
   festivity?: Prisma.FestivityOmit
   festivitySettings?: Prisma.FestivitySettingsOmit
   cinemaSettings?: Prisma.CinemaSettingsOmit
