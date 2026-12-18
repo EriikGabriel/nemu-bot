@@ -1,3 +1,4 @@
+import { saoPaulo } from "@lib/saoPauloCalendar.js";
 import type { Client } from "discord.js";
 import cron from "node-cron";
 import { prisma } from "#database";
@@ -9,7 +10,7 @@ import {
 } from "./birthdayMessages.js";
 import { syncBirthdayRoles } from "./birthdayRoles.js";
 
-export const birthdayTimezone = "America/Sao_Paulo";
+export const birthdayTimezone = saoPaulo;
 
 export function birthdayDate(now = new Date()) {
 	const parts = new Intl.DateTimeFormat("en-US", {

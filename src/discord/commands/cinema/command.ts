@@ -1,12 +1,10 @@
-import { cinemaChannel, withCinemaLock } from "@features/cinema/cinema.js";
-import {
-	cinemaPanel,
-	cinemaSearchView,
-	openModal,
-	privateMentions,
-	searchModal,
-	suggestionsView,
-} from "@features/cinema/cinemaUI.js";
+import { cinemaChannel } from "@features/cinema/channel.js";
+import { withCinemaLock } from "@features/cinema/locks.js";
+import { openModal, searchModal } from "@features/cinema/ui/forms.js";
+import { cinemaPanel } from "@features/cinema/ui/panel.js";
+import { cinemaSearchView } from "@features/cinema/ui/search.js";
+import { privateMentions } from "@features/cinema/ui/shared.js";
+import { suggestionsView } from "@features/cinema/ui/suggestions.js";
 import { canManage } from "@shared/commandAccess.js";
 import {
 	ChannelType,

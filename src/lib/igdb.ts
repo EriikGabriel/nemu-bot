@@ -1,5 +1,6 @@
 import { setTimeout } from "node:timers/promises"
-import { createKeyedQueue } from "@lib/keyedQueue.js"
+import { createKeyedQueue } from "./keyedQueue.js"
+import { localDay } from "./saoPauloCalendar.js"
 import { z } from "zod"
 
 const keywords = z.array(z.object({ slug: z.string() })).default([])
@@ -30,6 +31,7 @@ const cache = new Map<string, { game: Game | null; expiresAt: number }>()
 const pendingNames = new Map<string, Promise<Game | null>>()
 let token: { value: string; expiresAt: number } | undefined
 let nextRequest = 0
+let dailyTopGames: { day: number; names: readonly string[] } | undefined
 
 export function igdbConfigured() {
   return Boolean(process.env.IGDB_CLIENT_ID?.trim() && process.env.IGDB_CLIENT_SECRET?.trim())
@@ -44,7 +46,7 @@ async function igdbToken() {
   if (token && token.expiresAt > Date.now()) return token.value
   const clientId = process.env.IGDB_CLIENT_ID?.trim()
   const clientSecret = process.env.IGDB_CLIENT_SECRET?.trim()
-  if (!clientId || !clientSecret) throw new Error("Configure IGDB_CLIENT_ID e IGDB_CLIENT_SECRET para publicar sidequests.")
+  if (!clientId || !clientSecret) throw new Error("Configure IGDB_CLIENT_ID e IGDB_CLIENT_SECRET para consultar o catálogo.")
   const response = await fetch("https://id.twitch.tv/oauth2/token", {
     method: "POST",
     body: new URLSearchParams({ client_id: clientId, client_secret: clientSecret, grant_type: "client_credentials" }),
@@ -56,13 +58,13 @@ async function igdbToken() {
   return token.value
 }
 
-function queryGames(body: string) {
+function queryIgdb(endpoint: "games" | "popularity_primitives", body: string): Promise<unknown> {
   return queue("igdb", async () => {
     for (let attempt = 0; attempt < 2; attempt++) {
       const accessToken = await igdbToken()
       await setTimeout(Math.max(0, nextRequest - Date.now()))
       nextRequest = Date.now() + 275
-      const response = await fetch("https://api.igdb.com/v4/games", {
+      const response = await fetch(`https://api.igdb.com/v4/${endpoint}`, {
         method: "POST",
         headers: { "Client-ID": process.env.IGDB_CLIENT_ID!.trim(), Authorization: `Bearer ${accessToken}`, Accept: "application/json" },
         body,
@@ -73,9 +75,35 @@ function queryGames(body: string) {
         continue
       }
       if (!response.ok) throw new Error(`IGDB indisponível (HTTP ${response.status}).`)
-      return responseSchema.parse(await response.json())
+      return response.json()
     }
     throw new Error("O IGDB recusou a autenticação.")
+  })
+}
+
+async function queryGames(body: string) {
+  return responseSchema.parse(await queryIgdb("games", body))
+}
+
+const popularitySchema = z.array(z.object({ game_id: z.number().int().positive() }))
+const popularNameSchema = z.array(z.object({ id: z.number().int().positive(), name: z.string().trim().min(1) }))
+
+export function popularGameNames(now = new Date()) {
+  if (!igdbConfigured()) return Promise.resolve([])
+  const day = localDay(now).getTime()
+  return lookups("popscore", async () => {
+    if (dailyTopGames?.day === day) return dailyTopGames.names
+    // IGDB Visits is the daily PopScore signal for visits to game pages.
+    const ranking = popularitySchema.parse(await queryIgdb("popularity_primitives",
+      "fields game_id; where popularity_type = 1; sort value desc; limit 10;"))
+    const ids = [...new Set(ranking.slice(0, 10).map(({ game_id }) => game_id))]
+    if (!ids.length) return []
+    const games = popularNameSchema.parse(await queryIgdb("games",
+      `fields id,name; where id = (${ids.join(",")}); limit 10;`))
+    const namesById = new Map(games.map(({ id, name }) => [id, name]))
+    const names = [...new Set(ids.flatMap((id) => namesById.get(id) ?? []))]
+    if (names.length) dailyTopGames = { day, names }
+    return names
   })
 }
 

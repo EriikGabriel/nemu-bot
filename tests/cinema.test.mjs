@@ -3,7 +3,7 @@ import assert from "node:assert/strict"
 
 process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 const { votingResult, parseCinemaSession } = await import("../build/discord/features/cinema/cinemaRules.js")
-const { castCinemaVote, finishCinemaPoll } = await import("../build/discord/features/cinema/cinema.js")
+const { castCinemaVote, finishCinemaPoll } = await import("../build/discord/features/cinema/polls.js")
 const { prisma } = await import("../build/database/index.js")
 const { searchMovies, movieDetails } = await import("../build/discord/features/cinema/tmdb.js")
 test("apuração resolve vencedor, empate e ausência de votos sem sortear", () => {
@@ -120,7 +120,7 @@ test("TMDB exige token, pede pt-BR e produz cartaz/trailer sem baixar imagens", 
 })
 
 test("recupera prazo vencido após reinício e edita/fixa a mesma mensagem sem duplicar", async () => {
-  const { recoverCinemaPolls, publishCinemaPoll } = await import("../build/discord/features/cinema/cinema.js")
+  const { recoverCinemaPolls, publishCinemaPoll } = await import("../build/discord/features/cinema/publication.js")
   const movie = {
     id: "a",
     tmdbId: 1,

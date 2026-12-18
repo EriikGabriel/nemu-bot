@@ -23,6 +23,7 @@ test("registra comandos públicos e restritos em grupos com permissões distinta
     festivity: [true, ["default", "panel", "set"]],
     nemu: [false, ["points", "shop"]],
     room: [false, ["panel"]],
+    say: [true, ["canal", "mensagem"]],
     sidequest: [false, ["leaderboard"]],
     "sidequest-admin": [true, ["calendar", "create", "delete", "edit", "inspect", "mission", "restore", "roles", "setup"]],
     tempvoice: [true, ["join", "system", "template"]],

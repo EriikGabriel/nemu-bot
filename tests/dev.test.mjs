@@ -14,7 +14,7 @@ process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 await import("../build/discord/commands/dev/command.js")
 const { handleDevInteraction } = await import("../build/discord/events/dev/controls.js")
 const { prisma } = await import("../build/database/index.js")
-const { settleChannel, cancelDeletion } = await import("../build/discord/features/tempvoice/tempvoice.js")
+const { settleChannel, cancelDeletion } = await import("../build/discord/features/tempvoice/roomLifecycle.js")
 const { ConstaticApp } = await import(new URL("./app.js", import.meta.resolve("@constatic/base")))
 const commands = ConstaticApp.getInstance().commands
 commands.build()

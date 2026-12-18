@@ -76,3 +76,5 @@ export async function movieDetails(id: number) {
     trailerUrl: trailer ? `https://www.youtube.com/watch?v=${trailer.key}` : null,
   }
 }
+
+export type MovieDetails = Awaited<ReturnType<typeof movieDetails>>

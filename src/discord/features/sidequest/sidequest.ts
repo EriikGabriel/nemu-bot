@@ -9,7 +9,7 @@ import { createMissions, draftWeek, missionSchema, missionsSchema, resolveMissio
 import { missionDate, missionOverrides, missionRules, SidequestError } from "./catalog.js"
 import { rankingWindow, syncSidequestAwards } from "./awards.js"
 import { boardCard } from "./sidequestUI.js"
-import { igdbConfigured } from "./igdb.js"
+import { igdbConfigured } from "@lib/igdb.js"
 import { emptyTally } from "./tracking.js"
 
 const serialize = createKeyedQueue()

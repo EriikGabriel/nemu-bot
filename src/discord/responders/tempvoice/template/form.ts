@@ -1,5 +1,5 @@
 import { canManage } from "@shared/commandAccess.js"
-import { isValidVoiceBitrate, minVoiceBitrate } from "@features/tempvoice/tempvoice.js"
+import { isValidVoiceBitrate, minVoiceBitrate } from "@features/tempvoice/roomRules.js"
 import { brBuilder } from "@lib/text.js"
 import { createResponder } from "#base"
 import { parseOptionalNumber } from "@commands/tempvoice/template/helpers.js"

@@ -1,10 +1,7 @@
-import {
-  accessOverwrites,
-  cancelDeletion,
-  publishRoomPanel,
-  serialize,
-  settleChannel,
-} from "@features/tempvoice/tempvoice.js"
+import { accessOverwrites } from "@features/tempvoice/roomAccess.js"
+import { cancelDeletion, settleChannel } from "@features/tempvoice/roomLifecycle.js"
+import { serialize } from "@features/tempvoice/roomLock.js"
+import { publishRoomPanel } from "@features/tempvoice/roomPanelPublication.js"
 import {
   CategoryChannel,
   ChannelType,

@@ -5,7 +5,7 @@ import { ActivityType, ComponentType, MessageFlags } from "discord.js"
 process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 
 const { draftWeek } = await import("../build/discord/features/sidequest/missions.js")
-const { catalogGame, matchGame, resolvePlayingGame } = await import("../build/discord/features/sidequest/igdb.js")
+const { catalogGame, matchGame, resolvePlayingGame } = await import("../build/lib/igdb.js")
 const { advanceTally, emptyTally, isComplete } = await import("../build/discord/features/sidequest/tracking.js")
 const { acceptSidequest, rankingWindow, rankSidequests, sidequestRanking } = await import("../build/discord/features/sidequest/sidequest.js")
 const { playingName } = await import("../build/discord/features/sidequest/sidequestPresence.js")

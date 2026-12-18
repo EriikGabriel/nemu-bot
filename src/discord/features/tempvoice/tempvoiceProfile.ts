@@ -1,10 +1,8 @@
 import type { VoiceChannel } from "discord.js"
 import { prisma } from "#database"
-import { accessOverwrites, type authorize } from "./tempvoice.js"
+import { accessOverwrites, type AuthorizedRoom } from "./roomAccess.js"
 
-type Room = Awaited<ReturnType<typeof authorize>>
-
-export async function saveRoomProfile(room: Room) {
+export async function saveRoomProfile(room: AuthorizedRoom) {
   const channel = await room.channel.fetch()
   const { record } = room
   const guildId = channel.guild.id
@@ -23,7 +21,7 @@ export async function saveRoomProfile(room: Room) {
   return channel
 }
 
-export async function applyRoomProfile({ channel, record }: Room): Promise<Room> {
+export async function applyRoomProfile({ channel, record }: AuthorizedRoom): Promise<AuthorizedRoom> {
   const profile = await prisma.tempVoiceProfile.findUnique({
     where: { guildId_userId: { guildId: channel.guild.id, userId: record.ownerId } },
   })

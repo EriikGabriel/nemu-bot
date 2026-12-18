@@ -1,4 +1,5 @@
 import { movieDetails } from "@features/cinema/tmdb.js"
+import { lockCinemaTransaction } from "@features/cinema/locks.js"
 import { latestClosedSidequestChampionship } from "@features/sidequest/awards.js"
 import { prisma } from "#database"
 import type { Prisma } from "@database/prisma/client.js"
@@ -96,7 +97,7 @@ export async function redeemShopItem(input: {
     return await prisma.$transaction(async (tx) => {
       if (kind === "ticket") {
         // Use the cinema's per-server lock so opening a ballot and reserving its ticket have a defined order.
-        await tx.$queryRaw`SELECT 1 AS locked FROM pg_advisory_xact_lock(hashtext(${guildId}))`
+        await lockCinemaTransaction(tx, guildId)
       }
       const order = await tx.nemuShopOrder.create({
         data: { id, guildId, userId, kind, price, detail, movie, awardPeriod },

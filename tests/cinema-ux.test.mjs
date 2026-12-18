@@ -5,9 +5,9 @@ import { ComponentType, MessageFlags, MessageFlagsBitField } from "discord.js"
 process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 const { prisma } = await import("../build/database/index.js")
 const { handleCinemaInteraction } = await import("../build/discord/events/cinema/controls.js")
-const { openConfirmation } = await import("../build/discord/features/cinema/cinemaUI.js")
-const { cinemaSelectionKey, reviewCinemaSuggestion, suggestCinemaMovie } =
-  await import("../build/discord/features/cinema/cinema.js")
+const { openConfirmation } = await import("../build/discord/features/cinema/ui/polls.js")
+const { cinemaSelectionKey } = await import("../build/discord/features/cinema/selection.js")
+const { reviewCinemaSuggestion, suggestCinemaMovie } = await import("../build/discord/features/cinema/suggestions.js")
 const movie = {
   tmdbId: 1,
   title: "Filme",
@@ -246,7 +246,7 @@ test("cargo de cinema abre o formulário e perde acesso ao controle quando remov
 })
 
 test("painel oferece apenas as ações disponíveis para o estado da votação", async () => {
-  const { cinemaPanel } = await import("../build/discord/features/cinema/cinemaUI.js")
+  const { cinemaPanel } = await import("../build/discord/features/cinema/ui/panel.js")
   prisma.cinemaSettings.findUnique = async () => ({ channelId: "canal" })
   prisma.cinemaSuggestion.count = async () => 0
 
@@ -274,7 +274,7 @@ test("painel oferece apenas as ações disponíveis para o estado da votação",
 })
 
 test("indicações usam botões para paginação e para voltar ao painel", async () => {
-  const { suggestionsView } = await import("../build/discord/features/cinema/cinemaUI.js")
+  const { suggestionsView } = await import("../build/discord/features/cinema/ui/suggestions.js")
   prisma.cinemaSuggestion.findMany = async () => [{ ...movie, id: "suggestion" }]
   prisma.cinemaSuggestion.count = async () => 30
   const [selection, previous, next, back] = controls(await suggestionsView("guild", "owner", true, 1))
@@ -291,7 +291,7 @@ test("indicações usam botões para paginação e para voltar ao painel", async
 })
 
 test("busca por #ID vai direto à prévia e títulos numéricos continuam pesquisáveis", async (t) => {
-  const { cinemaSearchView } = await import("../build/discord/features/cinema/cinemaUI.js")
+  const { cinemaSearchView } = await import("../build/discord/features/cinema/ui/search.js")
   const previous = process.env.TMDB_READ_ACCESS_TOKEN
   process.env.TMDB_READ_ACCESS_TOKEN = "test"
   t.after(() => {

@@ -6,7 +6,7 @@ process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 const { prisma } = await import("../build/database/index.js")
 const { annualShopPrize, redeemShopItem } = await import("../build/discord/features/nemu/shop.js")
 const { shopCard } = await import("../build/discord/features/nemu/shopUI.js")
-const { cinemaBallot } = await import("../build/discord/features/cinema/cinema.js")
+const { cinemaBallot } = await import("../build/discord/features/cinema/selection.js")
 
 function replace(t, target, key, value) {
   const original = target[key]

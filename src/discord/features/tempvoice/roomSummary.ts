@@ -1,5 +1,5 @@
 import { EmbedBuilder, escapeMarkdown, type VoiceChannel } from "discord.js"
-import { privacyLabels, type Privacy } from "./tempvoice.js"
+import { privacyLabels, type Privacy } from "./roomRules.js"
 
 interface RoomPanelRecord {
   ownerId: string

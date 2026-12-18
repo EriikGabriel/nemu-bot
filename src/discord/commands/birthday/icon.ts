@@ -1,6 +1,5 @@
+import { iconKey, readIcon } from "@shared/guildIcon.js";
 import {
-	iconKey,
-	readIcon,
 	saveFestivitySettings,
 	syncFestivity,
 	withFestivityLock,

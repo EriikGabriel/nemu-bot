@@ -1,10 +1,10 @@
 import { type SidequestBoard } from "@database/prisma/client.js"
+import { femaleProtagonistCategory } from "@lib/igdb.js"
 import { formatBrazilianDate, saoPaulo } from "@lib/saoPauloCalendar.js"
 import { button, buttons } from "@shared/buttons.js"
 import { panelCard } from "@shared/panels.js"
 import { ButtonStyle, escapeMarkdown, time, TimestampStyles } from "discord.js"
 import { type sidequestCalendar } from "./catalog.js"
-import { femaleProtagonistCategory } from "./igdb.js"
 import { missionsSchema, type Draft, type Mission } from "./missions.js"
 import { tallySchema } from "./tracking.js"
 
@@ -93,7 +93,7 @@ export function boardCard(board: SidequestBoard, progress?: Progress[]) {
 
 export function rankingCard(period: "month" | "year", rows: Rank[], now = new Date()) {
   const label = new Intl.DateTimeFormat("pt-BR", {
-    timeZone: "America/Sao_Paulo",
+    timeZone: saoPaulo,
     year: "numeric",
     ...(period === "month" ? { month: "long" } : {}),
   }).format(now)

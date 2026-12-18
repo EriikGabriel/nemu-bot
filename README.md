@@ -11,7 +11,10 @@ Bot de Discord para celebrar aniversários, organizar sessões de cinema, person
 | Salas temporárias | Configure o sistema com `/tempvoice system create`, o modelo com `/tempvoice template set` e o canal de entrada com `/tempvoice join add`. Ao entrar nesse canal, o membro ganha uma sala e um cartão com controles de configuração e acesso. Use `/room panel` para abrir o resumo privado. |
 | Festividades | Use `/festivity panel` para gerenciar o calendário de nome e ícone do servidor. `/festivity set` cadastra uma data e `/festivity default` define o visual fora das festividades. |
 | Programação | Use `/dev pair tema:"Aprender Rust"` para abrir uma sala temporária, `/dev binary texto:"Oi"` para converter texto em binário UTF-8, ou `/dev hello-world` para explorar exemplos por linguagem. |
+| Mensagens da Nemu | Administradores podem publicar em um canal com `/say canal:#avisos mensagem:"Boa noite, Quartinho!"`. |
 | Sidequests | Use `/sidequest` para aceitar os pedidos da Nemu e ver seu progresso. Abra `/sidequest leaderboard:Monthly` ou `/sidequest leaderboard:Yearly` para consultar os pontos do servidor. |
+
+**Rotina da Nemu.** A presença do bot muda automaticamente no horário de São Paulo. A Nemu fica ausente quando dorme, sobretudo entre 06h e 14h, e ocupada ao jogar ou mexer em algum projeto no VS Code. Ela joga mais à tarde e à noite e só programa de vez em quando, entre 19h e meia-noite. Nos intervalos, fica disponível. Os jogos vêm dos dez primeiros por visitas no [PopScore do IGDB](https://api-docs.igdb.com/#popscore). A rotina usa as mesmas credenciais do IGDB das sidequests e fica disponível quando não consegue buscar a lista para jogar.
 
 Para abrir uma sala de pair programming, entre em uma call do servidor e escolha **Confirmar e entrar** na resposta privada. O Nemu abre a sala oculta e move você para lá. Convide outras pessoas pelo menu **Acesso e membros**. O comando usa um sistema TempVoice ativo e acessível. Se houver mais de um, indique o nome em `sistema`. O cartão da sala inclui o tema, a tecnologia, o objetivo e o link, quando informados.
 

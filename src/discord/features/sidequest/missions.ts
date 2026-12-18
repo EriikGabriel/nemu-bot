@@ -1,5 +1,5 @@
 import { z } from "zod"
-import { canonicalGameId, catalogGame } from "./igdb.js"
+import { canonicalGameId, catalogGame } from "@lib/igdb.js"
 
 const dayMs = 86_400_000
 const weekMs = 7 * dayMs

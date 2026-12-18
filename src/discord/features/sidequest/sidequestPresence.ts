@@ -3,7 +3,7 @@ import { weekWindow } from "@lib/saoPauloCalendar.js"
 import { ActivityType, type Client, type Guild, type Presence } from "discord.js"
 import cron from "node-cron"
 import { prisma } from "#database"
-import { canonicalGameId, igdbConfigured, normalizeGameName, resolvePlayingGame } from "./igdb.js"
+import { canonicalGameId, igdbConfigured, normalizeGameName, resolvePlayingGame } from "@lib/igdb.js"
 import { missionsSchema, type Mission } from "./missions.js"
 import { advanceTally, isComplete, type Observation, tallySchema } from "./tracking.js"
 

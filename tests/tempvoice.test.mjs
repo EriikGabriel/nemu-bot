@@ -13,16 +13,9 @@ import {
 
 process.env.DATABASE_URL ||= "postgresql://test:test@localhost/test"
 const { prisma } = await import("../build/database/index.js")
-const {
-  accessOverwrites,
-  authorize,
-  reconcile,
-  serialize,
-  settleChannel,
-  cancelDeletion,
-  noteJoin,
-  noteLeave,
-} = await import("../build/discord/features/tempvoice/tempvoice.js")
+const { accessOverwrites, authorize } = await import("../build/discord/features/tempvoice/roomAccess.js")
+const { reconcile, settleChannel, cancelDeletion, noteJoin, noteLeave } = await import("../build/discord/features/tempvoice/roomLifecycle.js")
+const { serialize } = await import("../build/discord/features/tempvoice/roomLock.js")
 const guild = {
   id: "guild",
   maximumBitrate: 96000,

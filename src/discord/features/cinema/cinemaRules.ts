@@ -1,3 +1,5 @@
+import { saoPaulo } from "@lib/saoPauloCalendar.js"
+
 export function votingResult(optionIds: string[], votes: { optionId: string }[]) {
   const counts = new Map(optionIds.map((id) => [id, 0]))
   for (const vote of votes)
@@ -20,7 +22,7 @@ export function parseCinemaSession(value: string) {
   const parsed = new Date(value.replace(" ", "T") + ":00-03:00")
   if (!Number.isFinite(parsed.getTime())) throw new Error("Data da sessão inválida.")
   const p = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "America/Sao_Paulo",
+    timeZone: saoPaulo,
     year: "numeric",
     month: "2-digit",
     day: "2-digit",

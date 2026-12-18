@@ -110,7 +110,7 @@ test("calendar and preview restore after restart; unchanged target does not read
 
 test("converte WebP do CDN em PNG para o ícone mesmo com extensão diferente", async () => {
   const { default: sharp } = await import("sharp")
-  const { readIcon } = await import("../build/discord/features/festivity/festivity.js")
+  const { readIcon } = await import("../build/discord/shared/guildIcon.js")
   const webp = await sharp({
     create: { width: 32, height: 32, channels: 4, background: "#ff000080" },
   })

@@ -1,4 +1,6 @@
-export const festivityTimezone = "America/Sao_Paulo"
+import { saoPaulo } from "@lib/saoPauloCalendar.js"
+
+export const festivityTimezone = saoPaulo
 
 // O índice reserva 32 dias por mês para representar períodos anuais inclusive em anos bissextos.
 export function parseAnnualDate(value: string) {

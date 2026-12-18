@@ -1,10 +1,11 @@
 import { startBirthdayAnnounceJob } from "@features/birthday/birthdayAnnounce.js";
-import { startCinemaJob } from "@features/cinema/cinema.js";
+import { startCinemaJob } from "@features/cinema/publication.js";
 import { startCodegolfJob } from "@features/dev/codegolf.js";
 import { startFestivityJob } from "@features/festivity/festivity.js";
+import { startNemuPresence } from "@features/nemu/presence.js";
 import { startSidequestJob } from "@features/sidequest/sidequest.js";
 import { startSidequestTracking } from "@features/sidequest/sidequestPresence.js";
-import { reconcile } from "@features/tempvoice/tempvoice.js";
+import { reconcile } from "@features/tempvoice/roomLifecycle.js";
 import { type Client, Events } from "discord.js";
 import { createEvent } from "#base";
 import { prisma } from "#database";
@@ -15,6 +16,7 @@ export default createEvent({
 	once: true,
 
 	async run(client: Client<true>) {
+		startNemuPresence(client);
 		startBirthdayAnnounceJob(client);
 		startCodegolfJob(client);
 		startSidequestJob(client);
